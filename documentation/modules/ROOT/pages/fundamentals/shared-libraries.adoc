@@ -54,7 +54,7 @@ The build copies a package that is not shared only when it is installed. Add it 
 [#packages-you-must-not-add]
 == Packages you must not add
 
-Do not add a package that the Modern UI already provides to `package.json`, such as `preact`, `react` or `react-dom`. The build ignores the installed copy and uses the one in the Modern UI, so the package adds nothing to the Zimlet. The version that you installed is also not the version that runs, which misleads you when you read its documentation or check its version.
+WARNING: Do not add a package that the Modern UI already provides to `package.json`, such as `preact`, `react` or `react-dom`. The build ignores the installed copy and uses the one in the Modern UI, so the package adds nothing to the Zimlet. The version that you installed is also not the version that runs, which misleads you when you read its documentation or check its version.
 
 [#jsx-and-createelement]
 == JSX and createElement

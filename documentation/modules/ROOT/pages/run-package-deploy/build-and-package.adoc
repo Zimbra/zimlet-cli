@@ -48,7 +48,7 @@ The script runs `zimlet package` with the name and version of your `package.json
 Successfully packaged zimlet to: <your-project-path>/my-zimlet/pkg/my-zimlet.zip
 ----
 
-You can also run the command yourself. This example sets the three values that matter most:
+TIP: You can also run the command yourself. This example sets the three values that matter most:
 
 [source,sh,subs="attributes+"]
 ----
