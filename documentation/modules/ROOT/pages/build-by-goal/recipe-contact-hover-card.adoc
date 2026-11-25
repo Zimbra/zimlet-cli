@@ -109,7 +109,7 @@ include::example$contact-hover-card/utils/normalize-address.js[]
 
 The example saves the list in xref:go-deeper/server-data/metadata.adoc[mailbox metadata]. Your code writes the list when the user selects the link. No administrator sets a default for it, and no Settings section edits it. That is the case for which we can use metadata. See xref:go-deeper/server-data.adoc#when-to-store-which[When to use which method].
 
-You can also keep the list as a user value of xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration]. Save it with a `ModifyProperties` request through the batch client, and load it from the account data. The state, the hooks and the components stay the same. Only the code in `api/vips.js` that saves and loads the list changes.
+TIP: You can also keep the list as a user value of xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration]. Save it with a `ModifyProperties` request through the batch client, and load it from the account data. The state, the hooks and the components stay the same. Only the code in `api/vips.js` that saves and loads the list changes.
 
 [#read-and-change-the-list]
 == Read and change the list

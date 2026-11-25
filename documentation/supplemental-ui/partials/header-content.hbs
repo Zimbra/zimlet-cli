@@ -1,19 +1,25 @@
 <header class="header">
-    <nav class="navbar">
-        <div class="navbar-brand">
-            <a class="navbar-item" href="{{{or site.url siteRootPath}}}">{{site.title}}{{#with page.componentVersion}} {{./displayVersion}}{{/with}}</a>
-            {{#if env.SITE_SEARCH_PROVIDER}}
-                <div class="navbar-item search hide-for-print">
-                    <div id="search-field" class="field">
-                        <input id="search-input" type="text" placeholder="Search the docs"{{#if page.home}} autofocus{{/if}}>
-                    </div>
-                </div>
-            {{/if}}
-        </div>
-        <div id="topbar-nav" class="navbar-menu">
-            <div class="navbar-end">
-                <!-- Remove default links and preserve container -->
+    <nav class="navbar" aria-label="Site">
+        <button class="nav-toggle hide-for-print" type="button" aria-label="Open navigation" aria-expanded="false">
+            <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <a class="navbar-brand" href="{{{or site.url siteRootPath}}}">
+            <img class="navbar-logo" src="{{{uiRootPath}}}/img/zimbra-logo.png" alt="Zimbra" width="145" height="33">
+            <span class="navbar-title">{{site.title}}</span>
+        </a>
+        {{#if env.SITE_SEARCH_PROVIDER}}
+        <div class="header-search hide-for-print">
+            <div id="search-field" class="field">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="search-input" type="text" aria-label="Search the docs" placeholder="Search the docs"{{#if page.home}} autofocus{{/if}}>
+                <kbd aria-hidden="true">Ctrl K</kbd>
             </div>
         </div>
+        {{/if}}
+        <button id="theme-toggle" class="theme-toggle hide-for-print" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
     </nav>
 </header>

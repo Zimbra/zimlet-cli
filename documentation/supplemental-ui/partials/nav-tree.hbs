@@ -1,0 +1,27 @@
+{{#if navigation.length}}
+<ul class="nav-list">
+  {{#each navigation}}
+  <li class="nav-item{{#if (eq ./url @root.page.url)}} is-current-page{{/if}}" data-depth="{{or ../level 0}}" style="--d: {{or ../level 0}}">
+    {{#if ./content}}
+    {{#if ./url}}
+    <div class="nav-row">
+      {{#if ./items.length}}
+      <button class="nav-chev" type="button" aria-expanded="false" aria-label="Toggle {{{detag ./content attribute=true}}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      {{else}}
+      <span class="nav-chev-pad" aria-hidden="true"></span>
+      {{/if}}
+      <a class="nav-link" href="
+        {{~#if (eq ./urlType 'internal')}}{{{relativize ./url}}}
+        {{~else}}{{{./url}}}{{~/if}}"{{#if (eq ./url @root.page.url)}} aria-current="page"{{/if}}>{{{./content}}}</a>
+    </div>
+    {{else if ./items.length}}
+    <button class="nav-row nav-group" type="button" aria-expanded="false"><span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span><span class="nav-text">{{{./content}}}</span></button>
+    {{else}}
+    <div class="nav-row"><span class="nav-chev-pad" aria-hidden="true"></span><span class="nav-text">{{{./content}}}</span></div>
+    {{/if}}
+    {{/if}}
+{{> nav-tree navigation=./items level=(increment ../level)}}
+  </li>
+  {{/each}}
+</ul>
+{{/if}}

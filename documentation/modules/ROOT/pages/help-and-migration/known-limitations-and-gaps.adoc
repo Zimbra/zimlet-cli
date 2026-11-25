@@ -74,7 +74,7 @@ The build points imports of `react` and `react-dom` to Preact, but not the subpa
 The build does not check a named import against what the Modern UI exports, and it prints no warning. The failure comes when the Zimlet runs. If the build knows the name, calling it throws `Export <module>.<name> was not found`. An example is `useStore` from `react-redux`. If the build does not know the name, the import is `undefined`, and calling it throws a `TypeError`.
 +
 * Suggestion: Import only the names that the reference pages list.
-* See xref:reference/shims/libraries.adoc[Shared libraries] and xref:reference/shims.adoc[Shared modules].
+* See xref:reference/shims/libraries.adoc[Third-party libraries] and xref:reference/shims.adoc[Shared modules].
 
 [[jsx-runtime]]pass:[<a class="anchor" href="#jsx-runtime"></a>]`preact/jsx-runtime` is not provided::
 The Modern UI provides no copy of `preact/jsx-runtime`. A file that relies on the automatic JSX runtime fails when it renders.
