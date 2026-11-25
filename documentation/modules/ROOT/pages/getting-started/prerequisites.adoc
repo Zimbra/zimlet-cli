@@ -31,7 +31,7 @@ The `Zimbra Modern Web App Version` line shows the version number, then a build 
 .The About dialog of the Modern UI, with the Zimbra Modern Web App Version line outlined
 image::prerequisites-about-dialog.png["The Mail screen of the Modern UI with the About dialog open over it. The first line of the dialog, Zimbra Modern Web App Version, is outlined in red and reads 5.0.0, followed by a build identifier and a build date. The server version is on the line below it."]
 
-The `--zimbraXVersion` option of `zimlet package` takes the semver range. The option is optional. Without it, the range is `>=1.0.0`, which accepts every Modern UI version. Set a range to keep your Zimlet off versions you have not tested.
+NOTE: The `--zimbraXVersion` option of `zimlet package` takes the semver range. The option is optional. Without it, the range is `>=1.0.0`, which accepts every Modern UI version. Set a range to keep your Zimlet off versions you have not tested.
 
 [#technologies]
 == Know the technologies

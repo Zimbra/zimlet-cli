@@ -124,7 +124,7 @@ The cleanup removes the three listeners when the component goes away. Without it
 
 The shortcut needs two parts, a binding from the keys to a command and a handler for the command, as xref:reference/context/keyboard-shortcuts.adoc[Keyboard shortcuts] describes. The component adds the handler with xref:reference/context/keyboard-shortcuts/command-handler/add-command-handlers.adoc[addCommandHandlers] only while the screen is hidden. Its cleanup removes the same handler with xref:reference/context/keyboard-shortcuts/command-handler/remove-command-handlers.adoc[removeCommandHandlers], which is why the code keeps the objects in a variable. The keys do nothing while the screen is clear. The Modern UI lists a shortcut only while it has a handler. The keys therefore stay out of its list until the screen is hidden.
 
-The example uses a shortcut and not a click to show the screen. The click that brings the window forward could show the screen at once, so a click does not show it. The overlay shows the keys as its second line. If you change the keys in `constants/index.js`, change that text in `intl/en_US.json` too.
+NOTE: The example uses a shortcut and not a click to show the screen. The click that brings the window forward could show the screen at once, so a click does not show it. The overlay shows the keys as its second line. If you change the keys in `constants/index.js`, change that text in `intl/en_US.json` too.
 
 The Modern UI ignores shortcuts while the cursor is in a text field or an editable area, such as the composer. That is why the overlay takes the focus when it appears.
 

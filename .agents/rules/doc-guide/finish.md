@@ -11,7 +11,7 @@ The conditions for a finished page are in section 8 of [claims.md](./claims.md).
 Run `node .agents/scripts/check-doc-style.mjs <page>` and fix every finding. Then read the page once more, sentence by sentence, and answer each point with one line of evidence (a line number, a command result or "not applicable").
 
 - Structure: one `=` title and an introduction with a summary, when to read the page and why (section 2 of `write-doc.md`) that does not repeat the sections; headings in sentence case; the page ends with a link to the next step; the page matches its part (sections 2 and 3).
-- Style: nothing talks about the page, its tables, links or examples; no sentence is longer than about 25 words; at most one admonition per section; no internal repository, tool or path names (sections 9 and 2).
+- Style: nothing talks about the page, its tables, links or examples; no sentence is longer than about 25 words; at most one admonition per section, and each `TIP` is optional advice that the reader can skip (section 9 of [style.md](./style.md)); no internal repository, tool or path names (sections 9 and 2).
 - Ownership: each procedure, command or option that another page in section 1 of the plan owns is linked, not restated (section 2). Name the owning page.
 - Terms and links: each term is explained at first use and linked to the concept page that owns it, or to the glossary when it has no concept page (section 2 of `write-doc.md`); every link text says where it goes; a link to an unwritten planned page has no section anchor (sections 2 and 6).
 - Slot pages: when the page is under `reference/slots/`, `node .agents/scripts/generate-all-slots.mjs --check` passes, or the page is regenerated ([slots.md](./slots.md#keeping-the-all-slots-page-current)).

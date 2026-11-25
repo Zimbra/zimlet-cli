@@ -15,7 +15,7 @@ Fill a xref:fundamentals/extending-the-ui.adoc[slot] to add a menu item, a butto
 . Where must the content appear? The slots belong to the areas of the Modern UI: the app shell, mail, calendar, contacts, briefcase etc. The recipes below are grouped by these areas.
 . What does the user do with it? Content that the user reads is a UI block. An action is a menu item or a button. A feature that needs no place on a screen can run once the app has loaded, and needs only the `app` slot. To change the text of a message or an event without adding anything to the screen, use xref:build-by-goal/recipe-message-processing.adoc[Transform messages].
 
-To see where a slot appears, show the names of all slots in the running Modern UI, as xref:run-package-deploy/run-and-debug.adoc#debug-slots[Run and debug] describes. The xref:reference/slots.adoc[slot index] lists the props that each slot passes to your handler.
+TIP: To see where a slot appears, show the names of all slots in the running Modern UI, as xref:run-package-deploy/run-and-debug.adoc#debug-slots[Run and debug] describes. The xref:reference/slots.adoc[slot index] lists the props that each slot passes to your handler.
 
 ==== App shell
 
@@ -94,12 +94,15 @@ Run code when the user sends a message or logs out, and delay or stop the action
 [#before-every-recipe]
 == Required reading before every recipe
 
+[IMPORTANT]
+====
 Read these before you start any recipe:
 
-* xref:getting-started/concepts.adoc[Getting started]. It covers how Zimlets work, what you need before you start, how to set up your machine with the Zimlet CLI and a Modern UI where you can load a dev Zimlet, and your first Zimlet, which shows the whole development loop.
-* xref:fundamentals/project-structure.adoc[Fundamentals]. It covers the project structure, the factory and `init()`, slots and plugin handlers, the shared imports and the `context` object, which every recipe uses.
+* xref:getting-started.adoc[Getting started]. It covers how Zimlets work, what you need before you start, how to set up your machine with the Zimlet CLI and a Modern UI where you can load a dev Zimlet, and your first Zimlet, which shows the whole development loop.
+* xref:fundamentals.adoc[Fundamentals]. It covers the project structure, the factory and `init()`, slots and plugin handlers, the shared imports and the `context` object, which every recipe uses.
 * xref:go-deeper/localization.adoc[Localization], because nearly every example shows texts from `intl/en_US.json`.
 * xref:go-deeper/styling.adoc[Styling], because many examples have a `style.less` that uses style tokens.
+====
 
 [#set-up-the-project]
 == Set up the project

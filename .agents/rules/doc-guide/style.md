@@ -12,6 +12,8 @@ These rules decide how a page reads.
 - Do not name internal tools, repositories, source files or code paths. Say what the reader sees or does.
 - Keep sentences short, about 25 words at most, with one idea each. Split a sentence that stacks clauses. Avoid chains of "which" and "that"; use two sentences.
 - Use at most one admonition per section. Use none when a plain sentence is enough. An admonition holds one point.
+- Choose the admonition by what it does. `WARNING` is for what can break a Zimlet or a server. `NOTE` is for information that the reader needs to avoid a wrong assumption. `TIP` is for optional advice that the reader can skip without the task failing, such as a faster way to check a result, an alternative way to do the same thing, or a setting that helps while testing.
+- Write a `TIP` as one short paragraph, in the words of the page, with the label `TIP:` in front. Do not turn the main instruction of a section, a step or a risk into a `TIP`. Do not put a `TIP` on a reference member page: a recommendation there is a plain bullet in `Usage notes` (section 3 of [types.md](./types.md)). Do not put a `TIP` next to another admonition.
 - Keep a concept page to about one screen of text. Put a mechanism, an option list or an edge case on the page where the reader needs it, and link to it.
 - Put the most common case first. Mention an exception only when the reader can hit it at this point.
 - Use the same words for the same thing throughout, and the same order for parallel items.

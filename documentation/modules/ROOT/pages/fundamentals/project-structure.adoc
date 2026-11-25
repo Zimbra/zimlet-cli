@@ -64,7 +64,7 @@ include::example$project-structure/src/intl/en_US.json[]
     intl/
 ----
 
-The build reads `package.json`, `src/` and the optional `config_template.xml` and `zimlet.config.js`. Everything else supports checking and committing your code, and you can change or remove it.
+NOTE: The build reads `package.json`, `src/` and the optional `config_template.xml` and `zimlet.config.js`. Everything else supports checking and committing your code, and you can change or remove it.
 
 [#src-folder]
 === Your code in src

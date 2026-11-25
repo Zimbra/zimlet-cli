@@ -57,7 +57,7 @@ Under the default policy:
 
 The policy belongs to the server, so your Zimlet cannot change it. Ask the administrator to add the address that your Zimlet calls to the `connect-src` directive of the attribute `zimbraReverseProxyModernCSPPolicy`. Give the origin, `<service-origin>`, to allow every path of it. A full file address allows only that file.
 
-To find every violation first, the administrator can set the attribute `zimbraReverseProxyModernCSP` to `report-only`. The browser then logs each violation and blocks nothing. The value `off` turns the policy off. See xref:help-and-migration/troubleshooting.adoc#csp-violation[The console reports a Content Security Policy violation] for the messages.
+TIP: To find every violation first, the administrator can set the attribute `zimbraReverseProxyModernCSP` to `report-only`. The browser then logs each violation and blocks nothing. The value `off` turns the policy off. See xref:help-and-migration/troubleshooting.adoc#csp-violation[The console reports a Content Security Policy violation] for the messages.
 
 [#other-endpoints]
 == Other endpoints
