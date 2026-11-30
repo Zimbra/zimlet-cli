@@ -1,14 +1,14 @@
 = Transform messages
 
-This recipe changes the text that the xref:reference/glossary.adoc#modern-ui[Modern UI] shows for a message or a calendar event, without adding any screen or component. The example turns ticket numbers such as `SUP-1042` in a message into links to a ticket tracker. Use it when your xref:reference/glossary.adoc#zimlet[Zimlet] must rewrite content as the Modern UI prepares it, for example to add links, mark text or remove it. To add a block or a control next to the message, fill a slot instead, as xref:build-by-goal.adoc#choose-a-slot[Choose a slot] describes.
+This recipe changes the text that the xref:reference/glossary.adoc#modern-ui[Modern UI] shows for a message or a calendar event, without adding any screen or component. The example turns ticket numbers such as `SUP-1042` in a message into links to a ticket tracker. Use it when your xref:reference/glossary.adoc#zimlet[Zimlet] must rewrite content as the Modern UI prepares it, for example to add links, mark text or remove it. To add a block or a control next to the message, fill a slot instead, as xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point] describes.
 
 [#what-you-will-learn]
 == What you will learn
 
 You learn how to:
 
-* Choose the message processor key.
-* Register a processor under `messageProcessors:emailProcessor`.
+* Choose the message processor data hook.
+* Register a processor under xref:reference/slots/content-processors.adoc#email-processor[`messageProcessors:emailProcessor`].
 * Change the message as a https://developer.mozilla.org/en-US/docs/Web/API/Document[`Document`^].
 
 [#before-you-start]
@@ -16,38 +16,38 @@ You learn how to:
 
 * Follow xref:build-by-goal.adoc#before-every-recipe[Required reading before every recipe].
 
-[#choose-the-key]
-== Choose the key
+[#choose-the-data-hook]
+== Choose the data hook
 
-A message processor is a function that the Modern UI calls with the content that it is about to show. You register it under a key that starts with `messageProcessors:`, and the rest of the key names the content. Choose the key by where the change must appear. The example changes the body of a message in the viewer, so it uses `messageProcessors:emailProcessor`.
+A message processor is a function that the Modern UI calls with the content that it is about to show. You register it for a data hook whose registration name starts with `messageProcessors:`, and the rest of the name says which content it changes. Choose the data hook by where the change must appear. The example changes the body of a message in the viewer, so it uses `messageProcessors:emailProcessor`.
 
-[#the-key]
-=== The key
+[#the-data-hook]
+=== The data hook
 
 `messageProcessors:emailProcessor`::
 The body of a message in the message viewer.
 
-[#other-keys]
-=== Other keys
+[#other-data-hooks]
+=== Other data hooks
 
-`messageProcessors:composerProcessor`::
+xref:reference/slots/content-processors.adoc#composer-processor[`messageProcessors:composerProcessor`]::
 The quoted original message that the composer adds when the user replies to a message or forwards it in HTML format.
 
-`messageProcessors:mailPrintProcessor`::
+xref:reference/slots/content-processors.adoc#mail-print-processor[`messageProcessors:mailPrintProcessor`]::
 The message in its printed form.
 
-`messageProcessors:eventExcerptProcessor`::
+xref:reference/slots/content-processors.adoc#event-excerpt-processor[`messageProcessors:eventExcerptProcessor`]::
 The excerpt of the description in the details of a calendar event.
 
-`messageProcessors:eventLocationProcessor`::
+xref:reference/slots/content-processors.adoc#event-location-processor[`messageProcessors:eventLocationProcessor`]::
 The location of an event, in the event details and in the invitation that a message contains.
 
-`messageProcessors:eventNotesProcessor`::
+xref:reference/slots/content-processors.adoc#event-notes-processor[`messageProcessors:eventNotesProcessor`]::
 The notes of an event in the invitation that a message contains.
 
-Each key changes one place. To change a message in the viewer and in the printout, register the processor under both keys. A processor of one key does not run for another. The processors of all kinds receive the content as a `Document`.
+Each data hook changes one place. To change a message in the viewer and in the printout, register the processor for both data hooks. A processor of one data hook does not run for another. The processors of all kinds receive the content as a `Document`.
 
-Two more keys, `messageProcessors:attachPopover` and `messageProcessors:dateInfoPopover`, do not take a processor. They let a Zimlet add a popover to dates in a message. See xref:reference/slots/content-processors.adoc[Content processors] for every key and its arguments.
+Two more data hooks, xref:reference/slots/content-processors.adoc#attach-popover[`messageProcessors:attachPopover`] and xref:reference/slots/content-processors.adoc#date-info-popover[`messageProcessors:dateInfoPopover`], do not take a processor. They let a Zimlet add a popover to dates in a message. See xref:reference/slots/content-processors.adoc[Content processors] for every data hook and its arguments.
 
 A processor changes content as it is prepared. It does not react to something the user does. To run code when the user sends a message or logs out, listen to an app event instead, as xref:build-by-goal/recipe-app-events.adoc[React to app events] shows.
 
@@ -109,12 +109,12 @@ The processor changes the `Document` and returns nothing. Use `doc.createElement
 [#register-the-handler]
 == Register the handler
 
-Register the handler in `init()`, with the key of the content that you change.
+Register the handler in `init()`, for the data hook of the content that you change.
 
-[#registration-key]
-=== The messageProcessors:emailProcessor key
+[#email-processor-data-hook]
+=== The messageProcessors:emailProcessor data hook
 
-`messageProcessors:emailProcessor` is the key for the body of a message in the message viewer. You register a handler under it with `plugins.register`, as you do for a slot. See xref:fundamentals/extending-the-ui.adoc#handlers-that-return-data[Handlers that return data] for how the Modern UI uses a handler of a key that is not a slot. The handler returns a function that the Modern UI calls with the message, and nothing is drawn.
+`messageProcessors:emailProcessor` is the data hook for the body of a message in the message viewer. You register a handler under it with `plugins.register`, as you do for a slot. See xref:fundamentals/extending-the-ui.adoc#data-hooks[Data hooks] for how the Modern UI uses a handler of a data hook. The handler returns a function that the Modern UI calls with the message, and nothing is drawn.
 
 .index.js
 [source,js]
@@ -133,7 +133,7 @@ The function that the handler returns. The Modern UI calls it with the message a
 [#how-a-processor-runs]
 === How the Modern UI runs a processor
 
-The message viewer applies the processors of this key in the same way for every message. Keep these rules in mind when you write one:
+The message viewer applies the processors of this data hook in the same way for every message. Keep these rules in mind when you write one:
 
 * The Modern UI runs the processors in a fixed order. Its own processors for links and quoted text run first, and the processors of the Zimlets follow in the order in which the Zimlets registered. Each processor sees the result of the one before it.
 * After each processor, the Modern UI cleans the `Document` again. It removes scripts, event handler attributes, unsafe addresses and most `data-` attributes that your processor added. Add markup that is safe, as the example does.
@@ -166,7 +166,7 @@ The outlined *SUP-1042* and *OPS-7* are the links that the processor adds.
 
 The ticket numbers are plain text.::
 * Cause: The Zimlet was not running when the message was prepared. Or the Modern UI had already prepared that message, because it keeps the result for each message body.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Reload the Modern UI page, load the Zimlet again, and open a message that you have not opened since the reload. Check that the key is `messageProcessors:emailProcessor` and that you register it in `init()`. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Reload the Modern UI page, load the Zimlet again, and open a message that you have not opened since the reload. Check that the registration name is `messageProcessors:emailProcessor` and that you register it in `init()`. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
 
 The body of the message is empty.::
 * Cause: The handler or the processor throws an error, or the handler does not return a function. The browser console lists an error, such as a `TypeError` with the text `is not a function`.

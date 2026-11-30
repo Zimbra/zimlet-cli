@@ -1,6 +1,6 @@
 = Message viewer
 
-These slots add content to the message viewer, the part of the xref:reference/glossary.adoc#modern-ui[Modern UI] that shows an open message. The viewer also shows each message of an open conversation, a message that is attached to another message and a draft that opens read only. Add a banner above the text of the message, a button or a status line in its header, or an action after the reply buttons. Use the slots when your xref:reference/glossary.adoc#zimlet[Zimlet] must show or offer something about the message that the user is reading. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots add content to the message viewer, the part of the xref:reference/glossary.adoc#modern-ui[Modern UI] that shows an open message. The viewer also shows each message of an open conversation, a message that is attached to another message and a draft that opens read only. Add a banner above the text of the message, a button or a status line in its header, or an action after the reply buttons. Use the slots when your xref:reference/glossary.adoc#zimlet[Zimlet] must show or offer something about the message that the user is reading. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -25,6 +25,8 @@ A Zimlet fills the four outlined boxes. The message has no attachments, so the l
 
 Every slot passes the message that the viewer shows, under two names. `message-body-top` and `message-header-additional-buttons` pass it as `emailData`. `message-smime-status` and `desktop-viewer-footer` pass it as `message`.
 
+WARNING: Do not move a handler between the two groups without renaming the prop. A handler that reads `emailData` in `message-smime-status` or `desktop-viewer-footer`, or `message` in `message-body-top` or `message-header-additional-buttons`, gets `undefined`. A handler that reads a field of it then throws. Read the prop under the name that the entry of the slot shows.
+
 [#members]
 == Members
 
@@ -46,7 +48,7 @@ An action in the footer, before the *More* menu.
 Each entry is an example that fills slots of this category. Follow one and use it as a model for the other slots.
 
 xref:build-by-goal/recipe-message-banner.adoc[Show a message banner]::
-A recipe that shows a warning banner above the text of a message from outside the organization of the user, with <<message-body-top,`message-body-top`>>. You learn to read the sender and the text of the message from the props and to draw the banner with `WarningBanner`. You also learn to hide the banner when it does not apply or when the user dismisses it. Every other slot in this category that adds content is registered the same way. Only the props differ.
+A recipe that shows a warning banner above the text of a message from outside the organization of the user, with <<message-body-top,`message-body-top`>>. You learn to read the sender and the text of the message from the props and to draw the banner with xref:reference/shims/blocks/display-and-layout.adoc#warning-banner[`WarningBanner`]. You also learn to hide the banner when it does not apply or when the user dismisses it. Every other slot in this category that adds content is registered the same way. Only the props differ.
 
 [#message-body-top]
 == message-body-top

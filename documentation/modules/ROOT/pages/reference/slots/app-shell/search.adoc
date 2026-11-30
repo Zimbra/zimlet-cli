@@ -1,6 +1,6 @@
 = Search
 
-The search bar is the field at the top of the xref:reference/glossary.adoc#modern-ui[Modern UI] where users search the open xref:reference/glossary.adoc#vertical[vertical]. Its slots change the word in the hint of the field and add a button before the field. They also replace the field with one of your own. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] adds a second place to search, such as an intranet, or changes how the search bar reads. To hide the link to the search tips, use the slot xref:reference/slots/hide-built-in-ui.adoc#search-tips-link[`search-tips-link`]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The search bar is the field at the top of the xref:reference/glossary.adoc#modern-ui[Modern UI] where users search the open xref:reference/glossary.adoc#vertical[vertical]. Its slots change the word in the hint of the field and add a button before the field. They also replace the field with one of your own. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] adds a second place to search, such as an intranet, or changes how the search bar reads. To hide the link to the search tips, use the slot xref:reference/slots/hide-built-in-ui.adoc#search-tips-link[`search-tips-link`]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -144,4 +144,4 @@ plugins.register('slot::web-search', handler)
 [#next-step]
 == Next step
 
-Continue with the folder list in xref:reference/slots/app-shell/folder-list.adoc[Folder list], or return to the xref:reference/slots.adoc[slot index].
+Continue with the folder list in xref:reference/slots/app-shell/folder-list.adoc[Folder list], or return to the xref:reference/slots.adoc[extension point index].

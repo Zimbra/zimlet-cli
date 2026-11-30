@@ -73,7 +73,7 @@ export default Greeting;
 
 ✖ 1 problem (1 error, 0 warnings)
 ----
-. Show the text with `<Text>` and the `withIntl` wrapper that the template has in `src/enhancers/index.js`. A project without that wrapper needs one, as xref:go-deeper/localization.adoc[Localization] describes. Replace the component with this one:
+. Show the text with xref:reference/shims/localization.adoc#text[`<Text>`] and the `withIntl` wrapper that the template has in `src/enhancers/index.js`. A project without that wrapper needs one, as xref:go-deeper/localization.adoc[Localization] describes. Replace the component with this one:
 +
 .src/components/greeting/index.js
 [source,js]

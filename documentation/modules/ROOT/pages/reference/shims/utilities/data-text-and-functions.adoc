@@ -180,7 +180,7 @@ A string of HTML.
 
 * It does not escape quotes. Do not put the result into an attribute value.
 * A non-breaking space becomes `&nbsp;`.
-* A number is turned into text first, and `null` gives an empty string.
+* A number is turned into text first, and `null` gives an empty string. `undefined` gives the text `undefined`, so check that a value exists before you encode it.
 
 [#html-to-text]
 == htmlToText

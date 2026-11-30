@@ -40,7 +40,7 @@ The server sends the code of a Zimlet to every signed-in user whose xref:referen
 * Do not write API keys, passwords, private keys or internal host names in the source or in `config_template.xml`.
 * If a service needs a secret, call a service of your own that holds the secret and checks who asks. Use a key in the Zimlet only when the provider issues it for use in a browser.
 * Send the request token of the Modern UI only to the Zimbra server, as xref:go-deeper/server-data/fetch.adoc[Call a server API with fetch] describes. Do not show it, store it or put it in an address.
-* Do not log the `context` object, a request header or a token. The context holds the `csrfToken` field, and a log line can end up in a bug report.
+* Do not log the `context` object, a request header or a token. The context and the request headers can hold the request token, and a log line can end up in a bug report.
 
 [#external-services]
 == Call other services through the server

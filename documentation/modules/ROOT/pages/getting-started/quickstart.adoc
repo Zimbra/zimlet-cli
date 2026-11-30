@@ -101,12 +101,12 @@ The tab bar of Mail. The handler returns the *my-zimlet* tab, the component in `
 xref:reference/slots/app-shell/app-frame.adoc#routes[`slot::routes`]::
 The screens that open at an address. The handler returns the page for the address that the tab links to, the component in `src/components/app/`.
 
-The tab links to an address, and the page is registered for the same address, so choosing the tab opens the page. The Modern UI calls `init()` once after it loads the Zimlet, which is why the handlers are registered there. See xref:fundamentals/factory-and-lifecycle.adoc[Factory and lifecycle] for the entry file and xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how a slot calls its handlers. To build a tab of your own, follow xref:build-by-goal/recipe-tab-and-route.adoc[Add a tab and a screen].
+The tab links to an address, and the page is registered for the same address, so choosing the tab opens the page. The Modern UI calls `init()` once after it loads the Zimlet, which is why the handlers are registered there. See xref:fundamentals/factory-and-lifecycle.adoc[Factory and lifecycle] for the entry file and xref:fundamentals/extending-the-ui.adoc[Extension points] for how a slot calls its handlers. To build a tab of your own, follow xref:build-by-goal/recipe-tab-and-route.adoc[Add a tab and a screen].
 
 [#change-the-page]
 == Change the page
 
-The page is the component in `src/components/app/index.js`, and it shows its text from `src/intl/en_US.json`. The example adds a second line under the greeting. The line needs a new string in the translation file and a second `Text` element in the component.
+The page is the component in `src/components/app/index.js`, and it shows its text from `src/intl/en_US.json`. The example adds a second line under the greeting. The line needs a new string in the translation file and a second xref:reference/shims/localization.adoc#text[`Text`] element in the component.
 
 . Replace the content of `src/intl/en_US.json`. It adds the string `intro`:
 +

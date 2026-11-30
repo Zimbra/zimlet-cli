@@ -24,13 +24,13 @@ This recipe adds a *Follow up* item to the menus of a message in the xref:refere
 [#the-slot]
 === The slot
 
-`slot::action-menu-mail-more`::
-The *More* menu of an open message, the *More Options* menu in the toolbar, and the right-click menu of a message. The item comes after the built-in items of its group. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/mail/mail-menus-and-actions.adoc#action-menu-mail-more[`slot::action-menu-mail-more`]::
+The *More* menu of an open message, the *More Options* menu in the toolbar, and the right-click menu of a message. The item comes after the built-in items of its group. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
 
-`slot::mail-overflow-menu-option`::
+xref:reference/slots/mail/mail-menus-and-actions.adoc#mail-overflow-menu-option[`slot::mail-overflow-menu-option`]::
 The *More Options* menu in the toolbar only, and only when one message or no message is selected. The example does not use it, because the item must also be in the other two menus and must work for several selected messages. Choose it when the item does not belong in the other two menus.
 
 For the menus of the app, see xref:build-by-goal/recipe-gear-and-settings-menu.adoc[Add menu items to the app].
@@ -82,7 +82,7 @@ NOTE: No hook that Zimlets can use reads the tag list or creates a tag, so `ensu
 include::example$mail-action-menu/hooks/use-follow-up.js[]
 ----
 
-`useItemActionMutation` returns the function that sends `ItemActionRequest`. Called with `op: 'tag'` and a tag name, it puts the tag on the message, as xref:go-deeper/server-data/data-hooks.adoc#change-data[Change data with a hook] describes. The hook returns a function that takes a list of messages. It joins their ids with commas and sends them as `id`, so that one request tags every message. The function resolves to an object. `marked` is `false` when a request fails, and `created` is `true` when this call created the tag. The item uses both to choose the notification.
+xref:reference/shims/hooks/mail.adoc#use-item-action-mutation[`useItemActionMutation`] returns the function that sends `ItemActionRequest`. Called with `op: 'tag'` and a tag name, it puts the tag on the message, as xref:go-deeper/server-data/data-hooks.adoc#change-data[Change data with a hook] describes. The hook returns a function that takes a list of messages. It joins their ids with commas and sends them as `id`, so that one request tags every message. The function resolves to an object. `marked` is `false` when a request fails, and `created` is `true` when this call created the tag. The item uses both to choose the notification.
 
 .utils/has-follow-up-tag.js
 [source,js]
@@ -100,7 +100,7 @@ The item reads the messages from `selectedMails`. The *More* menu of an open mes
 The props depend on the menu. The example reads `emailData` and `selectedMails`:
 
 `emailData`::
-The open or selected message. In a list that groups messages by conversation, it is the conversation. It is empty when no message is selected or when several messages are selected.
+The message that the menu belongs to. In the *More* menu it is the open message. In the right-click menu it is the message that the user right-clicked, even when several messages are selected. In the *More Options* menu it can be empty, so read `selectedMails` there. In a list that groups messages by conversation, it is the conversation.
 
 `selectedMails`::
 The selected messages, which is the prop to read when the user selects several. The *More* menu of an open message does not pass it. The `mail-overflow-menu-option` slot does not pass it either.
@@ -114,12 +114,12 @@ The selected messages, which is the prop to read when the user selects several. 
 include::example$mail-action-menu/components/follow-up-item/index.js[]
 ----
 
-The menu closes when the user chooses an item, so the user cannot see progress in it. The item reports the result in a notification instead. It reads the texts with `useText` from `@zimbra/preact-i18n`, which returns the translated strings that `notify` needs as its message. Wrap the component with `withIntl` so that `useText` finds the texts of your Zimlet.
+The menu closes when the user chooses an item, so the user cannot see progress in it. The item reports the result in a notification instead. It reads the texts with xref:reference/shims/localization.adoc#use-text[`useText`] from `@zimbra/preact-i18n`, which returns the translated strings that `notify` needs as its message. Wrap the component with `withIntl` so that `useText` finds the texts of your Zimlet.
 
 [#action-menu-item]
 === The ActionMenuItem component
 
-`ActionMenuItem` draws one entry of an action menu. The recipe xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[Add menu items to the app] explains it. This example uses three props:
+xref:reference/shims/components/menus.adoc#action-menu-item[`ActionMenuItem`] draws one entry of an action menu. The recipe xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[Add menu items to the app] explains it. This example uses three props:
 
 `icon`::
 The icon component, from `lucide-preact`. The built-in items of these menus have an icon, so the item has one too.
@@ -133,7 +133,7 @@ Runs when the user chooses the item.
 [#notify]
 === The notify action
 
-`notify` shows a message to the user as a notification that disappears after a few seconds. Get it from `store.zimletRedux.actions.notifications`, call it with an object, and pass the result to the `dispatch` function that `useDispatch` from `react-redux` returns. Read the action in the handler when the slot renders, as the example does, because the registry of actions can change while the Modern UI runs, and pass it to the component. See xref:reference/context/store/zimlet-redux/actions.adoc#notify[notify] for every key.
+`notify` shows a message to the user as a notification that disappears after a few seconds. Get it from `store.zimletRedux.actions.notifications`, call it with an object, and pass the result to the `dispatch` function that `useDispatch` from xref:reference/shims/libraries.adoc#react-redux[`react-redux`] returns. Read the action in the handler when the slot renders, as the example does, and pass it to the component. See xref:reference/context/store/zimlet-redux/actions.adoc#notify[notify] for every key.
 
 The example uses four keys:
 
@@ -192,8 +192,8 @@ The outlined notification is the result of your item, and the outlined tags are 
 == If it didn't work
 
 The item is not in the menu.::
-* Cause: The Zimlet is not loaded, or the handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the key is `slot::action-menu-mail-more` and that you register in `init()`. Reload the page and open the menu again.
+* Cause: The Zimlet is not loaded, or the handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the registration name is `slot::action-menu-mail-more` and that you register in `init()`. Reload the page and open the menu again.
 
 The item is disabled.::
 * Cause: No message is selected, or every selected message already has the tag.

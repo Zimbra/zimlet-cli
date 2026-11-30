@@ -132,14 +132,14 @@ const slotCount = rows.filter(r => !r.isKey).length;
 const keyCount = rows.length - slotCount;
 
 const out = [];
-out.push('= All slots A to Z');
+out.push('= All extension points A to Z');
 out.push('');
 out.push(
-	`Every extension point of the xref:reference/glossary.adoc#modern-ui[Modern UI] in one alphabetical list: ${slotCount} slots and ${keyCount} data keys, each with a link to its entry. Use it when you already know a name, such as one from a Zimlet you read or from the browser console. To browse by screen instead, start from xref:reference/slots.adoc[Slots and extension points].`
+	`Every extension point of the xref:reference/glossary.adoc#modern-ui[Modern UI] in one alphabetical list: ${slotCount} slots and ${keyCount} data hooks, each with a link to its entry. Use it when you already know a name, such as one from a Zimlet you read or from the browser console. To browse by screen instead, start from xref:reference/slots.adoc[Extension point index].`
 );
 out.push('');
 out.push(
-	'You register a slot as `slot::<name>`, and the names here have no prefix. A data key has no prefix, so it appears as you register it. The names that repeat for each xref:reference/glossary.adoc#vertical[vertical] share one entry, such as `<vertical>-tab-item`. See xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how handlers work.'
+	'You register a slot as `slot::<name>`, and the names here have no prefix. A data hook has no `slot::` prefix, so it appears as you register it, such as `messageProcessors:emailProcessor`. The names that repeat for each xref:reference/glossary.adoc#vertical[vertical] share one entry, such as `<vertical>-tab-item`. See xref:fundamentals/extending-the-ui.adoc[Extension points] for how handlers work.'
 );
 for (const letter of letters) {
 	out.push('');
@@ -148,7 +148,7 @@ for (const letter of letters) {
 	out.push('');
 	for (const row of rows.filter(r => r.name[0].toUpperCase() === letter)) {
 		const target = `xref:${row.entry.xrefPath}#${row.entry.id}[\`${row.name}\`]`;
-		const kind = row.isKey ? 'Data key' : 'Slot';
+		const kind = row.isKey ? 'Data hook' : 'Slot';
 		const shared = row.pattern ? ` Documented once as \`${row.pattern}\`.` : '';
 		out.push(`[[${row.anchor}]]pass:[<a class="anchor" href="#${row.anchor}"></a>]${target}::`);
 		out.push(`${kind}. ${row.entry.place}.${shared}`);
@@ -161,7 +161,7 @@ out.push('[#next-step]');
 out.push('== Next step');
 out.push('');
 out.push(
-	'Learn how a handler is registered and what it returns in xref:fundamentals/extending-the-ui.adoc[Slots and handlers].'
+	'Learn how a handler is registered and what it returns in xref:fundamentals/extending-the-ui.adoc[Extension points].'
 );
 out.push('');
 
@@ -176,5 +176,5 @@ if (check) {
 	console.log('all-slots.adoc is up to date.');
 } else {
 	fs.writeFileSync(OUTPUT, text);
-	console.log(`Wrote ${path.relative(ROOT, OUTPUT)}: ${rows.length} names (${slotCount} slots, ${keyCount} data keys).`);
+	console.log(`Wrote ${path.relative(ROOT, OUTPUT)}: ${rows.length} names (${slotCount} slots, ${keyCount} data hooks).`);
 }

@@ -92,7 +92,7 @@ A `button`, or a link (`a`) when `href` is set. It holds the icon, or a spinner 
 
 === Usage notes
 
-* A prop such as `title` or `aria-label` can hold a `<Text>` element. The button replaces it with the translated text. See xref:go-deeper/localization.adoc[Localization].
+* A prop such as `title` or `aria-label` can hold a xref:reference/shims/localization.adoc#text[`<Text>`] element. The button replaces it with the translated text. See xref:go-deeper/localization.adoc[Localization].
 * An icon-only button has no name for a screen reader. Set `aria-label`, and `title` for the tooltip.
 * The button has a disabled look when `disabled` is set, and the browser stops its clicks.
 * For a button that opens a menu, use xref:reference/shims/components/menus.adoc#action-menu[`ActionMenu`]. It sets `active` and the keyboard handling for you.

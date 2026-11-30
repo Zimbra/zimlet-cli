@@ -1,6 +1,6 @@
 = isSlotActive
 
-Tells whether at least one handler is registered under a key. Use it to decide whether to add your own handler, for example to add default content only when no other Zimlet has filled the slot. Check after xref:reference/context/zimlets/zimlets-initialized.adoc[zimlets-initialized], because other Zimlets may register later.
+Tells whether at least one handler is registered under a registration name. Use it to decide whether to add your own handler, for example to add default content only when no other Zimlet has filled the slot. Check after xref:reference/context/zimlets/zimlets-initialized.adoc[zimlets-initialized], because other Zimlets may register later.
 
 [#signature]
 == Signature
@@ -19,14 +19,14 @@ zimlets.isSlotActive(slot)
 
 |`slot`
 |string
-|The full key, such as `slot::message-body-top`.
+|The full registration name, such as xref:reference/slots/mail/message-viewer.adoc#message-body-top[`slot::message-body-top`].
 
 |===
 
 [#returns]
 == Returns
 
-`true` when at least one handler is registered under the key, and `false` otherwise.
+`true` when at least one handler is registered under the registration name, and `false` otherwise.
 
 [#usage-notes]
 == Usage notes

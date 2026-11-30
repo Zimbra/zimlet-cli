@@ -20,7 +20,7 @@ Follow these steps, in this order:
 . Create an action with `createAction` from `redux-actions`. The Modern UI shares that package with your Zimlet.
 . Write a reducer with `handleActions`. Give it an initial state.
 . In `init()`, call `store.zimletRedux.injectAsyncReducer(namespace, reducer)`.
-. In a component, read the state with `useSelector` and send an action with `useDispatch`, both from `react-redux`.
+. In a component, read the state with `useSelector` and send an action with `useDispatch`, both from xref:reference/shims/libraries.adoc#react-redux[`react-redux`].
 
 The Zimlet below adds a *Focus mode* checkbox to the sidebar footer. While the mode is on, it adds a message to the end of the folder list. The two handlers share one value.
 

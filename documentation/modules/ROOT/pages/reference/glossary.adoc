@@ -17,6 +17,11 @@ A rule that the server sends with a page. It tells the browser which scripts, st
 
 The object that the Modern UI passes to the factory of a Zimlet. Through its fields, a Zimlet adds content, sends requests to the server and shares state. See xref:fundamentals/host-context.adoc[The context object].
 
+[[data-hook]]
+== Data hook
+
+An xref:reference/glossary.adoc#extension-point[extension point] whose handlers the Modern UI calls itself, and whose results it uses as data. Its registration name has no `slot::` prefix, such as `settings`. A data hook is not a Preact hook. See xref:fundamentals/extending-the-ui.adoc#how-extension-points-work[How extension points work].
+
 [[descriptor]]
 == Descriptor
 
@@ -25,7 +30,12 @@ The small XML file in the zip of a Zimlet. It tells the Zimbra server the name, 
 [[element]]
 == Element
 
-A description of one thing to draw, such as `<Icon />` or `<div>`. JSX produces it. An element is one kind of xref:reference/glossary.adoc#node[node]. See https://preactjs.com/guide/v10/getting-started/[Getting started^] in the Preact documentation.
+A description of one thing to draw, such as xref:reference/shims/blocks/display-and-layout.adoc#icon[`<Icon />`] or `<div>`. JSX produces it. An element is one kind of xref:reference/glossary.adoc#node[node]. See https://preactjs.com/guide/v10/getting-started/[Getting started^] in the Preact documentation.
+
+[[extension-point]]
+== Extension point
+
+A place where a Zimlet plugs into the Modern UI by registering a handler. It is either a xref:reference/glossary.adoc#slot[slot] or a xref:reference/glossary.adoc#data-hook[data hook]. See xref:fundamentals/extending-the-ui.adoc[Extension points].
 
 [[factory]]
 == Factory
@@ -35,7 +45,7 @@ The function that the entry file of a Zimlet exports by default. The Modern UI c
 [[handler]]
 == Handler
 
-A function that a Zimlet registers for a slot or for another key. The Modern UI calls it, and a slot shows what it returns. See xref:fundamentals/extending-the-ui.adoc[Slots and handlers].
+A function that a Zimlet registers for a slot or a data hook. The Modern UI calls it, and a slot shows what it returns. See xref:fundamentals/extending-the-ui.adoc[Extension points].
 
 [[headless-zimlet]]
 == Headless Zimlet
@@ -67,15 +77,15 @@ A value that a component can render: an xref:reference/glossary.adoc#element[ele
 
 A value that the server puts in the page and in its xref:reference/glossary.adoc#csp[Content Security Policy]. A `script` element runs only when its `nonce` attribute holds this value. See https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce[nonce^] in the MDN documentation.
 
-[[payload]]
-== Payload
-
-The one object that a slot passes to each of its handlers. It holds the props that the screen gives to the slot. See xref:fundamentals/extending-the-ui.adoc#props-and-payload[Props and payload].
-
 [[plugins]]
 == Plugins
 
-The field of the context that registers and removes the handlers of a Zimlet. See xref:fundamentals/extending-the-ui.adoc[Slots and handlers].
+The field of the context that registers and removes the handlers of a Zimlet. See xref:fundamentals/extending-the-ui.adoc[Extension points].
+
+[[registration-name]]
+== Registration name
+
+The name under which a Zimlet registers a handler with `plugins.register`. For a slot it is `slot::` followed by the name of the slot, such as xref:reference/slots/mail/message-viewer.adoc#message-body-top[`slot::message-body-top`]. A data hook name has no `slot::` prefix, such as xref:reference/slots/settings.adoc#settings[`settings`] or xref:reference/slots/content-processors.adoc#email-processor[`messageProcessors:emailProcessor`]. See xref:fundamentals/extending-the-ui.adoc#how-extension-points-work[How extension points work].
 
 [[semver-range]]
 == Semver range
@@ -95,7 +105,7 @@ A Zimlet in the Modern UI that loads another Zimlet from a web address, such as 
 [[slot]]
 == Slot
 
-A named place in a screen of the Modern UI where a Zimlet adds content. A Zimlet registers a handler under the name of the slot. See xref:fundamentals/extending-the-ui.adoc[Slots and handlers].
+A named place in a screen of the Modern UI where a Zimlet adds content. A Zimlet registers a handler under the registration name of the slot, which is `slot::` followed by its name. See xref:fundamentals/extending-the-ui.adoc#how-extension-points-work[How extension points work].
 
 [[store]]
 == Store

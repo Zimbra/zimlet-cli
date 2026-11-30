@@ -7,7 +7,7 @@ The xref:fundamentals/shared-libraries.adoc[Shared libraries] page explains how 
 [#shared-modules]
 == Shared modules
 
-* xref:reference/shims/libraries.adoc[Third-party libraries]: `preact`, `preact/hooks`, `preact/compat`, `preact-render-to-string`, `preact-markup`, `redux-actions`, `moment`, `dompurify`, `react-redux`, `preact-router` and `preact-router/match`.
+* xref:reference/shims/libraries.adoc[Third-party libraries]: `preact`, `preact/hooks`, `preact/compat`, `preact-render-to-string`, `preact-markup`, `redux-actions`, `moment`, `dompurify`, xref:reference/shims/libraries.adoc#react-redux[`react-redux`], xref:reference/shims/libraries.adoc#preact-router[`preact-router`] and xref:reference/shims/libraries.adoc#preact-router-match[`preact-router/match`].
 * xref:reference/shims/components.adoc[Components]: `@zimbra-client/components`.
 ** xref:reference/shims/components/layout.adoc[Layout]
 ** xref:reference/shims/components/menus.adoc[Menus]

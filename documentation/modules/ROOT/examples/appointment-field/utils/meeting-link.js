@@ -12,7 +12,7 @@ const getParts = locations =>
 
 const isMeetingLink = part => part.startsWith(`${MEETING_BASE_URL}/`);
 
-const withText = (locations, parts) => {
+const buildLocations = (locations, parts) => {
 	const rooms = locations.filter(location => !isText(location));
 	const text = parts.join(', ');
 	return text ? [...rooms, text] : rooms;
@@ -23,11 +23,11 @@ export const findMeetingLink = locations => getParts(locations).find(isMeetingLi
 export const addMeetingLink = locations => {
 	const bytes = crypto.getRandomValues(new Uint8Array(8));
 	const room = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-	return withText(locations, [...getParts(locations), `${MEETING_BASE_URL}/${room}`]);
+	return buildLocations(locations, [...getParts(locations), `${MEETING_BASE_URL}/${room}`]);
 };
 
 export const removeMeetingLink = locations =>
-	withText(
+	buildLocations(
 		locations,
 		getParts(locations).filter(part => !isMeetingLink(part))
 	);

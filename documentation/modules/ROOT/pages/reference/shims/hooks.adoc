@@ -2,7 +2,7 @@
 
 The hooks that the xref:reference/glossary.adoc#modern-ui[Modern UI] shares with every xref:reference/glossary.adoc#zimlet[Zimlet]. A hook gives a component data, a function that changes data, or a fact about the environment, without a request that you write. Use one before you send a request yourself, because the Modern UI shares what it has already loaded. Find a hook by the area that it works on. Each area page lists the hooks with their parameters and results.
 
-Hooks come from two modules, `@zimbra-client/hooks` and `@zimbra-client/hooks/graphql`. Four hooks of the first module also load or change server data: `usePreferences`, `useSendMessageMutation`, `useItemActionMutation` and `useMessageSearchQuery`. The import path therefore does not tell a data hook from the others. Every hook documents its own path.
+Hooks come from two modules, `@zimbra-client/hooks` and `@zimbra-client/hooks/graphql`. Four hooks of the first module also load or change server data: xref:reference/shims/hooks/account-and-preferences.adoc#use-preferences[`usePreferences`], xref:reference/shims/hooks/mail.adoc#use-send-message-mutation[`useSendMessageMutation`], xref:reference/shims/hooks/mail.adoc#use-item-action-mutation[`useItemActionMutation`] and xref:reference/shims/hooks/mail.adoc#use-message-search-query[`useMessageSearchQuery`]. The import path therefore does not tell a data hook from the others. Every hook documents its own path.
 
 Call a hook while a component renders. See xref:go-deeper/server-data/data-hooks.adoc[Data hooks] for how to use one, and xref:fundamentals/shared-libraries.adoc[Shared libraries] for how shared modules work.
 
@@ -10,22 +10,22 @@ Call a hook while a component renders. See xref:go-deeper/server-data/data-hooks
 == Areas
 
 [[environment]]pass:[<a class="anchor" href="#environment"></a>]xref:reference/shims/hooks/environment.adoc[Environment]::
-Use these to read the client configuration, report to analytics, react to the size of the window and reach the shared context. Hooks: `useClientConfig`, `useTracking`, `useMediaQuery` and `useZimbraContext`.
+Use these to read the client configuration, report to analytics, react to the size of the window and reach the shared context. Hooks: xref:reference/shims/hooks/environment.adoc#use-client-config[`useClientConfig`], xref:reference/shims/hooks/environment.adoc#use-tracking[`useTracking`], xref:reference/shims/hooks/environment.adoc#use-media-query[`useMediaQuery`] and xref:reference/shims/hooks/environment.adoc#use-zimbra-context[`useZimbraContext`].
 
 [[account-and-preferences]]pass:[<a class="anchor" href="#account-and-preferences"></a>]xref:reference/shims/hooks/account-and-preferences.adoc[Account and preferences]::
-Use these to read the preferences and the account of the signed-in user, and the languages that the user can choose. Hooks: `usePreferences`, `useAccountInfo` and `useAvailableLocalesQuery`.
+Use these to read the preferences and the account of the signed-in user, and the languages that the user can choose. Hooks: `usePreferences`, xref:reference/shims/hooks/account-and-preferences.adoc#use-account-info[`useAccountInfo`] and xref:reference/shims/hooks/account-and-preferences.adoc#use-available-locales-query[`useAvailableLocalesQuery`].
 
 [[mail]]pass:[<a class="anchor" href="#mail"></a>]xref:reference/shims/hooks/mail.adoc[Mail]::
-Use these to send a message, to act on a mail item and to search messages. Hooks: `useSendMessageMutation`, `useOriginalMsgHeader`, `useItemActionMutation` and `useMessageSearchQuery`.
+Use these to send a message, to act on a mail item and to search messages. Hooks: `useSendMessageMutation`, xref:reference/shims/hooks/mail.adoc#use-original-msg-header[`useOriginalMsgHeader`], `useItemActionMutation` and `useMessageSearchQuery`.
 
 [[folders]]pass:[<a class="anchor" href="#folders"></a>]xref:reference/shims/hooks/folders.adoc[Folders]::
-Use these to read the folder tree, to create a folder and to change one. Hooks: `useFoldersQuery`, `useCreateFolderMutation` and `useFolderActionMutation`.
+Use these to read the folder tree, to create a folder and to change one. Hooks: xref:reference/shims/hooks/folders.adoc#use-folders-query[`useFoldersQuery`], xref:reference/shims/hooks/folders.adoc#use-create-folder-mutation[`useCreateFolderMutation`] and xref:reference/shims/hooks/folders.adoc#use-folder-action-mutation[`useFolderActionMutation`].
 
 [[briefcase]]pass:[<a class="anchor" href="#briefcase"></a>]xref:reference/shims/hooks/briefcase.adoc[Briefcase]::
-Use these to share a document, to read the Briefcase folders and to save a document. Hooks: `useDocumentAction`, `useBriefcaseFoldersQuery` and `useSaveDocumentMutation`.
+Use these to share a document, to read the Briefcase folders and to save a document. Hooks: xref:reference/shims/hooks/briefcase.adoc#use-document-action[`useDocumentAction`], xref:reference/shims/hooks/briefcase.adoc#use-briefcase-folders-query[`useBriefcaseFoldersQuery`] and xref:reference/shims/hooks/briefcase.adoc#use-save-document-mutation[`useSaveDocumentMutation`].
 
 [[calendar-and-metadata]]pass:[<a class="anchor" href="#calendar-and-metadata"></a>]xref:reference/shims/hooks/calendar-and-metadata.adoc[Calendar and metadata]::
-Use these to read the calendars of the user and to read and write the custom metadata of an item. Hooks: `useCalendarsData`, `useCustomMetaData` and `useCustomMetaDataMutation`.
+Use these to read the calendars of the user and to read and write the custom metadata of an item. Hooks: xref:reference/shims/hooks/calendar-and-metadata.adoc#use-calendars-data[`useCalendarsData`], xref:reference/shims/hooks/calendar-and-metadata.adoc#use-custom-meta-data[`useCustomMetaData`] and xref:reference/shims/hooks/calendar-and-metadata.adoc#use-custom-meta-data-mutation[`useCustomMetaDataMutation`].
 
 [#next-step]
 == Next step

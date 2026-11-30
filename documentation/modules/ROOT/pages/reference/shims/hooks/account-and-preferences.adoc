@@ -1,6 +1,6 @@
 = Account and preferences
 
-Three hooks that read what the Modern UI knows about the signed-in user: the preferences, the account and the languages to choose from. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] must follow a setting, show a value of the account or read its own configuration. `usePreferences` and `useAccountInfo` come from `@zimbra-client/hooks`, and `useAvailableLocalesQuery` from `@zimbra-client/hooks/graphql`. A value that the Modern UI has already loaded needs no new request.
+Three hooks that read what the Modern UI knows about the signed-in user: the preferences, the account and the languages to choose from. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] must follow a setting, show a value of the account or read its own configuration. `usePreferences` comes from `@zimbra-client/hooks`, and `useAccountInfo` and `useAvailableLocalesQuery` from `@zimbra-client/hooks/graphql`. A value that the Modern UI has already loaded needs no new request.
 
 [#members]
 == Members
@@ -99,8 +99,9 @@ An object with the same properties as the result of <<use-preferences,`usePrefer
 
 * `id` and `name`: the identifier and the name of the account.
 * `attrs`: the settings and the feature switches of the account, such as `zimbraMailQuota` and `zimbraFeatureCalendarEnabled`.
-* `zimlets`: the Zimlets that are enabled for the account, each with its configuration.
-* `props`: the properties that Zimlets saved for the user. Each has `zimlet`, `name` and `_content`.
+* `license`: the license of the server, with `status` (string, such as `OK` or `EXPIRED`) and `attr` (array of object, each with `name` and `_content`). Pass it to xref:reference/shims/utilities/smime-and-calendar.adoc#is-server-smime-feature-available[`isServerSMIMEFeatureAvailable`].
+* `zimlets`: an object whose `zimlet` field is an array with one item for each Zimlet that is enabled for the account. Each item holds arrays, among them `zimlet` (the name and label) and `zimletConfig` (the configuration). Read it as `data.accountInfo.zimlets.zimlet`.
+* `props`: an object whose `prop` field is an array of the properties that Zimlets saved for the user. Each item has `zimlet`, `name` and `_content`. Read it as `data.accountInfo.props.prop`.
 * `used`: the storage that the account uses, in bytes.
 
 === Usage notes

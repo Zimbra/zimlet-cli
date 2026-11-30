@@ -110,7 +110,7 @@ None.
 
 === Returns
 
-An object, or `undefined` when the Modern UI does not run in the desktop app. The desktop app defines the fields of the object, and they are not documented here. Active Zimlets use `rendererIpc`, with its methods `callIpcRenderer`, `listenToIpcEvent` and `removeIpcListener`, and `getConstants()`.
+An object, or `undefined` when the Modern UI does not run in the desktop app. The desktop app defines the fields of the object. Active Zimlets use `rendererIpc`, with its methods `callIpcRenderer`, `listenToIpcEvent` and `removeIpcListener`, and `getConstants()`.
 
 === Usage notes
 
@@ -154,7 +154,7 @@ Removes the stored token and sets the token of the clients in `context` to `null
 [#get-csp-nonce]
 == getCspNonce
 
-Returns the nonce of the page, or `null` when the server gave none. A xref:reference/glossary.adoc#nonce[nonce] is a value that the server puts in the page and in its policy. The server can send a xref:reference/glossary.adoc#csp[Content Security Policy] (CSP). A policy can allow a script only when its `nonce` attribute holds this value. Use `getCspNonce` when your Zimlet adds a `script` element to the page itself and must set that attribute.
+Returns the nonce of the page, or `null` when the server gave none. A nonce is a value that the server puts in the page and in its policy. The server can send a Content Security Policy (CSP). A policy can allow a script only when its `nonce` attribute holds this value. Use `getCspNonce` when your Zimlet adds a `script` element to the page itself and must set that attribute.
 
 === Signature
 

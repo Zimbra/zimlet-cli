@@ -2,7 +2,7 @@
 
 Runs a function after every action that is dispatched to the store. Use it when your Zimlet must react to a change of the state, for example to wait until the account has loaded and then do something once.
 
-WARNING: Do not call `subscribe` while a component renders. Every render adds another listener, and nothing removes it, so listeners pile up and each one runs after every action. In a component, read the state with https://redux.js.org/react-redux/api/hooks#useselector[`useSelector`^] from `react-redux` instead. It subscribes for you and stops when the component is removed. Use `subscribe` where no component is running, such as in `init()`, for example to register or remove a handler when the state changes.
+WARNING: Do not call `subscribe` while a component renders. Every render adds another listener, and nothing removes it, so listeners pile up and each one runs after every action. In a component, read the state with https://redux.js.org/react-redux/api/hooks#useselector[`useSelector`^] from xref:reference/shims/libraries.adoc#react-redux[`react-redux`] instead. It subscribes for you and stops when the component is removed. Use `subscribe` where no component is running, such as in `init()`, for example to register or remove a handler when the state changes.
 
 [#signature]
 == Signature

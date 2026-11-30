@@ -26,19 +26,19 @@ The badge must sit beside the sender in the row, and the shortcuts belong with t
 [#the-slots]
 === The slots
 
-`slot::mail-sender`::
-The sender names in every row of the message list, on every window width and in search results. The slot shows what the handlers return in place of the names, and shows the names when no handler returns a value. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/mail/mail-list-and-sidebar.adoc#mail-sender[`slot::mail-sender`]::
+The sender names in every row of the message list, on every window width and in search results. The slot shows what the handlers return in place of the names, and shows the names when no handler returns a value. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
-`slot::folder-group`::
-The folder list of Mail, Calendar, Contacts and Briefcase. In Mail it sits below the *Folders* group and before the shared folders, the saved searches and the tags. The slot passes nothing to the handler. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/app-shell/folder-list.adoc#folder-group[`slot::folder-group`]::
+The folder list of Mail, Calendar, Contacts and Briefcase. In Mail it sits below the *Folders* group and before the shared folders, the saved searches and the tags. The slot passes nothing to the handler. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
 
-`slot::folder-list-end`::
+xref:reference/slots/app-shell/folder-list.adoc#folder-list-end[`slot::folder-list-end`]::
 The bottom of the folder list, below the tags. Choose it for a tip or a note, and not for a group that belongs with the folders.
 
-`slot::mail-sidebar-footer`::
+xref:reference/slots/mail/mail-list-and-sidebar.adoc#mail-sidebar-footer[`slot::mail-sidebar-footer`]::
 Below the folder list in Mail only. Choose it when the content is of no use in Calendar, Contacts or Briefcase.
 
 To add an item to the menus of a message, see xref:build-by-goal/recipe-mail-action-menu.adoc[Add a mail menu item].
@@ -154,7 +154,7 @@ Called when the user chooses the heading or its arrow, or presses *Enter* on it.
 
 The content is the `children` of the group, drawn below the heading while the group is open. See xref:reference/shims/components/navigation.adoc#folder-list-group[Navigation] for the other props.
 
-The `Icon` component draws the arrow beside each link. xref:build-by-goal/recipe-message-banner.adoc#icon[Show a message banner] explains it.
+The xref:reference/shims/blocks/display-and-layout.adoc#icon[`Icon`] component draws the arrow beside each link. xref:build-by-goal/recipe-message-banner.adoc#icon[Show a message banner] explains it.
 
 [#register-the-handlers]
 == Register the handlers
@@ -204,16 +204,16 @@ The outlined badges are in the two rows from partner domains. The row of James M
 == If it didn't work
 
 No badge shows.::
-* Cause: The Zimlet is not loaded, the handler is registered under another key, or the sender is not on the list. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows *Running*. Check that the key is `slot::mail-sender` and that you register in `init()`. Check the domain in `constants/index.js` against the address of the sender.
+* Cause: The Zimlet is not loaded, the handler is registered under another registration name, or the sender is not on the list. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows *Running*. Check that the registration name is `slot::mail-sender` and that you register in `init()`. Check the domain in `constants/index.js` against the address of the sender.
 
 The names of every row are gone.::
 * Cause: The handler returns the component for every message and not only for partners, or it returns a component that draws no names.
 * Fix: Return `null` when `findPartner` finds nothing, and draw `emailAddresses` in the component.
 
 No *Partners* group shows.::
-* Cause: The key is not `slot::folder-group`, or the folder list has no folders to show yet.
-* Fix: Check the key and that you register in `init()`. Reload the page and open a screen that has folders.
+* Cause: The registration name is not `slot::folder-group`, or the folder list has no folders to show yet.
+* Fix: Check the registration name and that you register in `init()`. Reload the page and open a screen that has folders.
 
 The heading of the group is empty.::
 * Cause: The `name` prop holds a key that the dictionary does not have, or the component is not wrapped with `withIntl`.

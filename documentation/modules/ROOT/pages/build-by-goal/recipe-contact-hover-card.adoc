@@ -25,21 +25,21 @@ The mark must show next to an address and in the cards that show it. Four slots 
 [#the-slots]
 === The slots
 
-`slot::contact-hover-card-details`::
+xref:reference/slots/contacts.adoc#contact-hover-card-details[`slot::contact-hover-card-details`]::
 In the card that opens when the user rests the pointer on an address for about a second. The slot is in the column of details, below the email address and the phone number.
 
-`slot::contact-card-item`::
+xref:reference/slots/contacts.adoc#contact-card-item[`slot::contact-card-item`]::
 In the details of a contact in Contacts, below the phone numbers. It shows when the user selects a contact in the list.
 
-`slot::address-pill`::
+xref:reference/slots/composer/editor-and-addresses.adoc#address-pill[`slot::address-pill`]::
 In front of the name of an address in the sender and recipient lines of an open message and of an event invitation. It is also inside the pills of the composer.
 
-Look up each slot in the xref:reference/slots.adoc[slot index].
+Look up each slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
 
-`slot::contact-input-token:button-inner-content`::
+xref:reference/slots/composer/editor-and-addresses.adoc#contact-input-token-button-inner-content[`slot::contact-input-token:button-inner-content`]::
 Inside the pills of the composer only, in front of the name. Choose it instead of `address-pill` when the mark must not show in a message.
 
 Register one handler for one mark. The composer renders both `address-pill` and `contact-input-token:button-inner-content`, so a Zimlet that registers the same mark for both shows it twice there.
@@ -165,7 +165,7 @@ include::example$contact-hover-card/components/vip-details/index.js[]
 include::example$contact-hover-card/components/vip-details/style.less[]
 ----
 
-`VipMark` draws the star with `Icon` from `@zimbra-client/blocks`, and not with the `lucide-preact` component directly. Without `Icon`, you set the pixel size of every icon yourself. With it, the icon takes a named size, so it matches the other icons of the Modern UI. The example uses these props:
+`VipMark` draws the star with xref:reference/shims/blocks/display-and-layout.adoc#icon[`Icon`] from `@zimbra-client/blocks`, and not with the `lucide-preact` component directly. Without `Icon`, you set the pixel size of every icon yourself. With it, the icon takes a named size, so it matches the other icons of the Modern UI. The example uses these props:
 
 `name`::
 The icon component, here `StarIcon` from `lucide-preact`. The build copies `lucide-preact` into your Zimlet, as xref:fundamentals/shared-libraries.adoc[Shared libraries] explains.
@@ -176,14 +176,14 @@ The icon component, here `StarIcon` from `lucide-preact`. The build copies `luci
 `fill`::
 `currentColor`, so that the star is filled with the colour of the text. `Icon` passes it on to the icon.
 
-The link is a `Button` in the style of a link, as xref:build-by-goal/recipe-appointment-field.adoc#button-as-link[The Button as a link] describes. xref:build-by-goal/recipe-server-data.adoc#button[The Button component] explains the component. Both components load their texts with `withIntl`.
+The link is a xref:reference/shims/blocks/buttons-and-progress.adoc#button[`Button`] in the style of a link, as xref:build-by-goal/recipe-appointment-field.adoc#button-as-link[The Button as a link] describes. xref:build-by-goal/recipe-server-data.adoc#button[The Button component] explains the component. Both components load their texts with `withIntl`.
 
 [#register-the-handlers]
 == Register the handlers
 
 In `init()`, add the state first, then register the handlers and start to load the list. The star needs only the props of its slot, so the handler is the component. The card handler also needs the batch client and the `notify` action, so it passes only those on, not the whole store. One function serves both card slots.
 
-Each slot passes the address as the xref:fundamentals/extending-the-ui.adoc#props-and-payload[prop] `email`. `contact-hover-card-details` and `contact-card-item` also pass `contact`, the saved contact of the address. In the hover card, `contact` is an empty object while the contact loads and when the address is not a saved contact. The example does not use it.
+Each slot passes the address as the xref:fundamentals/extending-the-ui.adoc#slot-arguments[prop] `email`. `contact-hover-card-details` and `contact-card-item` also pass `contact`, the saved contact of the address. In the hover card, `contact` is an empty object while the contact loads and when the address is not a saved contact. The example does not use it.
 
 `contact-card-item` passes the first address of the plain *Email* field of the contact. A contact that has only a work or home address passes none, so the handler of the card slots draws nothing when `email` is empty.
 
@@ -238,8 +238,8 @@ The outlined star and link are yours.
 == If it didn't work
 
 The star and the link do not show.::
-* Cause: The Zimlet is not loaded, or the handlers are registered under other keys. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the keys are `slot::address-pill` and `slot::contact-hover-card-details`, and that you register in `init()`. Reload the page.
+* Cause: The Zimlet is not loaded, or the handlers are registered under other registration names. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the registration names are `slot::address-pill` and `slot::contact-hover-card-details`, and that you register in `init()`. Reload the page.
 
 The link does not respond.::
 * Cause: The list has not loaded. The read of the list failed, or the reducer was added under another name than the one that the hooks read.

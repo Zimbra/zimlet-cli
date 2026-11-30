@@ -203,7 +203,7 @@ dispatch(closeEventTabThunk(tab));
 
 === Returns
 
-A function `(dispatch: (action: any) => any, getState: () => object) => void`. Dispatch it with `useDispatch` of `react-redux`. See xref:go-deeper/redux.adoc[Redux]. The dispatch returns nothing.
+A function `(dispatch: (action: any) => any, getState: () => object) => void`. Dispatch it with `useDispatch` of xref:reference/shims/libraries.adoc#react-redux[`react-redux`]. See xref:go-deeper/redux.adoc[Redux]. The dispatch returns nothing.
 
 === Usage notes
 

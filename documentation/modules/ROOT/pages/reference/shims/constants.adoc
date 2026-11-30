@@ -184,7 +184,7 @@ The extensions and their kinds:
 [#zimbra-zimlet-events]
 == ZIMBRA_ZIMLET_EVENTS
 
-The names of the app events that the Modern UI announces, such as sending a message or logging out. Use it for the first argument of `on` and `off` of `zimletEventEmitter`, so that your code does not depend on the text of a name. See xref:go-deeper/app-events.adoc[App events] for when each event is sent, its data and how to add and remove a listener.
+The names of the app events that the Modern UI announces, such as sending a message or logging out. Use it for the first argument of `on` and `off` of xref:reference/shims/utilities/browser-and-app.adoc#zimlet-event-emitter[`zimletEventEmitter`], so that your code does not depend on the text of a name. See xref:go-deeper/app-events.adoc[App events] for when each event is sent, its data and how to add and remove a listener.
 
 === Signature
 
