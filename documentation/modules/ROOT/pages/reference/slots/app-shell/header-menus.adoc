@@ -1,6 +1,6 @@
 = Header menus
 
-The header has two drop-down menus that a xref:reference/glossary.adoc#zimlet[Zimlet] can extend. The *Settings and more* menu opens from the gear icon, and the account menu opens from the avatar. Add a link or an action next to the entries that users already look for there. To hide the *About* or *Language* item, use the slots of xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. The account menu also opens the *Change Password* dialog, which has a slot for text. A narrow window also shows both menus in the header of the sidebar. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The header has two drop-down menus that a xref:reference/glossary.adoc#zimlet[Zimlet] can extend. The *Settings and more* menu opens from the gear icon, and the account menu opens from the avatar. Add a link or an action next to the entries that users already look for there. To hide the *About* or *Language* item, use the slots of xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. The account menu also opens the *Change Password* dialog, which has a slot for text. A narrow window also shows both menus in the header of the sidebar. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

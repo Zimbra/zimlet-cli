@@ -23,21 +23,21 @@ The item must be in the menu that opens when the user right-clicks an event, and
 [#the-slots]
 === The slots
 
-`slot::action-menu-event-context-menu`::
+xref:reference/slots/calendar/events-and-appointments.adoc#action-menu-event-context-menu[`slot::action-menu-event-context-menu`]::
 The context menu of an event, which opens when the user right-clicks an event in the calendar. The item comes at the end of the first group, after *Show Original*.
 
-`slot::action-menu-event-more`::
+xref:reference/slots/calendar/events-and-appointments.adoc#action-menu-event-more[`slot::action-menu-event-more`]::
 The *More Options* menu with three dots, in the toolbar above an open event. The item comes at the end of the first group, after *Show Original*. The toolbar has this menu in the desktop layout only.
 
-Look up the slots in the xref:reference/slots.adoc[slot index].
+Look up the slots in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
 
-`slot::action-menu-mail-more`::
+xref:reference/slots/mail/mail-menus-and-actions.adoc#action-menu-mail-more[`slot::action-menu-mail-more`]::
 The menus of a message. Choose it for an action on a message, as xref:build-by-goal/recipe-mail-action-menu.adoc[Add a mail menu item] shows.
 
-`slot::calendar-appointment-edit-video-call`::
+xref:reference/slots/calendar/events-and-appointments.adoc#calendar-appointment-edit-video-call[`slot::calendar-appointment-edit-video-call`]::
 The form in which the user creates or edits an event. Choose it for a control that sets a value of the event, as xref:build-by-goal/recipe-appointment-field.adoc[Enhance the event location field] shows.
 
 [#set-up-the-project]
@@ -86,7 +86,7 @@ include::example$calendar-event-menu/utils/get-export-path.js[]
 include::example$calendar-event-menu/hooks/use-export-event.js[]
 ----
 
-The hook returns a function that takes an event. It turns the path into the full address with `zimbraBatchClient.resolve`, as xref:reference/context/batch-client/resolve.adoc[resolve] describes, and starts the download with `startAttachmentDownloadProcess`. The function comes from `@zimbra-client/util`, as xref:reference/shims/utilities.adoc[Utilities] lists. It takes the address and the name of the file, and the browser downloads the file as it does for an attachment.
+The hook returns a function that takes an event. It turns the path into the full address with `zimbraBatchClient.resolve`, as xref:reference/context/batch-client/resolve.adoc[resolve] describes, and starts the download with xref:reference/shims/utilities/browser-and-app.adoc#start-attachment-download-process[`startAttachmentDownloadProcess`]. The function comes from `@zimbra-client/util`, as xref:reference/shims/utilities.adoc[Utilities] lists. It takes the address and the name of the file, and the browser downloads the file as it does for an attachment.
 
 [#build-the-item]
 == Build the menu item
@@ -99,12 +99,12 @@ Both slots pass the event that the menu belongs to as `eventToDisplay`. Both pas
 include::example$calendar-event-menu/components/export-event-item/index.js[]
 ----
 
-The component reads the texts with `<Text>` and is wrapped with `withIntl`, so that it finds the texts of your Zimlet. See xref:go-deeper/localization.adoc[Localization] for the approach.
+The component reads the texts with xref:reference/shims/localization.adoc#text[`<Text>`] and is wrapped with `withIntl`, so that it finds the texts of your Zimlet. See xref:go-deeper/localization.adoc[Localization] for the approach.
 
 [#action-menu-item]
 === The ActionMenuItem component
 
-`ActionMenuItem` draws one entry of an action menu. The recipe xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[Add menu items to the app] explains it. This example uses two props:
+xref:reference/shims/components/menus.adoc#action-menu-item[`ActionMenuItem`] draws one entry of an action menu. The recipe xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[Add menu items to the app] explains it. This example uses two props:
 
 `onClick`::
 Runs when the user chooses the item. It starts the download.
@@ -155,8 +155,8 @@ The outlined three dots button opens the menu, and the outlined *Export as .ics 
 == If it didn't work
 
 The item is not in the menu.::
-* Cause: The Zimlet is not loaded, or a handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the keys are `slot::action-menu-event-context-menu` and `slot::action-menu-event-more`, and that you register in `init()`. Reload the page and open the menu again.
+* Cause: The Zimlet is not loaded, or a handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the registration names are `slot::action-menu-event-context-menu` and `slot::action-menu-event-more`, and that you register in `init()`. Reload the page and open the menu again.
 
 The item is in the context menu but not in the *More Options* menu.::
 * Cause: The window is too narrow. The toolbar of an open event has the *More Options* menu in the desktop layout only.

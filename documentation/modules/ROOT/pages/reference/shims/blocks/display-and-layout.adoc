@@ -78,7 +78,7 @@ An `a`, a `div` or the element of `componentClass`, with the content and, while 
 [#icon]
 == Icon
 
-An icon at a standard size. Use it for every icon that your own component draws, so that sizes match the Modern UI. Pass an icon component from the https://lucide.dev/guide/preact[lucide-preact^] library as `name`. Components that have an `icon` prop, such as `Button`, take the icon component itself and size it for you.
+An icon at a standard size. Use it for every icon that your own component draws, so that sizes match the Modern UI. Pass an icon component from the https://lucide.dev/guide/preact[lucide-preact^] library as `name`. Components that have an `icon` prop, such as xref:reference/shims/blocks/buttons-and-progress.adoc#button[`Button`], take the icon component itself and size it for you.
 
 === Signature
 
@@ -123,7 +123,7 @@ An `svg` element with `role="img"`.
 === Usage notes
 
 * A string as `name`, such as `name="star"`, shows no icon. The Modern UI logs `Icon => received name as string` in the browser console.
-* The icon has no text. Set `aria-label` on it, or put text beside it, so that a screen reader can name it. A prop such as `aria-label` can hold a `<Text>` element. The icon replaces it with the translated text. See xref:go-deeper/localization.adoc[Localization].
+* The icon has no text. Set `aria-label` on it, or put text beside it, so that a screen reader can name it. A prop such as `aria-label` can hold a xref:reference/shims/localization.adoc#text[`<Text>`] element. The icon replaces it with the translated text. See xref:go-deeper/localization.adoc[Localization].
 * The icons of `lucide-preact` are vertically centred in a line of text.
 * Do not set a pixel size with `width`, or a number as `size`. Choose the closest value of <<icon-size,`size`>>, or set <<icon-custom-size,`customSize`>> when no value fits.
 

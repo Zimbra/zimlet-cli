@@ -1,7 +1,7 @@
 = Breaking changes
 :keywords: EBADENGINE, Unsupported engine, ERESOLVE, unable to resolve dependency tree, legacy-peer-deps, npm ci, package-lock.json, Error executing transformer, ERR_REQUIRE_ASYNC_MODULE, Cannot use import statement outside a module, zimlet.config.js, Build failed, export default from, Can't resolve 'raw-loader', Can't resolve 'preact-i18n', Can't resolve 'recompose', Can't resolve 'preact-pwa-install', Can't resolve 'preact-context-provider', ESLint couldn't find an eslint.config file, Cannot read properties of undefined, received name as string, BackArrow, NODE_ENV, Module not found
 
-Moving an existing xref:reference/glossary.adoc#zimlet[Zimlet] to `zimlet` 20.0.0 and Modern UI 5.0.0, which you use together, can break its build or its behaviour. A move from `zimlet` 18 brings all the changes at once. Do not stop at `zimlet` 19.0.0, an intermediate release that lacks parts of Modern UI 5.0.0 support.
+Moving an existing xref:reference/glossary.adoc#zimlet[Zimlet] to `zimlet` 20.0.0 and Modern UI 5.0.0 (Zimbra 10.1.23), which you use together, can break its build or its behaviour. A move from `zimlet` 18 brings all the changes at once. Do not stop at `zimlet` 19.0.0, an intermediate release that lacks parts of Modern UI 5.0.0 support.
 
 The major changes are:
 
@@ -9,7 +9,7 @@ The major changes are:
 * esbuild replaces Babel in the build.
 * The Modern UI no longer shares several libraries, such as `preact-i18n` and `recompose`, and no longer provides legacy context.
 * A Zimlet packaged with a version range that excludes 5.0.0 is left out of Modern UI 5.0.0.
-* A Zimbra server 10.1.22 or later enforces a Content Security Policy that can block code.
+* A Zimbra server 10.1.23 or later enforces a Content Security Policy that can block code.
 
 Check the changes below when you update a Zimlet, or when a Zimlet that worked before no longer builds or fails in the Modern UI.
 
@@ -45,7 +45,7 @@ Modern UI behaviour updates::
 * <<icon-name-string,Icon names as strings>>
 * <<markup-text-encoding,MarkupText encodes field values>>
 
-Content Security Policy enforcement (Zimbra 10.1.22)::
+Content Security Policy enforcement (Zimbra 10.1.23)::
 * <<content-security-policy-upgrade,Content Security Policy of the Modern UI>>
 
 [#already-on-19]
@@ -54,8 +54,8 @@ Content Security Policy enforcement (Zimbra 10.1.22)::
 `zimlet` 20.0.0 adds three things to `zimlet` 19.0.0. All other changes below apply to both.
 
 * <<back-arrow-removed,BackArrow removed>>: `zimlet` 20.0.0 no longer shares `BackArrow`.
-* `getCspNonce` is new in `@zimbra-client/util`. See <<csp-script-nonce,Add the nonce to a script>>.
-* `unsafeHtml` is new in `@zimbra/preact-i18n`. See <<markup-text-encoding,MarkupText encodes field values>>.
+* xref:reference/shims/utilities/browser-and-app.adoc#get-csp-nonce[`getCspNonce`] is new in `@zimbra-client/util`. See <<csp-script-nonce,Add the nonce to a script>>.
+* xref:reference/shims/localization.adoc#unsafe-html[`unsafeHtml`] is new in `@zimbra/preact-i18n`. See <<markup-text-encoding,MarkupText encodes field values>>.
 
 [#node-js-and-npm-updates]
 == Node.js and npm updates
@@ -193,7 +193,7 @@ The Modern UI shares libraries and helpers with each Zimlet, so a Zimlet does no
 [#preact-i18n]
 === preact-i18n replaced by @zimbra/preact-i18n
 
-*What changed:* The Modern UI shares the localization library as `@zimbra/preact-i18n`. The names are the same: `Text`, `MarkupText`, `Localizer`, `IntlContext`, `IntlProvider`, `intl`, `translate`, `useText` and `withText`. `unsafeHtml` is added in `zimlet` 20.0.0. See xref:go-deeper/localization.adoc[Localization].
+*What changed:* The Modern UI shares the localization library as `@zimbra/preact-i18n`. The names are the same: xref:reference/shims/localization.adoc#text[`Text`], xref:reference/shims/localization.adoc#markup-text[`MarkupText`], xref:reference/shims/localization.adoc#localizer[`Localizer`], xref:reference/shims/localization.adoc#intl-context[`IntlContext`], xref:reference/shims/localization.adoc#intl-provider[`IntlProvider`], `intl`, xref:reference/shims/localization.adoc#translate[`translate`], xref:reference/shims/localization.adoc#use-text[`useText`] and xref:reference/shims/localization.adoc#with-text[`withText`]. `unsafeHtml` is added in `zimlet` 20.0.0. See xref:go-deeper/localization.adoc[Localization].
 
 *Action required:* If a file still imports `preact-i18n`:
 
@@ -211,7 +211,7 @@ import { Text, useText } from '@zimbra/preact-i18n';
 [#recompose-removed]
 === recompose removed
 
-*What changed:* The tool no longer shares `recompose`. Three helpers keep working under the same names, from `@zimbra-client/util`: `withProps`, `branch` and `getContext`. The tool shares no other helper of the library.
+*What changed:* The tool no longer shares `recompose`. Three helpers keep working under the same names, from `@zimbra-client/util`: xref:reference/shims/hocs/composition.adoc#with-props[`withProps`], `branch` and xref:reference/shims/utilities/browser-and-app.adoc#get-context[`getContext`]. The tool shares no other helper of the library.
 
 *Action required:* If a file imports from `recompose`:
 
@@ -284,7 +284,7 @@ const { removeSlot } = context.store.zimletRedux.actions.zimlets;
 
 *What changed:* The Modern UI no longer shares `BackArrow` from `@zimbra-client/components`. The build still succeeds, because it does not check the names that you import. The name is `undefined` when the Zimlet runs. See xref:help-and-migration/known-limitations-and-gaps.adoc#shared-libraries[Shared libraries] under the known limitations.
 
-*Action required:* If a component renders `<BackArrow />`, draw the arrow with the `Icon` component of `@zimbra-client/blocks` and `ArrowLeftIcon` from `lucide-preact`.
+*Action required:* If a component renders `<BackArrow />`, draw the arrow with the xref:reference/shims/blocks/display-and-layout.adoc#icon[`Icon`] component of `@zimbra-client/blocks` and `ArrowLeftIcon` from `lucide-preact`.
 
 [[error-back-arrow-removed]]*Related error:* A component that renders `<BackArrow />` fails when the Zimlet runs.
 
@@ -368,7 +368,7 @@ import { StarIcon } from 'lucide-preact';
 [#content-security-policy-upgrade]
 == Content Security Policy enforcement
 
-This applies to Zimbra 10.1.22 and later. From version 20.0.0, the `zimlet` tool exposes `getCspNonce`, which one fix below needs.
+This applies to Zimbra 10.1.23 and later. From version 20.0.0, the `zimlet` tool exposes `getCspNonce`, which one fix below needs.
 
 The Modern UI runs under a Content Security Policy (CSP). A CSP is a set of rules that the server sends with the page. It says where scripts, styles, images, frames and network requests may come from, and the browser blocks everything else. The server sends the policy for the Modern UI and enforces it by default. A new random value, the nonce, goes into every page that the Modern UI loads. Your Zimlet runs in that page, so a Zimlet that worked before can fail after the server starts to enforce the policy.
 
@@ -478,12 +478,17 @@ Styles from your Less and CSS files need no change, because the Modern UI adds t
 [#csp-sideloader]
 === Load a Zimlet from the development server
 
-The Modern UI loads a Zimlet from the development server with a network request. Under the default policy, that request to `+https://localhost:8081/index.js+` is blocked, and the sideloader cannot load the Zimlet. Ask the administrator to add `+https://localhost:8081/index.js+` to the `connect-src` part of the policy, and do this only on a development server. See xref:run-package-deploy/run-and-debug.adoc#load-with-the-sideloader[Load the Zimlet with the sideloader].
+The Modern UI loads a Zimlet from the development server with a network request. Under the default policy, that request to `+https://localhost:<port>/index.js+` is blocked, and the sideloader cannot load the Zimlet. Develop Zimlets on a development server, and not on a production server, because the policy must allow your machine. To continue development:
+
+. Ask the administrator to add the origin `+https://localhost:<port>+` to the `connect-src` part of the policy, and to restart the proxy. Use the port that `zimlet watch` prints, which is 8081 by default. The steps are in xref:getting-started/setup-environment.adoc#allow-csp[Allow your development server in the Content Security Policy].
+. Load your Zimlet again, as xref:run-package-deploy/run-and-debug.adoc#load-with-the-sideloader[Load the Zimlet with the sideloader] describes.
+
+An origin allows every file that the development server serves, as xref:go-deeper/server-data/fetch.adoc#blocked-requests[When the browser blocks a request] describes.
 
 [#csp-check]
 === Check the result
 
-Open the Modern UI, load your Zimlet and use each of its features with the xref:run-package-deploy/run-and-debug.adoc#browser-console[browser console] open. The console shows no message that contains `Content Security Policy`. To list the violations of a test server without blocking anything, an administrator sets the `zimbraReverseProxyModernCSP` attribute to `report-only`. The default value is `enforce`.
+Open the Modern UI, load your Zimlet and use each of its features with the xref:run-package-deploy/run-and-debug.adoc#browser-console[browser console] open. The console shows no message that contains `Content Security Policy`. To list the violations of a development server without blocking anything, an administrator sets the `zimbraReverseProxyModernCSP` attribute to `report-only`. The default value is `enforce`.
 
 [#next-step]
 == Next step

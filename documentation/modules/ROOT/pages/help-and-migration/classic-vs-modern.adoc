@@ -57,7 +57,7 @@ In the Modern UI, slots such as `message-body-top` and `contact-card-item` show 
 Find text in a message and make it clickable (`onFindMsgObjects`, `contentObject`, `match`, `clicked`)::
 A Classic Zimlet looks for a pattern in the text of a message, such as a phone number, and turns each match into a link. `match` finds the text, and `clicked` runs when the user clicks it.
 +
-In the Modern UI, content processors such as `messageProcessors:emailProcessor` change the message before it shows, for example to turn matched text into links. The code that finds the text is your own. See xref:reference/slots/content-processors.adoc[Content processors].
+In the Modern UI, content processors such as xref:reference/slots/content-processors.adoc#email-processor[`messageProcessors:emailProcessor`] change the message before it shows, for example to turn matched text into links. The code that finds the text is your own. See xref:reference/slots/content-processors.adoc[Content processors].
 
 Show a card when the user points at an address (`onEmailHover`)::
 A Classic Zimlet shows its own tooltip or card when the user holds the pointer over an email address in a message. `onEmailHover` receives the address and the position of the pointer.
@@ -106,17 +106,17 @@ In the Modern UI, the calendar subscription slots do this. See xref:reference/sl
 Let users change options and save them (`userProperties`, `createPropertyEditor`)::
 A Classic Zimlet declares user properties in its descriptor and can build its own screen to edit them. The Classic UI saves the values for the user.
 +
-In the Modern UI, the `settings` key adds a section to the Settings dialog. See xref:reference/slots/settings.adoc[Settings].
+In the Modern UI, the `settings` data hook adds a section to the Settings dialog. See xref:reference/slots/settings.adoc[Settings].
 
 Add a preference to a built-in page, or save a preference (`onZmPreferencesApp_registerPrefs`)::
 A Classic Zimlet registers preferences of its own when the Classic UI registers its preferences. `onZmPreferencesApp_registerPrefs` runs at that moment.
 +
-In the Modern UI, add a control to a built-in settings page with a page slot. Save its value with the `settings` key and a field of type `userPref`. See xref:reference/slots/settings.adoc#saving-a-value[Saving a value] and xref:build-by-goal/recipe-settings/existing-section.adoc[Add a control to a built-in settings page].
+In the Modern UI, add a control to a built-in settings page with a page slot. Save its value with the `settings` data hook and a field of type `userPref`. See xref:reference/slots/settings.adoc#saving-a-value[Saving a value] and xref:build-by-goal/recipe-settings/existing-section.adoc[Add a control to a built-in settings page].
 
 Read values that an administrator sets (`getConfig`)::
 A Classic Zimlet reads a value by name from the configuration that an administrator set for the Zimlet. `getConfig` returns it.
 +
-In the Modern UI, the `config_template.xml` file holds the values, and `useAccountInfo` reads them. See xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration].
+In the Modern UI, the `config_template.xml` file holds the values, and xref:reference/shims/hooks/account-and-preferences.adoc#use-account-info[`useAccountInfo`] reads them. See xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration].
 
 Call a Zimbra server request (`AjxSoapDoc`, `sendRequest`)::
 A Classic Zimlet builds a Zimbra request with `AjxSoapDoc`, sends it with `sendRequest` and reads the response, for example to work with mail or contacts.
@@ -126,7 +126,7 @@ In the Modern UI, use a data hook when one covers the data, and `zimbraBatchClie
 Read the folders of the user (`appCtxt.getFolderTree`)::
 A Classic Zimlet reads the folder tree of the user, for example to let the user pick a folder. `appCtxt.getFolderTree` returns it.
 +
-In the Modern UI, the `useFoldersQuery` hook reads the folders. To list the messages that match a search in your own component, use `useMessageSearchQuery`. To change a folder or an item, use `useFolderActionMutation` or `useItemActionMutation`. See xref:reference/shims/hooks/folders.adoc[Folders] and xref:reference/shims/hooks/mail.adoc[Mail].
+In the Modern UI, the xref:reference/shims/hooks/folders.adoc#use-folders-query[`useFoldersQuery`] hook reads the folders. To list the messages that match a search in your own component, use xref:reference/shims/hooks/mail.adoc#use-message-search-query[`useMessageSearchQuery`]. To change a folder or an item, use xref:reference/shims/hooks/folders.adoc#use-folder-action-mutation[`useFolderActionMutation`] or xref:reference/shims/hooks/mail.adoc#use-item-action-mutation[`useItemActionMutation`]. See xref:reference/shims/hooks/folders.adoc[Folders] and xref:reference/shims/hooks/mail.adoc[Mail].
 
 Store data in the mailbox (`ZmMetaData`)::
 A Classic Zimlet keeps its own data on the server, in the mailbox of the user, with `ZmMetaData`.
@@ -214,7 +214,7 @@ Classic hooks: `onEditAppt_updateAttendees`, `onEditAppt_updateTime`, `onZmApptE
 Check or change a built-in preference when the user saves it::
 A Classic Zimlet checks or changes a built-in preference when the user edits or saves it, for example to validate an email address.
 +
-In the Modern UI, the `afterSave` function of the `settings` key runs when the user chooses *Save*. It receives the state of the dialog, so you can read the built-in values, but it cannot stop or change the save. `handleValidityOfTabs` can disable *Save* for the values of your own section. To change how a built-in control checks its value, no alternative exists. See xref:reference/slots/settings.adoc#settings-object[Settings object].
+In the Modern UI, the `afterSave` function of the `settings` data hook runs when the user chooses *Save*. It receives the state of the dialog, so you can read the built-in values, but it cannot stop or change the save. `handleValidityOfTabs` can disable *Save* for the values of your own section. To change how a built-in control checks its value, no alternative exists. See xref:reference/slots/settings.adoc#settings-object[Settings object].
 +
 Classic hooks: `onZmPref_validateEmail`, `onZmPrefController_saveListener`, `onZmPreferencesPage_setupCheckbox`, `onZmSignaturesPage_resetUsageSelects`, `onZmSettings_setUserSettings`.
 
@@ -349,7 +349,7 @@ Knowing the differences helps you plan the move. The server keeps the two kinds 
 
 | How it extends the UI
 | Descriptor elements and handler methods that the Classic UI calls, such as `onMsgView`.
-| Handlers that `init()` registers for xref:fundamentals/extending-the-ui.adoc[slots] and for other keys.
+| Handlers that `init()` registers for xref:fundamentals/extending-the-ui.adoc[slots] and for data hooks.
 
 | Screen elements
 | Classic UI classes such as `DwtDialog`.

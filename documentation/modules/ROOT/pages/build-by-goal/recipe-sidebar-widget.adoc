@@ -25,8 +25,8 @@ The clock must stay in view while the user moves between screens. The slot `righ
 [#the-slot]
 === The slot
 
-`slot::rightside-zimlet-slot`::
-A panel at the right of Mail, Calendar, Contacts and Briefcase. It belongs to the desktop layout. Other Zimlets, such as a chat Zimlet, can fill the same panel, so give your block its own border or spacing. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/app-shell/app-frame.adoc#rightside-zimlet-slot[`slot::rightside-zimlet-slot`]::
+A panel at the right of Mail, Calendar, Contacts and Briefcase. It belongs to the desktop layout. Other Zimlets, such as a chat Zimlet, can fill the same panel, so give your block its own border or spacing. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
@@ -34,10 +34,10 @@ A panel at the right of Mail, Calendar, Contacts and Briefcase. It belongs to th
 `slot::adSlot-*`::
 Ten slots with a name that starts with `adSlot-`, such as `adSlot-300-250-top` and `adSlot-160-600`. Most names carry the size of the block in pixels. They sit at the right and left of the screen in a large window, and at the bottom in a small one. Choose one when the block has the fixed size of an advertisement.
 
-`slot::app`::
+xref:reference/slots/app-shell/app-frame.adoc#app[`slot::app`]::
 No place of its own. Choose it for an overlay or other content that needs no place, as xref:build-by-goal/recipe-app-content.adoc[Run an app-wide feature] shows.
 
-`slot::mail-sidebar-footer`::
+xref:reference/slots/mail/mail-list-and-sidebar.adoc#mail-sidebar-footer[`slot::mail-sidebar-footer`]::
 The footer of the mail sidebar, in Mail only. Choose it for a block that only Mail needs.
 
 [#set-up-the-project]
@@ -61,7 +61,7 @@ include::example$sidebar-widget/intl/en_US.json[]
 [#register-the-zimlet]
 == Register the Zimlet
 
-`init()` registers a handler for the slot. The handler returns the component and keeps no state itself, as xref:fundamentals/extending-the-ui.adoc#hooks-in-handlers[Hooks in handlers] explains. The handler needs no xref:fundamentals/extending-the-ui.adoc#props-and-payload[props], because the clock reads nothing from the screen. The factory registers nothing, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes.
+`init()` registers a handler for the slot. The handler returns the component and keeps no state itself, as xref:fundamentals/extending-the-ui.adoc#hooks-in-handlers[Hooks in handlers] explains. The handler needs no xref:fundamentals/extending-the-ui.adoc#slot-arguments[props], because the clock reads nothing from the screen. The factory registers nothing, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes.
 
 .index.js
 [source,js]
@@ -96,7 +96,7 @@ include::example$sidebar-widget/components/head-office-clock/style.less[]
 
 `Intl.DateTimeFormat` is part of the browser. Its `timeZone` option converts the time to the zone that you chose. An `undefined` locale formats it in the language of the browser. The formats are created once, outside the component, so they are not rebuilt every time the clock refreshes.
 
-The styles give the block padding and a line below it, so that it stands apart from the blocks of other Zimlets. The Modern UI and your Zimlet share one page, so keep the class names scoped, as xref:go-deeper/styling/write-and-scope-styles.adoc[Write and scope styles] describes. Wrap the component with `withIntl`, as xref:go-deeper/localization.adoc[Localization] describes, so that `Text` finds the texts of your Zimlet.
+The styles give the block padding and a line below it, so that it stands apart from the blocks of other Zimlets. The Modern UI and your Zimlet share one page, so keep the class names scoped, as xref:go-deeper/styling/write-and-scope-styles.adoc[Write and scope styles] describes. Wrap the component with `withIntl`, as xref:go-deeper/localization.adoc[Localization] describes, so that xref:reference/shims/localization.adoc#text[`Text`] finds the texts of your Zimlet.
 
 [#refresh-the-time]
 == Refresh the time

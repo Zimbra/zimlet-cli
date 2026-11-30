@@ -22,16 +22,16 @@ See xref:fundamentals/factory-and-lifecycle.adoc[Factory and lifecycle] for how 
 Pick the field for the job you need to do. Each job links to the page that explains it. The xref:reference/context.adoc[Context reference] gives every field with its type, arguments and return value.
 
 Add content::
-Use `xref:fundamentals/extending-the-ui.adoc[plugins]`. It registers your handlers with `register` and removes them with `unregister` and `unregisterAll`. A handler is how your Zimlet adds content to a xref:fundamentals/extending-the-ui.adoc[slot] of the Modern UI, or answers a key that another Zimlet collects. Start here for most features that put something on the screen.
+Use `xref:fundamentals/extending-the-ui.adoc[plugins]`. It registers your handlers with `register` and removes them with `unregister` and `unregisterAll`. A handler is how your Zimlet adds content to a xref:fundamentals/extending-the-ui.adoc[slot], or supplies data to a data hook that the Modern UI reads. Start here for most features that put something on the screen.
 
 Keep and share data::
 Use `xref:go-deeper/redux.adoc[store]`. It is the Redux store of the Modern UI. Read it with `getState` when you need data that the Modern UI already holds, such as the account, and use `subscribe` to react when it changes. Send an action with `dispatch` to change it. When your Zimlet needs state of its own that several handlers share, add it through `store.zimletRedux`, which also lets other Zimlets use your actions and selectors.
 
 Talk to the server::
-Use `xref:go-deeper/server-data/batch-client.adoc[zimbraBatchClient]` to send requests to the Zimbra server. It adds the CSRF token to its requests, and its `jsonRequest` method covers requests that have no method of their own. When your Zimlet makes its own `fetch` calls instead, `xref:go-deeper/server-data/fetch.adoc[zimbraOrigin]` gives the prefix for the address and `xref:go-deeper/server-data/fetch.adoc[csrfToken]` gives the token that goes in the header of such requests.
+Use `xref:go-deeper/server-data/batch-client.adoc[zimbraBatchClient]` to send requests to the Zimbra server. It adds the CSRF token to its requests, and its `jsonRequest` method covers requests that have no method of their own. When your Zimlet makes its own `fetch` calls instead, `xref:go-deeper/server-data/fetch.adoc[zimbraOrigin]` gives the prefix for the address. See xref:go-deeper/server-data/fetch.adoc#what-a-request-needs[What a request needs] for the session and the token that such a request carries.
 
 Work with other Zimlets::
-Use `xref:fundamentals/extending-the-ui.adoc[zimlets]`, the Zimlet manager. `invokePlugin` collects the answers of every handler that is registered under a key, which lets other Zimlets contribute to a feature of yours. `isSlotActive` tells whether a slot already has content. The manager also raises events, such as the Zimlets having finished loading.
+Use `xref:fundamentals/extending-the-ui.adoc[zimlets]`, the Zimlet manager. `invokePlugin` collects the answers of every handler that is registered under a registration name, which lets other Zimlets contribute to a feature of yours. `isSlotActive` tells whether a slot already has content. The manager also raises events, such as the Zimlets having finished loading.
 
 Learn about the Modern UI::
 Use `xref:reference/context/values/meta.adoc[meta]` for the version and build details of the Modern UI, for example to add them to an error report. Use `xref:reference/context/values/host-name.adoc[hostName]` for the host name of the page, for example to behave differently on a test server.
@@ -49,4 +49,4 @@ WARNING: `plugins.unregisterAll()` removes the handlers of every Zimlet that loa
 [#next-step]
 == Next step
 
-Learn how handlers show content in the Modern UI in xref:fundamentals/extending-the-ui.adoc[Slots and handlers].
+Learn how handlers show content in the Modern UI in xref:fundamentals/extending-the-ui.adoc[Extension points].

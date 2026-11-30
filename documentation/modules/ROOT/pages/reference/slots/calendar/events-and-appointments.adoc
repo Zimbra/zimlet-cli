@@ -1,6 +1,6 @@
 = Events and appointments
 
-These slots add an item to the menus of an event. They also add content to the form in which the user creates or edits an event. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] acts on one event. Use them also to set a value of an event while the user fills in the form, or to show information about its attendees. To hide the *Private* label in the details of an event, use xref:reference/slots/hide-built-in-ui.adoc#private-event-label[`private-event-label`]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots add an item to the menus of an event. They also add content to the form in which the user creates or edits an event. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] acts on one event. Use them also to set a value of an event while the user fills in the form, or to show information about its attendees. To hide the *Private* label in the details of an event, use xref:reference/slots/hide-built-in-ui.adoc#private-event-label[`private-event-label`]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

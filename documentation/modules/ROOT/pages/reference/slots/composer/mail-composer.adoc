@@ -1,6 +1,6 @@
 = Mail composer
 
-These slots change the parts of the composer that only Mail has. They reach the sender selector, the S/MIME menu, the options menu, the attachment menu, the area below the subject and the send button. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] changes who sends a message or adds an action to a message that is being written. The composer also opens as an inline reply in the message viewer, and a draft opens read-only in a conversation. The slots that the composer shares with other screens are in xref:reference/slots/composer/editor-and-addresses.adoc[Editor and address fields]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots change the parts of the composer that only Mail has. They reach the sender selector, the S/MIME menu, the options menu, the attachment menu, the area below the subject and the send button. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] changes who sends a message or adds an action to a message that is being written. The composer also opens as an inline reply in the message viewer, and a draft opens read-only in a conversation. The slots that the composer shares with other screens are in xref:reference/slots/composer/editor-and-addresses.adoc[Editor and address fields]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

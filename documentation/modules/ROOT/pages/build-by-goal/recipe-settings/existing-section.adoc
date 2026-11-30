@@ -6,7 +6,7 @@ This recipe adds one control to a page that the Settings dialog of the xref:refe
 == What you will learn
 
 * Pick the slot of a built-in settings page.
-* Register the `settings` key with `fields` only.
+* Register the `settings` data hook with `fields` only.
 * Report a change with `onFieldChange`.
 * Show help text with `HelpTooltip`.
 
@@ -54,8 +54,8 @@ A built-in page draws the controls of Zimlets in a slot that it names. The slot 
 [#the-slot]
 === The slot
 
-`slot::writting-email-additional-settings`::
-The end of the Writing Email page, after the last built-in option. The name is spelled with two `t` in the Modern UI, so use it as written. Look up the slots in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/settings.adoc#writting-email-additional-settings[`slot::writting-email-additional-settings`]::
+The end of the Writing Email page, after the last built-in option. The name is spelled with two `t` in the Modern UI, so use it as written. Look up the slots in the xref:reference/slots.adoc[extension point index].
 
 [#set-up-the-project]
 == Set up the project
@@ -127,7 +127,7 @@ The slot passes no `handleValidityOfTabs`, so the control cannot disable *Save*.
 [#text-input]
 === The TextInput component
 
-The example draws the field with `TextInput`, as xref:build-by-goal/recipe-settings/new-section.adoc#text-input[The TextInput component] describes. Here it needs `id`, `value` and `onInput`. It also gets `maxLength`, which goes to the `input` element and stops the user from typing more characters than the limit.
+The example draws the field with xref:reference/shims/components/form-fields.adoc#text-input[`TextInput`], as xref:build-by-goal/recipe-settings/new-section.adoc#text-input[The TextInput component] describes. Here it needs `id`, `value` and `onInput`. It also gets `maxLength`, which goes to the `input` element and stops the user from typing more characters than the limit.
 
 [#help-tooltip]
 === The HelpTooltip component
@@ -173,7 +173,7 @@ Without the `settings` handler the control is drawn, but the dialog does not kno
 include::example$settings-existing-section/index.js[]
 ----
 
-Look up the `settings` key and the slot in the xref:reference/slots.adoc[slot index]. Read xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how handlers for these keys work.
+Look up the `settings` data hook and the slot in the xref:reference/slots.adoc[extension point index]. Read xref:fundamentals/extending-the-ui.adoc[Extension points] for how handlers work.
 
 [#verify]
 == Verify the result
@@ -207,7 +207,7 @@ The outlined field shows the value that the dialog saved with the account.
 
 The control is not on the Writing Email page.::
 * Cause: The Zimlet is not loaded, or the handler is registered under another slot name. The Modern UI does not check slot names, so a misspelled name adds nothing and shows no error. The name of this slot has two `t` in *writting*.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Check the slot name in the xref:reference/slots.adoc[slot index] and that you register it in `init()`. Reload the page and open the dialog again.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Check the slot name in the xref:reference/slots.adoc[extension point index] and that you register it in `init()`. Reload the page and open the dialog again.
 
 The control is there, but the value is not saved.::
 * Cause: The `settings` handler is missing, its `id` is not `writingEmail`, or the change did not go through `onFieldChange`. The dialog saves only the fields that it knows and whose value changed.
@@ -220,4 +220,4 @@ The control shows an empty field after you saved a value.::
 [#next-step]
 == Next step
 
-Change the text that the Modern UI shows for a message or an event in xref:build-by-goal/recipe-message-processing.adoc[Transform messages]. Read the saved value in your Zimlet, and let an administrator give it a default, in xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration]. To act on the value on a screen, pick the slot as xref:build-by-goal.adoc#choose-a-slot[Choose a slot] describes.
+Change the text that the Modern UI shows for a message or an event in xref:build-by-goal/recipe-message-processing.adoc[Transform messages]. Read the saved value in your Zimlet, and let an administrator give it a default, in xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration]. To act on the value on a screen, pick the slot as xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point] describes.

@@ -1,21 +1,27 @@
 = Build by goal
 
-A recipe is a complete, working Zimlet feature for one goal, with the steps to build it and a checklist to verify the result. Choose the recipe for what you want your Zimlet to do. Each recipe shows which part of the xref:reference/glossary.adoc#modern-ui[Modern UI] the feature extends. It also shows how to use the xref:fundamentals/extending-the-ui.adoc[slots] and xref:fundamentals/shared-libraries.adoc[shared modules] that Zimlets use most, such as `@zimbra-client/components` and `@zimbra-client/blocks`. Come here when you know the feature you want but not yet how to build it. Each recipe covers the whole solution: which slot or registration key delivers the feature, the code to write, and how to check that it works. The choice of slot or registration key decides where the feature appears, so it is the first decision of every build.
+A recipe is a complete, working Zimlet feature for one goal, with the steps to build it and a checklist to verify the result. Choose the recipe for what you want your Zimlet to do. Each recipe shows which part of the xref:reference/glossary.adoc#modern-ui[Modern UI] the feature extends. It also shows how to use the xref:fundamentals/extending-the-ui.adoc[extension points] and xref:fundamentals/shared-libraries.adoc[shared modules] that Zimlets use most, such as `@zimbra-client/components` and `@zimbra-client/blocks`. Come here when you know the feature you want but not yet how to build it. Each recipe covers the whole solution: which slot or data hook delivers the feature, the code to write, and how to check that it works. The choice of extension point decides where the feature appears, so it is the first decision of every build.
+
+[#build-from-a-requirement]
+== Build a Zimlet from a requirement
+
+Turn a requirement into a Zimlet by finding what builds each part of it, and then putting the parts together. Follow <<before-every-recipe,Required reading before every recipe>> first.
+
+. *Write down the requirement.* Say what users need in their own words. Split it into small lines, each one something that the user sees or does. A line is small enough when you can say which screen element or which data it needs. Keep the first version small, and add further wishes after it works.
+. *Match the lines to recipes.* Look for the goal of each line in <<choose-a-recipe,Choose a recipe>>. One recipe can cover the whole requirement, or several recipes can cover parts of it. Follow the recipe for each line that it covers.
+. *Find the parts of the other lines.* For each line that no recipe covers, find its parts. A part is a place where the feature plugs into the xref:reference/glossary.adoc#modern-ui[Modern UI], a control or a display, or data to save or read.
+.. *Find the place.* The place is an extension point, either a xref:fundamentals/extending-the-ui.adoc#slots[slot] or a xref:fundamentals/extending-the-ui.adoc#data-hooks[data hook]. Follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point] to find the one that fits.
+.. *Find what the Modern UI already provides.* Open xref:reference/shims.adoc[Shared modules]. It lists the components, hooks and helper functions that a Zimlet can import, by category. Find the categories that match the control, the display or the data, and read their entries. Each entry shows how to import it. For what the Modern UI passes to every Zimlet, see xref:fundamentals/host-context.adoc[The context object]. For data on the server, see xref:go-deeper/server-data.adoc[Server data].
+. *Put the parts together.* Create the project as <<set-up-the-project,Set up the project>> describes. Register a xref:fundamentals/extending-the-ui.adoc#register-a-handler[handler] for each place in `init()`, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes, and import what you found. When you combine recipes, merge their `src/index.js` files into one `init()` and their texts into one `src/intl/en_US.json`. Add one part at a time, and check it in the running Modern UI before you add the next, as xref:run-package-deploy/run-and-debug.adoc[Run and debug] describes.
+. *If nothing fits.* Check xref:help-and-migration/known-limitations-and-gaps.adoc[Known limitations and gaps] for a limit that affects the line. Then ask, as xref:help-and-migration/faq-and-getting-help.adoc#get-help[Get help] describes.
 
 [#choose-a-recipe]
 == Choose a recipe
 
-Match your goal to the recipe that builds it. Each recipe is a complete Zimlet for one use case, and the recipes do not depend on each other. Each entry names the mechanism that delivers the feature.
+Match your goal to the recipe that builds it. Each recipe is a complete Zimlet for one use case, and the recipes do not depend on each other. Each entry names the mechanism that delivers the feature. When no recipe covers your feature, find its parts as <<build-from-a-requirement,Build a Zimlet from a requirement>> describes.
 
 [#choose-a-slot]
 === Add content to a screen that exists
-
-Fill a xref:fundamentals/extending-the-ui.adoc[slot] to add a menu item, a button, a field or a block to a screen that the xref:reference/glossary.adoc#modern-ui[Modern UI] already has. The slot decides where your content appears and which props your handler receives, so choose it before you write code. Answer two questions.
-
-. Where must the content appear? The slots belong to the areas of the Modern UI: the app shell, mail, calendar, contacts, briefcase etc. The recipes below are grouped by these areas.
-. What does the user do with it? Content that the user reads is a UI block. An action is a menu item or a button. A feature that needs no place on a screen can run once the app has loaded, and needs only the `app` slot. To change the text of a message or an event without adding anything to the screen, use xref:build-by-goal/recipe-message-processing.adoc[Transform messages].
-
-TIP: To see where a slot appears, show the names of all slots in the running Modern UI, as xref:run-package-deploy/run-and-debug.adoc#debug-slots[Run and debug] describes. The xref:reference/slots.adoc[slot index] lists the props that each slot passes to your handler.
 
 ==== App shell
 
@@ -75,21 +81,21 @@ Choose it for an action on the selected file. The slots `briefcase-document-cont
 === Add a screen or settings
 
 xref:build-by-goal/recipe-tab-and-route.adoc[Add a tab and a screen]::
-Give users a new tab that opens a screen of your own. Register handlers for the `slot::email-tab-item` and `slot::routes` slots, with a link that follows the configured route.
+Give users a new tab that opens a screen of your own. Register handlers for the xref:reference/slots/app-shell/navigation-and-tabs.adoc#vertical-tab-item[`slot::email-tab-item`] and xref:reference/slots/app-shell/app-frame.adoc#routes[`slot::routes`] slots, with a link that follows the configured route.
 
 xref:build-by-goal/recipe-settings.adoc[Add a settings]::
-Give users a page in the Settings dialog, or a control on an existing page. It saves an option of your Zimlet or a user preference of the Modern UI. Register a handler for the `settings` key and for a slot of the page that you extend.
+Give users a page in the Settings dialog, or a control on an existing page. It saves an option of your Zimlet or a user preference of the Modern UI. Register a handler for the `settings` data hook and for a slot of the page that you extend.
 
 === Work with messages, data and events
 
 xref:build-by-goal/recipe-message-processing.adoc[Transform messages]::
-Change or check the content of a message or a calendar event, with no screen element of your own. Register a handler for a `messageProcessors:*` key.
+Change or check the content of a message or a calendar event, with no screen element of your own. Register a handler for a `messageProcessors:*` data hook.
 
 xref:build-by-goal/recipe-server-data.adoc[Manage server data]::
 Read, create and remove data on the Zimbra server, and show it on a screen of your own. Send requests through `zimbraBatchClient.jsonRequest`.
 
 xref:build-by-goal/recipe-app-events.adoc[React to app events]::
-Run code when the user sends a message or logs out, and delay or stop the action. Add a listener on `zimletEventEmitter` and remove it when you no longer need it.
+Run code when the user sends a message or logs out, and delay or stop the action. Add a listener on xref:reference/shims/utilities/browser-and-app.adoc#zimlet-event-emitter[`zimletEventEmitter`] and remove it when you no longer need it.
 
 [#before-every-recipe]
 == Required reading before every recipe
@@ -118,9 +124,9 @@ Every recipe starts from the default project. Name it `my-zimlet`, so that the i
 [#confirm-before-you-build]
 == Confirm before you build
 
-Every recipe that registers a handler depends on the exact key it registers under. The Modern UI does not check the key: `plugins.register` accepts any name. A handler registered under a key that the Modern UI never calls does not run, and no error tells you so.
+Every recipe that registers a handler depends on the exact registration name it registers under. The Modern UI does not check the name: `plugins.register` accepts any name. A handler registered under a name that the Modern UI never calls does not run, and no error tells you so.
 
-Before you copy a registration into your own Zimlet, check that the slot or key exists in the xref:reference/slots.adoc[slot index]. Then read the page of the feature you extend, if there is one, for rules that apply to it. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how handlers are called and how to read what a slot passes.
+Before you copy a registration into your own Zimlet, check that the slot or data hook exists in the xref:reference/slots.adoc[extension point index]. Then read the page of the feature you extend, if there is one, for rules that apply to it. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how handlers are called and how to read what a slot passes.
 
 [#next-step]
 == Next step

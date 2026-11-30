@@ -1,6 +1,6 @@
 = Ad slots
 
-The ad slots are places in the xref:reference/glossary.adoc#modern-ui[Modern UI] that reserve room for advertisements. Ten of them are boxes of a fixed size at the right and left of the screen and along the bottom edge of the window. Two more are at the top of lists. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] shows an advertisement, or another block of a fixed size, without moving the content of the screen. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The ad slots are places in the xref:reference/glossary.adoc#modern-ui[Modern UI] that reserve room for advertisements. Ten of them are boxes of a fixed size at the right and left of the screen and along the bottom edge of the window. Two more are at the top of lists. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] shows an advertisement, or another block of a fixed size, without moving the content of the screen. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -438,4 +438,4 @@ plugins.register('slot::top-mail-generic-slot', handler)
 [#next-step]
 == Next step
 
-Continue with the search bar in xref:reference/slots/app-shell/search.adoc[Search], or return to the xref:reference/slots.adoc[slot index].
+Continue with the search bar in xref:reference/slots/app-shell/search.adoc[Search], or return to the xref:reference/slots.adoc[extension point index].

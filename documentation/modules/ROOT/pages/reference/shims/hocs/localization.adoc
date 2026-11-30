@@ -1,6 +1,6 @@
 = Localization
 
-Two higher-order components (HOCs) that connect a component to the texts of your xref:reference/glossary.adoc#zimlet[Zimlet]. `withIntlWrapper` loads the texts for the language of the user, so that `Text` and the other text components can find your ids. `withIntlConsumer` hands the loaded texts to a class component as a prop. Use them when a component shows or reads texts from your language files. Both come from `@zimbra-client/enhancers`. See xref:go-deeper/localization.adoc[Localization] for the language files and the steps, and xref:reference/shims/localization.adoc[Localization (`@zimbra/preact-i18n`)] for the components and functions that show a text.
+Two higher-order components (HOCs) that connect a component to the texts of your xref:reference/glossary.adoc#zimlet[Zimlet]. `withIntlWrapper` loads the texts for the language of the user, so that xref:reference/shims/localization.adoc#text[`Text`] and the other text components can find your ids. `withIntlConsumer` hands the loaded texts to a class component as a prop. Use them when a component shows or reads texts from your language files. Both come from `@zimbra-client/enhancers`. See xref:go-deeper/localization.adoc[Localization] for the language files and the steps, and xref:reference/shims/localization.adoc[Localization (`@zimbra/preact-i18n`)] for the components and functions that show a text.
 
 [#members]
 == Members
@@ -14,7 +14,7 @@ Passes the current texts as the `intl` prop, or as props that you choose.
 [#with-intl-wrapper]
 == withIntlWrapper
 
-Loads the English file and the file for the language of the user from your Zimlet. It makes their texts available to a component and everything below it. Use it on each component of your Zimlet that shows its texts and that the xref:reference/glossary.adoc#modern-ui[Modern UI] draws, such as a slot component. The name `withZimletIntlWrapper` is the same function. Both names work, and the default template uses `withIntlWrapper`. To give texts to a separate tree that you render yourself, wrap it in `IntlProvider` instead. See xref:reference/shims/localization.adoc[Localization (`@zimbra/preact-i18n`)].
+Loads the English file and the file for the language of the user from your Zimlet. It makes their texts available to a component and everything below it. Use it on each component of your Zimlet that shows its texts and that the xref:reference/glossary.adoc#modern-ui[Modern UI] draws, such as a slot component. The name `withZimletIntlWrapper` is the same function. Both names work, and the default template uses `withIntlWrapper`. To give texts to a separate tree that you render yourself, wrap it in xref:reference/shims/localization.adoc#intl-provider[`IntlProvider`] instead. See xref:reference/shims/localization.adoc[Localization (`@zimbra/preact-i18n`)].
 
 === Signature
 
@@ -79,7 +79,7 @@ Do not rely on these props, and do not use their names for props of your own. Th
 [#with-intl-consumer]
 == withIntlConsumer
 
-Passes the texts of the nearest text provider to a component as props. Use it when a class component needs the dictionary itself, for example to look up a text with `translate`, and `withText` does not fit. In a function component, read the same value with `useContext(IntlContext)`, or use `useText` for a single text. See xref:reference/shims/localization.adoc[Localization (`@zimbra/preact-i18n`)] for both. No active Zimlet uses `withIntlConsumer`, so this entry documents what the code reads.
+Passes the texts of the nearest text provider to a component as props. Use it when a class component needs the dictionary itself, for example to look up a text with xref:reference/shims/localization.adoc#translate[`translate`], and xref:reference/shims/localization.adoc#with-text[`withText`] does not fit. In a function component, read the same value with `useContext(IntlContext)`, or use xref:reference/shims/localization.adoc#use-text[`useText`] for a single text. See xref:reference/shims/localization.adoc[Localization (`@zimbra/preact-i18n`)] for both. No active Zimlet uses `withIntlConsumer`, so this entry documents what the code reads.
 
 === Signature
 

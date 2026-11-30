@@ -83,7 +83,7 @@ A `div` element with `role="dialog"` and `aria-modal="true"`.
 * The dialog is not hidden by a prop. Show it by rendering it, and hide it by no longer rendering it. A Zimlet that opens a dialog from an event handler passes it to xref:reference/context/store/zimlet-redux/actions.adoc#add-modal[`addModal`].
 * Only the dialog or popover that opened last reacts to *Escape* and to a click outside. An open <<popover,`Popover`>> in a dialog closes first.
 * The keyboard focus stays inside the dialog while it is open. When the dialog closes, the focus returns to the element that had it, if that element is still visible.
-* A prop such as `ariaLabel` or `title` can hold a `<Text>` element. The dialog replaces it with the translated text. See xref:go-deeper/localization.adoc[Localization].
+* A prop such as `ariaLabel` or `title` can hold a xref:reference/shims/localization.adoc#text[`<Text>`] element. The dialog replaces it with the translated text. See xref:go-deeper/localization.adoc[Localization].
 
 [#fixed-dialog]
 == FixedDialog

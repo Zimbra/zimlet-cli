@@ -8,7 +8,7 @@ This recipe adds an *Add meeting link* control to the form in which a user creat
 * Place a control in the appointment form with `calendar-appointment-edit-video-call`.
 * Change the location of the event.
 * Keep the text that the user typed.
-* Draw a link with the `Button` component.
+* Draw a link with the xref:reference/shims/blocks/buttons-and-progress.adoc#button[`Button`] component.
 
 [#before-you-start]
 == Before you start
@@ -23,13 +23,13 @@ The control adds a video call link to an event. The example fills the slot `cale
 [#the-slot]
 === The slot
 
-`slot::calendar-appointment-edit-video-call`::
-The row below the *Location* field. It appears in two places: the full appointment editor, and the quick add form that opens when the user selects a time in the calendar. The Modern UI shows the row only while a Zimlet has registered a handler for the slot. When several Zimlets register one, the row shows the content of each. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/calendar/events-and-appointments.adoc#calendar-appointment-edit-video-call[`slot::calendar-appointment-edit-video-call`]::
+The row below the *Location* field. It appears in two places: the full appointment editor, and the quick add form that opens when the user selects a time in the calendar. The Modern UI shows the row only while a Zimlet has registered a handler for the slot. When several Zimlets register one, the row shows the content of each. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
 
-`slot::calendar-appointment-edit-location`::
+xref:reference/slots/calendar/events-and-appointments.adoc#calendar-appointment-edit-location[`slot::calendar-appointment-edit-location`]::
 In the *Location* field, after the location input. It is in the full appointment editor only, and not in the quick add form. It passes `locations`, `event`, `handleLocationChange`, `tabId` and `notes`. Choose it for a control that belongs to the location itself, and not to a meeting platform.
 
 [#set-up-the-project]
@@ -67,7 +67,7 @@ include::example$appointment-field/constants/index.js[]
 include::example$appointment-field/utils/meeting-link.js[]
 ----
 
-`findMeetingLink` returns the link that is already in the text, or nothing. `addMeetingLink` appends a new link made from 16 random characters, so that nobody can guess the room. `removeMeetingLink` takes the link out. All three split the text at commas and semicolons, because a saved event returns its text with semicolons. `withText` writes the entries back as one string separated by commas. It puts the rooms in front, which is the shape that both forms keep.
+`findMeetingLink` returns the link that is already in the text, or nothing. `addMeetingLink` appends a new link made from 16 random characters, so that nobody can guess the room. `removeMeetingLink` takes the link out. All three split the text at commas and semicolons, because a saved event returns its text with semicolons. The helper `buildLocations` writes the entries back as one string separated by commas. It puts the rooms in front, which is the shape that both forms keep.
 
 NOTE: `MEETING_BASE_URL` is a placeholder. Set it to the address of your meeting service. A Zimlet that serves several servers reads the address from its configuration instead, as xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration] describes.
 
@@ -156,8 +156,8 @@ The outlined *Location* field holds the address that the control wrote. The outl
 == If it didn't work
 
 The link is not in the form.::
-* Cause: The Zimlet is not loaded, or the handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the key is `slot::calendar-appointment-edit-video-call` and that you register in `init()`. Reload the page, and open a new event.
+* Cause: The Zimlet is not loaded, or the handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the registration name is `slot::calendar-appointment-edit-video-call` and that you register in `init()`. Reload the page, and open a new event.
 
 Choosing the link does not change the location.::
 * Cause: `handleLocationChange` takes one object with a `value` array. Another argument, such as the array itself, is not accepted.

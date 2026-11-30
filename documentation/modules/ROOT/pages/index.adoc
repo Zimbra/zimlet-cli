@@ -4,7 +4,7 @@ This guide shows you how to extend the Zimbra xref:reference/glossary.adoc#moder
 
 == What is a Zimlet
 
-A xref:reference/glossary.adoc#zimlet[Zimlet] is an extension of the xref:reference/glossary.adoc#modern-ui[Modern UI], the Zimbra web client. It is a small JavaScript program that the Modern UI loads and runs in the browser. You write it as source files, build and package it into a zip file, and an administrator deploys it to the Zimbra server and enables it for the accounts that use it. From then on, the Modern UI loads it for those accounts.
+A Zimlet is an extension of the xref:reference/glossary.adoc#modern-ui[Modern UI], the Zimbra web client. It is a small JavaScript program that the Modern UI loads and runs in the browser. You write it as source files, build and package it into a zip file, and an administrator deploys it to the Zimbra server and enables it for the accounts that use it. From then on, the Modern UI loads it for those accounts.
 
 A Zimlet adds to what the Modern UI already does. It does not replace the Modern UI, and it works inside screens that already exist. A Zimlet can:
 
@@ -36,38 +36,13 @@ The guide describes Modern UI {modern-ui-version} and `zimlet` {zimlet-cli-versi
 
 The parts follow the order in which you work.
 
-[options="header"]
-|===
-| Part | Use it to | Start with
-
-| xref:getting-started.adoc[Getting started]
-| Understand the basics, set up your machine and build a first Zimlet.
-| xref:getting-started/concepts.adoc[How Zimlets work]
-
-| xref:fundamentals.adoc[Fundamentals]
-| Learn what every Zimlet author needs to know.
-| xref:fundamentals/project-structure.adoc[Project structure]
-
-| xref:build-by-goal.adoc[Build by goal]
-| Follow a complete recipe for a feature.
-| xref:build-by-goal.adoc[Build by goal]
-
-| xref:go-deeper.adoc[Go deeper]
-| Use the options of one feature area, such as server data, styling or localization.
-| xref:go-deeper/server-data.adoc[Server data]
-
-| xref:run-package-deploy.adoc[Run, package, deploy]
-| Run, debug, test, package and deploy a Zimlet.
-| xref:run-package-deploy/run-and-debug.adoc[Run and debug]
-
-| xref:reference.adoc[Reference]
-| Look up commands, files, shared libraries, APIs and xref:fundamentals/extending-the-ui.adoc[slots].
-| xref:reference/cli.adoc[CLI reference]
-
-| xref:help-and-migration.adoc[Help and migration]
-| Fix a problem or find an answer.
-| xref:help-and-migration/troubleshooting.adoc[Troubleshooting]
-|===
+* xref:getting-started.adoc[Getting started]: Understand the basics, set up your machine and build a first Zimlet.
+* xref:fundamentals.adoc[Fundamentals]: Learn what every Zimlet author needs to know.
+* xref:build-by-goal.adoc[Build by goal]: Follow a complete recipe for a feature.
+* xref:go-deeper.adoc[Go deeper]: Use the options of one feature area, such as server data, styling or localization.
+* xref:run-package-deploy.adoc[Run, package, deploy]: Run, debug, test, package and deploy a Zimlet.
+* xref:reference.adoc[Reference]: Look up commands, files, shared libraries, APIs and xref:fundamentals/extending-the-ui.adoc[slots].
+* xref:help-and-migration.adoc[Help and migration]: Fix a problem or find an answer.
 
 [#reading-paths]
 == Reading paths
@@ -79,7 +54,7 @@ Try a Zimlet quickly::
 xref:getting-started/concepts.adoc[How Zimlets work], xref:getting-started/prerequisites.adoc[Prerequisites], xref:getting-started/setup-environment.adoc[Set up your machine] and xref:getting-started/quickstart.adoc[Your first Zimlet], in this order
 
 Build a production Zimlet::
-xref:getting-started.adoc[Getting started] and xref:fundamentals.adoc[Fundamentals], then the recipes you need from xref:build-by-goal.adoc[Build by goal], then xref:go-deeper.adoc[Go deeper], then xref:run-package-deploy.adoc[Run, package, deploy]
+xref:getting-started.adoc[Getting started] and xref:fundamentals.adoc[Fundamentals], then xref:build-by-goal.adoc#build-from-a-requirement[Build a Zimlet from a requirement] and xref:build-by-goal.adoc#choose-a-recipe[the recipes], then xref:go-deeper.adoc[Go deeper], then xref:run-package-deploy.adoc[Run, package, deploy]
 
 Deploy a Zimlet that someone else built::
 xref:run-package-deploy/deploy.adoc[Deploy], then xref:help-and-migration/troubleshooting.adoc[Troubleshooting]

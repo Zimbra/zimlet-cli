@@ -73,6 +73,8 @@ image::setup-environment-sideloader.png["The Zimlets Sideloader tab next to the 
 
 If *Integrations* or the *Zimlets Sideloader* tab is missing, the sideloader is not deployed or not enabled for your account. Ask an administrator to deploy it for your account, or do it yourself if you have access to the server. The steps are in xref:run-package-deploy/deploy.adoc[Deploy]. Then reload the Modern UI and repeat the check.
 
+WARNING: The xref:reference/glossary.adoc#csp[Content Security Policy] of the server can block the address of your development server, such as `+https://localhost:8081/index.js+`. The sideloader then cannot load your Zimlet. An administrator must allow the address on a development server. See <<allow-csp,Allow your development server in the Content Security Policy>>.
+
 [#accept-certificate]
 == Accept the development HTTPS certificate
 
@@ -100,6 +102,61 @@ If you choose *Block* or close the prompt, Chrome stops the request. The develop
 . Turn on the *Apps on device* toggle.
 . Reload the Modern UI page, which loads the Zimlet again.
 
+[#allow-csp]
+== Allow your development server in the Content Security Policy
+
+The server sends the Modern UI with a xref:reference/glossary.adoc#csp[Content Security Policy], and the default policy lets the page connect only to the server itself. The sideloader then cannot fetch `+https://localhost:8081/index.js+`. The sideloader table shows `Error: TypeError: Failed to fetch` for your Zimlet, and the browser console names the directive `connect-src`. An administrator fixes this once by adding the address of your development server to the policy.
+
+You need a shell on a Zimbra server as the `zimbra` user, and access to every proxy node of the server. Use a development server for Zimlet development. The change applies to every user of the server.
+
+To allow your development server:
+
+. On the Zimbra server, switch to the `zimbra` user:
++
+[source,sh]
+----
+su - zimbra
+----
+
+. Optional: Read the current policy, so that you can restore it later:
++
+[source,sh]
+----
+zmprov getConfig zimbraReverseProxyModernCSPPolicy
+----
+
+. Set the policy with the address of your development server in the `connect-src` directive. Replace `8081` with the port that `zimlet watch` prints. The command replaces the whole policy, so keep every other directive:
++
+[source,sh]
+----
+zmprov modifyConfig zimbraReverseProxyModernCSPPolicy "manifest-src 'self' blob:; connect-src 'self' https://localhost:8081/index.js; default-src 'self'; script-src 'self' 'nonce-{{nonce}}'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src 'self'; base-uri 'self';"
+----
++
+Keep the policy on one line, and keep `+'nonce-{{nonce}}'+` as written. The proxy replaces `+{{nonce}}+` with a new value for every page.
+
+. Restart the proxy on each proxy node:
++
+[source,sh]
+----
+zmproxyctl restart
+----
+
+. Reload the Modern UI and load your Zimlet again in the *Zimlets Sideloader* tab.
+
+The *Status* column shows *Running* for your Zimlet.
+
+While you look for other blocked requests, an administrator can instead set the policy mode to `report-only`. The browser then logs each violation in the console and blocks nothing:
+
+[source,sh]
+----
+zmprov modifyConfig zimbraReverseProxyModernCSP report-only
+zmproxyctl restart
+----
+
+The mode `off` turns the policy off, and `enforce` is the default mode that blocks violations. Restart the proxy after each change of the mode.
+
+WARNING: Develop Zimlets on a development server, and apply these settings only there. Allowing `localhost` or lowering the mode weakens the protection that the policy gives every user. Restore the previous policy and set the mode back to `enforce` when you finish. For the messages that a violation prints, see xref:help-and-migration/troubleshooting.adoc#sideloader-csp[The console reports a Content Security Policy refusal from the sideloader]. For the messages that a violation prints, see xref:help-and-migration/troubleshooting.adoc#sideloader-csp[The console reports a Content Security Policy refusal from the sideloader].
+
 [#ready-check]
 == Ready check
 
@@ -126,6 +183,10 @@ Check that each of these is true before you start the quickstart:
 `zimlet: command not found`.::
 * Cause: The folder that npm installs global commands into is not on your path.
 * Fix: On macOS and Linux, add the `bin` folder inside the folder that `npm prefix --global` prints to your path, then open a new shell.
+
+The sideloader table shows `Error: TypeError: Failed to fetch`, and the console names `connect-src`.::
+* Cause: The Content Security Policy of the server does not allow the address of your development server.
+* Fix: Have an administrator follow <<allow-csp,Allow your development server in the Content Security Policy>>. If the console names no policy, see xref:help-and-migration/troubleshooting.adoc#failed-to-fetch[The Status column shows Error: TypeError: Failed to fetch].
 
 *Integrations* or the *Zimlets Sideloader* tab is missing after you deploy the sideloader.::
 * Cause: The Zimlet is not granted on your xref:reference/glossary.adoc#cos[class of service] or account.

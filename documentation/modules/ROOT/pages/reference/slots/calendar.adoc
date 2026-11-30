@@ -2,7 +2,7 @@
 
 The Calendar xref:reference/glossary.adoc#vertical[vertical] is where users plan their time. Its slots add content to the calendar screen, its sidebar and its menus. They also reach the menus and details of an event, and the form in which the user creates or edits one. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] adds calendars or actions to the Calendar, or reacts to events. Slots that serve every vertical, such as the folder list, are in xref:reference/slots/app-shell.adoc[App shell]. The slots that hide a built-in part, such as *Print* in the Calendar toolbar, are in xref:reference/slots/hide-built-in-ui.adoc[Hide built-in UI].
 
-Every slot has an entry with the place where it appears, the props its handler receives and what the handler returns. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+Every slot has an entry with the place where it appears, the props its handler receives and what the handler returns. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#screens]
 == Screens
@@ -16,4 +16,4 @@ Add an item to the menus of an event. Add a control to the form in which the use
 [#next-step]
 == Next step
 
-Start with xref:reference/slots/calendar/calendar-view.adoc[Calendar view], or return to the xref:reference/slots.adoc[slot index].
+Start with xref:reference/slots/calendar/calendar-view.adoc[Calendar view], or return to the xref:reference/slots.adoc[extension point index].

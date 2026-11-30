@@ -304,7 +304,7 @@ import { Avatar } from '@zimbra-client/components';
 === Props
 
 [[avatar-contact]]pass:[<a class="anchor" href="#avatar-contact"></a>]`contact` (object)::
-The contact to draw. Its `attributes` (or `_attrs`) object has the fields that the avatar reads: the name fields (`fullName`, `firstName`, `middleName`, `lastName`, `company`), `email`, `thumbnailPhoto` and `image`. Two other fields choose the icon: `zimbraCalResType` (`Location` or `Equipment`) and `isGroup` (a distribution list). The avatar takes a photo from `attributes.image` only when the contact has an `attributes` object, and not an `_attrs` object.
+The contact to draw. Its `attributes` (or `_attrs`) object has the fields that the avatar reads: the name fields (`fullName`, `firstName`, `middleName`, `lastName`, `company`), `email`, `thumbnailPhoto` and `image`. Two other fields choose the icon. They are fields of `contact` itself, not of `attributes`: `zimbraCalResType` (`Location` or `Equipment`) and `isGroup` (a distribution list). The avatar takes a photo from `attributes.image` only when the contact has an `attributes` object, and not an `_attrs` object.
 [[avatar-email]]pass:[<a class="anchor" href="#avatar-email"></a>]`email` (string)::
 An email address, such as `ada@example.com` or `Ada <ada@example.com>`. The avatar uses it only to look up a picture on Gravatar, and wins over the `email` of <<avatar-contact,`contact`>>. The lookup is off in the default configuration, so the prop then has no visible effect.
 +

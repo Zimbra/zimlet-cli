@@ -1,6 +1,6 @@
 = Mail list and sidebar
 
-These slots reach the parts of the Mail screen that surround a message. Those parts are the Mail pane as a whole, the reading pane, the sender names in the message list, the sidebar and the toolbar. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] must watch, cover or replace one of these parts, or add a control to it. To add content to the message itself, use the slots of xref:reference/slots/mail/message-viewer.adoc[Message viewer]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots reach the parts of the Mail screen that surround a message. Those parts are the Mail pane as a whole, the reading pane, the sender names in the message list, the sidebar and the toolbar. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] must watch, cover or replace one of these parts, or add a control to it. To add content to the message itself, use the slots of xref:reference/slots/mail/message-viewer.adoc[Message viewer]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

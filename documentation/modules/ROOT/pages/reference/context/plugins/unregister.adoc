@@ -1,6 +1,6 @@
 = unregister
 
-Removes one plugin handler that your Zimlet registered under a key. Use it when one feature of your Zimlet must stop showing content or answering at run time, for example after the user turns it off, while your other handlers keep working.
+Removes one plugin handler that your Zimlet registered under a registration name. Use it when one feature of your Zimlet must stop showing content or answering at run time, for example after the user turns it off, while your other handlers keep working.
 
 [#signature]
 == Signature
@@ -19,7 +19,7 @@ plugins.unregister(name, handler)
 
 |`name`
 |string
-|The key under which you registered the handler, such as `slot::message-body-top`.
+|The registration name under which you registered the handler, such as xref:reference/slots/mail/message-viewer.adoc#message-body-top[`slot::message-body-top`].
 
 |`handler`
 |function `(...args: any[]) => any`
@@ -35,7 +35,7 @@ Nothing (`undefined`).
 [#usage-notes]
 == Usage notes
 
-* Each call removes one handler, the one that you registered last under that key with that function.
+* Each call removes one handler, the one that you registered last under that registration name with that function.
 * If no handler matches, nothing happens and there is no error.
 * A slot stops showing the handler as soon as it is removed.
 

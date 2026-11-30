@@ -1,6 +1,6 @@
 = Mail menus and actions
 
-These slots add items to the menus of a message and of a mail folder. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] adds an action for a message or a folder. To remove a standard item, use the slots of xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. The message menus are the *More* menu of an open message and the *More Options* menu in the toolbar. The third is the right-click menu of a message in the list. The folder menus open from the folder list. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots add items to the menus of a message and of a mail folder. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] adds an action for a message or a folder. To remove a standard item, use the slots of xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. The message menus are the *More* menu of an open message and the *More Options* menu in the toolbar. The third is the right-click menu of a message in the list. The folder menus open from the folder list. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

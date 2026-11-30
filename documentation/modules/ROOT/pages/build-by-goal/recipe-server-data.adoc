@@ -133,7 +133,7 @@ Three pieces of state describe the list. `loading` starts as `true` and ends wit
 [#show-the-list]
 == Show the list
 
-The screen draws the heading, the field that adds a partner and the list. It uses `Button`, `Spinner` and `WarningBanner` for the states of the screen, and one row component for each partner.
+The screen draws the heading, the field that adds a partner and the list. It uses xref:reference/shims/blocks/buttons-and-progress.adoc#button[`Button`], xref:reference/shims/blocks/buttons-and-progress.adoc#spinner[`Spinner`] and xref:reference/shims/blocks/display-and-layout.adoc#warning-banner[`WarningBanner`] for the states of the screen, and one row component for each partner.
 
 .components/partners-screen/index.js
 [source,js]
@@ -261,7 +261,7 @@ The screen sends the trimmed text and does not check the address. A fault goes t
 [#text-input]
 === The TextInput component
 
-Each field is a `TextInput`. See xref:build-by-goal/recipe-settings/new-section.adoc#text-input[The TextInput component] for what it is and for the props `value` and `onInput`. The example also sets these props:
+Each field is a xref:reference/shims/components/form-fields.adoc#text-input[`TextInput`]. See xref:build-by-goal/recipe-settings/new-section.adoc#text-input[The TextInput component] for what it is and for the props `value` and `onInput`. The example also sets these props:
 
 `type`::
 `email`, for a field that holds an email address.
@@ -309,7 +309,7 @@ include::example$server-data-recipe/components/partners-route/index.js[]
 include::example$server-data-recipe/hooks/use-partners-path.js[]
 ----
 
-The tab and the route share one address, which `usePartnersPath` builds from the name of the Contacts vertical. xref:build-by-goal/recipe-tab-and-route.adoc#read-the-vertical-name[Read the vertical name] explains why. The tab uses `MenuItem`, which xref:build-by-goal/recipe-tab-and-route.adoc#menu-item[The MenuItem component] explains.
+The tab and the route share one address, which `usePartnersPath` builds from the name of the Contacts vertical. xref:build-by-goal/recipe-tab-and-route.adoc#read-the-vertical-name[Read the vertical name] explains why. The tab uses xref:reference/shims/components/menus.adoc#menu-item[`MenuItem`], which xref:build-by-goal/recipe-tab-and-route.adoc#menu-item[The MenuItem component] explains.
 
 The route handler needs `zimbraBatchClient`, so `createPartnersRoute` takes it and returns the handler. The Modern UI calls the handler and puts the element that it returns into its router. The router reads the `path` from that element, so give `PartnersScreen` the `path`. Without it, the router fails and navigation stops in every vertical of the Modern UI. xref:build-by-goal/recipe-tab-and-route.adoc#add-a-route[Add a route] describes the handler.
 
@@ -346,7 +346,7 @@ Navigation stops working in the Modern UI, and the browser console shows an erro
 
 The *Partners* tab does not appear.::
 * Cause: The Zimlet is not loaded, or you are not in the Contacts vertical. A tab shows only in the vertical that its slot names.
-* Fix: Check that the sideloader shows *Running*, reload the page and open *Contacts*. Check that the key is `slot::contacts-tab-item`.
+* Fix: Check that the sideloader shows *Running*, reload the page and open *Contacts*. Check that the registration name is xref:reference/slots/app-shell/navigation-and-tabs.adoc#vertical-tab-item[`slot::contacts-tab-item`].
 
 The screen shows *The partners could not be loaded.*::
 * Cause: A request failed. The browser console shows the error that the server returned, for example when the session ended.

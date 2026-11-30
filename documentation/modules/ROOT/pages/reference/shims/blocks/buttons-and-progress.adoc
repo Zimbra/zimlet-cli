@@ -94,7 +94,7 @@ A `button` element, or an `a` element when you set `href`.
 * Pass `icon` as an icon component, not as a name. A string such as `icon="star"` shows no icon, and the Modern UI logs `Icon => received name as string` in the browser console. See xref:fundamentals/shared-libraries.adoc#icons[Icons].
 * A button with only an icon has no text. Set `aria-label` on it, so that a screen reader can name it.
 * A value that the lists above do not name adds no style.
-* A prop such as `title` can hold a `<Text>` element. The button replaces it with the translated text. See xref:go-deeper/localization.adoc[Localization].
+* A prop such as `title` can hold a xref:reference/shims/localization.adoc#text[`<Text>`] element. The button replaces it with the translated text. See xref:go-deeper/localization.adoc[Localization].
 * A disabled button is faded and ignores the pointer.
 * The style types look like this:
 ** `primary`: a filled button.

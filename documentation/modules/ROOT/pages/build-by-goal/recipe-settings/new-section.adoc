@@ -5,7 +5,7 @@ This recipe adds a section of your own to the Settings dialog of the xref:refere
 [#what-you-will-learn]
 == What you will learn
 
-* Register a section under the `settings` key.
+* Register a section under the `settings` data hook.
 * Report a change with `onFieldChange`.
 * Disable *Save* for invalid values with `handleValidityOfTabs`.
 * Build controls with `ChoiceInput` and `TextInput`.
@@ -159,9 +159,9 @@ Look up the rest in xref:reference/shims/components/form-fields.adoc#text-input[
 [#register-the-section]
 == Register the section
 
-Register the section in `init()` with `plugins.register`. The key is `settings`, with no `slot::` prefix, because the Settings dialog collects the objects and does not render a slot. The handler is the object with the keys that xref:build-by-goal/recipe-settings.adoc#where-settings-fit[Where a settings section fits] describes.
+Register the section in `init()` with `plugins.register`. The registration name is `settings`, with no `slot::` prefix, because the Settings dialog collects the objects and does not render a slot. The handler is the object with the keys that xref:build-by-goal/recipe-settings.adoc#where-settings-fit[Where a settings section fits] describes.
 
-Look up the `settings` key in the xref:reference/slots.adoc[slot index], and read xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how handlers for these keys work.
+Look up the `settings` data hook in the xref:reference/slots.adoc[extension point index], and read xref:fundamentals/extending-the-ui.adoc[Extension points] for how handlers work.
 
 .index.js
 [source,js]
@@ -203,8 +203,8 @@ The outlined field, message and *Save* button show the check that the component 
 == If it didn't work
 
 The *Reply reminders* section is not in the list.::
-* Cause: The Zimlet is not loaded, or the handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the key is `settings` and that you register it in `init()`. Reload the page, and open the dialog again.
+* Cause: The Zimlet is not loaded, or the handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the registration name is `settings` and that you register it in `init()`. Reload the page, and open the dialog again.
 
 *Save* stays disabled.::
 * Cause: The section reported a value that cannot be saved with `handleValidityOfTabs`, and it has not reported that the value is valid again.
@@ -221,4 +221,4 @@ The section shows the default value after you saved a value.::
 [#next-step]
 == Next step
 
-Add one control to a page that the Settings dialog already has in xref:build-by-goal/recipe-settings/existing-section.adoc[Add a control to a built-in settings page]. Read the saved values in your Zimlet, and let an administrator give them a default, in xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration]. To act on a saved value on a screen, pick the slot as xref:build-by-goal.adoc#choose-a-slot[Choose a slot] describes.
+Add one control to a page that the Settings dialog already has in xref:build-by-goal/recipe-settings/existing-section.adoc[Add a control to a built-in settings page]. Read the saved values in your Zimlet, and let an administrator give them a default, in xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration]. To act on a saved value on a screen, pick the slot as xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point] describes.

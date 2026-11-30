@@ -22,15 +22,15 @@ Users look for an item next to the entries it relates to. The example therefore 
 [#the-slots]
 === The slots
 
-Look up each slot in the xref:reference/slots.adoc[slot index].
+Look up each slot in the xref:reference/slots.adoc[extension point index].
 
-`slot::settings-dropdown-item-end`::
+xref:reference/slots/app-shell/header-menus.adoc#settings-dropdown-item-end[`slot::settings-dropdown-item-end`]::
 The *Settings and more* menu, in the first group, after *Help*. The example uses it for the *Help desk* link, because users look for it next to *Help*. Choose it for a link or an action that users need as often as *Help*.
 
-`slot::gear-menu`::
+xref:reference/slots/app-shell/header-menus.adoc#gear-menu[`slot::gear-menu`]::
 The *Settings and more* menu, in the last group, below *About*. The example uses it for *Report a problem*, because a feedback action belongs with *About*. Choose it for an item such as a feedback form.
 
-`slot::header-menu-item`::
+xref:reference/slots/app-shell/header-menus.adoc#header-menu-item[`slot::header-menu-item`]::
 The account menu, in the last group, above *Logout*. The example uses it for *Manage account*, because the item is about the user's account.
 
 NOTE: The `gear-menu` slot is in the same group as *About*. A Zimlet that replaces *About* through the xref:reference/slots/hide-built-in-ui.adoc#about-link[`about-link`] slot also hides the items of `gear-menu`.
@@ -38,7 +38,7 @@ NOTE: The `gear-menu` slot is in the same group as *About*. A Zimlet that replac
 [#other-slots]
 === Other slots
 
-`slot::settings-dropdown-item`::
+xref:reference/slots/app-shell/header-menus.adoc#settings-dropdown-item[`slot::settings-dropdown-item`]::
 The same group as `settings-dropdown-item-end`, above *Settings*. The example does not use it, because no item of the example must come first. Choose it when your item must come before the other entries of the group.
 
 For the menus of a message, see xref:build-by-goal/recipe-mail-action-menu.adoc[Add a mail menu item].
@@ -122,9 +122,9 @@ include::example$help-desk-menu/components/report-problem/index.js[]
 [#register-the-items]
 == Register the items
 
-Register one handler for each slot in `init()`, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes. Each handler is a function that returns an element, and the slot shows it in the menu. The two links share `MenuLink` and differ in their address, icon and label. None of these slots passes xref:fundamentals/extending-the-ui.adoc#props-and-payload[props] to your handler.
+Register one handler for each slot in `init()`, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes. Each handler is a function that returns an element, and the slot shows it in the menu. The two links share `MenuLink` and differ in their address, icon and label. None of these slots passes xref:fundamentals/extending-the-ui.adoc#slot-arguments[props] to your handler.
 
-Read xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how handlers for a slot work.
+Read xref:fundamentals/extending-the-ui.adoc[Extension points] for how handlers for a slot work.
 
 .index.js
 [source,js]
@@ -164,8 +164,8 @@ The outlined *Manage account* item is yours.
 == If it didn't work
 
 An item is not in the menu.::
-* Cause: The Zimlet is not loaded, or the handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that each key starts with `slot::` and that you register in `init()`. Reload the page and open the menu again.
+* Cause: The Zimlet is not loaded, or the handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that each registration name starts with `slot::` and that you register in `init()`. Reload the page and open the menu again.
 
 A link does not open in a new tab.::
 * Cause: The item has no `isExternal`, so the Modern UI treats `href` as one of its own routes.

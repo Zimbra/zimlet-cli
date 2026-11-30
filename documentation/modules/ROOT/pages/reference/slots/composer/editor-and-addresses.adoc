@@ -1,6 +1,6 @@
 = Editor and address fields
 
-The rich text editor and the address fields are components that several screens share, so their slots reach every place that draws them. Use these slots when your xref:reference/glossary.adoc#zimlet[Zimlet] adds a control to an editor, adds fonts to its font list, or marks an address wherever it shows. The slots that only the Mail composer has, such as the send button and the options menu, are in xref:reference/slots/composer/mail-composer.adoc[Mail composer]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The rich text editor and the address fields are components that several screens share, so their slots reach every place that draws them. Use these slots when your xref:reference/glossary.adoc#zimlet[Zimlet] adds a control to an editor, adds fonts to its font list, or marks an address wherever it shows. The slots that only the Mail composer has, such as the send button and the options menu, are in xref:reference/slots/composer/mail-composer.adoc[Mail composer]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

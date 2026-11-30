@@ -1,8 +1,8 @@
 = How Zimlets work
 
-A xref:reference/glossary.adoc#zimlet[Zimlet] adds your own features to the xref:reference/glossary.adoc#modern-ui[Modern UI] as JavaScript that the Modern UI loads and runs in the browser. You build it from source files, and an administrator deploys it to the Zimbra server.
+A Zimlet adds your own features to the xref:reference/glossary.adoc#modern-ui[Modern UI] as JavaScript that the Modern UI loads and runs in the browser. You build it from source files, and an administrator deploys it to the Zimbra server.
 
-This page gives the short mental model of how a Zimlet works. It opens the guide, because the commands and files that follow are easier to understand once you see how the parts fit together. Later pages cover each topic in depth.
+This page gives the short mental model of how a Zimlet works. Later pages cover each topic in depth.
 
 [#from-source-to-modern-ui]
 == From source to Modern UI

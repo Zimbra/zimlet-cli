@@ -1,6 +1,8 @@
-# ZimletSlot and data key documentation rules
+# ZimletSlot and data hook documentation rules
 
-This rule covers how to trace and document Zimlet extension points (`ZimletSlot` placements and data keys, which the host reads with direct `invokePlugin` callsites). For how they behave and what the catalog fields mean, read [slot-behavior.md](../../../../zm-x-web/.agents/zimlet/reference/slot-behavior.md).
+This rule covers how to trace and document Zimlet extension points (`ZimletSlot` placements and data hooks, which the host reads with direct `invokePlugin` callsites). For how they behave and what the catalog fields mean, read [slot-behavior.md](../../../../zm-x-web/.agents/zimlet/reference/slot-behavior.md).
+
+Use these terms. An *extension point* is either a *slot* or a *data hook*. A handler is registered under a *registration name*, the `name` argument of `plugins.register`. Do not call the name a key, and do not call a data hook a data key.
 
 ## Documenting a slot
 
@@ -9,7 +11,7 @@ When documenting a slot, follow the payload through wrappers and callers, distin
 ## Placement references in the developer guide
 
 - Do not document the complete nested component ancestry. Identify the first relevant feature or screen component and the component that directly renders `ZimletSlot`.
-- For data key entries, identify the feature or screen component and the component or function that directly calls `invokePlugin`.
+- For data hook entries, identify the feature or screen component and the component or function that directly calls `invokePlugin`.
 - Callsite file paths, 1-based line numbers, and enclosing owners are recorded in each record's `usages`.
 - Do not add generic application-shell ancestors that do not contribute to the extension point.
 - If source evidence cannot establish a location or caller, mark it as unresolved rather than guessing.
@@ -41,7 +43,7 @@ Do not repeat generic manager or `ZimletSlot` behavior in every section. Summari
 - The catalog `zimlet-slots.yml` in `zm-x-web` adds, renames or removes a name.
 - A slot page under `reference/slots/` adds, renames or removes an entry heading, or a slot term of the `Hide built-in UI` page, or moves an entry to another page. Run `find-slots.sh` in `zm-x-web` first, so that the `doc` fields of the catalog follow the pages.
 
-The script reads the catalog, and writes one entry for each catalog name with its link (the `doc` field), its kind (slot or data key), its place in the guide, and the shared pattern entry for the per-vertical names. It needs `zm-x-web` checked out next to this repository, and it writes nothing there.
+The script reads the catalog, and writes one entry for each catalog name with its link (the `doc` field), its kind (slot or data hook), its place in the guide, and the shared pattern entry for the per-vertical names. It needs `zm-x-web` checked out next to this repository, and it writes nothing there.
 
 Run it with `--check` to see whether the page is current without writing it. It exits with 1 when the page is out of date. When it fails with `No doc for`, a catalog name has no entry in any slot page: document the name, or fix its heading or anchor on the slot page, and run `find-slots.sh` again. When it fails with `points to a page or anchor that does not exist`, the catalog is behind the pages: run `find-slots.sh` again. Do not change the script to skip the name. When it fails with `Two names give the anchor`, rename one of the entries.
 
@@ -49,7 +51,7 @@ Run it with `--check` to see whether the page is current without writing it. It 
 
 ### Category page
 
-A slot category page (a page under `reference/slots/`) has this order: the introduction, the shared section `Before you register a handler` (see "Shared section" below), `Members`, `Learn from an example` and then one entry for each slot. A group page that has sub pages holds no entries. An extension point that belongs to the whole group, such as the `settings` key, has a sub page of its own.
+A slot category page (a page under `reference/slots/`) has this order: the introduction, the shared section `Before you register a handler` (see "Shared section" below), `Members`, `Learn from an example` and then one entry for each slot. A group page that has sub pages holds no entries. An extension point that belongs to the whole group, such as the `settings` data hook, has a sub page of its own.
 
 - **A list of the sub pages**, on a group page that has sub pages (for example `Pages`, id `pages`): a description list with one term for each sub page, a link, and one or two sentences that name the slots of that page.
 - **`Members`** (id `members`): a description list of the slots on the page, each term a link to its entry. A page with one entry has no `Members` list.
@@ -74,7 +76,7 @@ The default is the screen. A group of slots goes to a page of its own, by behavi
 A slot that also renders handler content, or that has props or its own contract, stays on the page of its screen. There are two behaviour pages:
 
 - **Hide built-in UI** (`reference/slots/hide-built-in-ui.adoc`): the slots that the host renders through `RemovableSectionZimlet` and that only hide a built-in part. The scanner marks them `wrapper: RemovableSectionZimlet`.
-- **Content processors** (`reference/slots/content-processors.adoc`): the data keys that change or supply content (see "Data key entry").
+- **Content processors** (`reference/slots/content-processors.adoc`): the data hooks that change or supply content (see "Data hook entry").
 
 Write a behaviour page like this, and do not repeat on it what the shared section already says:
 
@@ -92,7 +94,7 @@ A subsection is one of these kinds, in this order when a page has more than one:
 
 - **Layout map.** The ordered groups of a menu, toolbar or screen, and the slot at each position. Name the subsection as the interface names the menu or screen (`Account menu`). Write the map as an ordered list, from top to bottom, of the built-in entries and the slots. Name a built-in entry that shows only under a condition, with the condition in a few words. State nothing else about the entry.
 - **Name list.** The values that a slot name or a handler argument takes, such as the vertical names. Name the subsection for what it lists (`Vertical names`, id `vertical-names`), and write the values as a list or a table. Say in one sentence where the values come from and whether a deployment can change them, and link the concept in the glossary. Do not define the concept.
-- **Shared behaviour.** A rule that holds for several slots of the page, such as that a slot hides a control and draws nothing (`Slots that hide a control`), or how the keys work (`Registration`). State it once, with the one `WARNING` if the rule needs it.
+- **Shared behaviour.** A rule that holds for several slots of the page, such as that a slot hides a control and draws nothing (`Slots that hide a control`), or how the registration names work (`Registration`). State it once, with the one `WARNING` if the rule needs it.
 
 Keep the whole section to what the reader needs to look up, about one screen. Do not repeat a fact that a `Usage notes` bullet owns. The introduction of the page may say in one sentence how a menu or screen opens.
 
@@ -109,23 +111,23 @@ Every slot entry uses the same sections, in this order. The entry is a `==` sect
    - The last bullet, when a recipe uses the slot: `For a complete example, see xref:build-by-goal/<recipe>.adoc[<recipe title>].` The same recipe is in the `Learn from an example` section of the page. A slot that no recipe uses has no such bullet.
    Leave the whole section out when there is nothing to say and no recipe is linked.
 
-### Data key entry
+### Data hook entry
 
-A data key (a registration key without `slot::`, such as `messageProcessors:emailProcessor`) follows the slot entry format with these changes, and is documented on the page of its use case, not on a page of data keys:
+A data hook (an extension point with a registration name without `slot::`, such as `messageProcessors:emailProcessor`) follows the slot entry format with these changes, and is documented on the page of its use case, not on a page of data hooks:
 
-- The `==` heading is the key as written. The id is the part after the prefix in lowercase kebab case (`email-processor`).
-- `Register a handler` uses the key: `plugins.register('messageProcessors:emailProcessor', handler)`. The typed comment shows the arguments that the host passes and what the handler returns, for example `// handler: () => (doc: Document) => void`. The sentence after the block says what the host does with the result.
+- The `==` heading is the registration name as written. The id is the part after the prefix in lowercase kebab case (`email-processor`).
+- `Register a handler` uses the registration name: `plugins.register('messageProcessors:emailProcessor', handler)`. The typed comment shows the arguments that the host passes and what the handler returns, for example `// handler: () => (doc: Document) => void`. The sentence after the block says what the host does with the result.
 - `Arguments` (id `<id>-arguments`) replaces `Props`: the ordered arguments that the host passes, each with its type, or `None.` when it passes none.
 - `Usage notes` says when the host calls the handler, which results it uses (all of them, or only the first) and what happens to the result. It does not repeat rules that another entry of the page owns, and links to that entry instead.
-- A key whose registered value is an object and not a function (`settings`) lists the keys of that object, the keys of its parts and the props of its component in sections of their own, with a description list, instead of `Arguments`.
-- A section `Registration` after the introduction of the page says once that the key has no `slot::` prefix and why the host does not draw the result.
+- A data hook whose registered value is an object and not a function (`settings`) lists the keys of that object, the keys of its parts and the props of its component in sections of their own, with a description list, instead of `Arguments`.
+- A section `Registration` after the introduction of the page says once that the registration name has no `slot::` prefix and why the host does not draw the result.
 
 Placement: when the introduction cannot say where a slot appears, write "Details pending" in its place, as the plan requires, and do not guess (see "Placement references" above).
 
-## Data keys
+## Data hooks
 
-- A direct call such as `zimlets.invokePlugin('messageProcessors:emailProcessor', arg)` is a data key, identified by its exact first argument. A data key has no `slot::` prefix, and the host uses the results as data and does not draw them. Document it in a separate section from any `ZimletSlot` entry.
-- Search source callsites for `invokePlugin` outside `src/components/zimlet-slot.js`. Do not document the manager's `invokePlugin` method definition as a data key, and do not duplicate the generic `slot::` invocation implemented in `ZimletSlot`; its named slots are documented through their `ZimletSlot` placements.
+- A direct call such as `zimlets.invokePlugin('messageProcessors:emailProcessor', arg)` is a data hook, identified by its exact first argument. A data hook has no `slot::` prefix, and the host uses the results as data and does not draw them. Document it in a separate section from any `ZimletSlot` entry.
+- Search source callsites for `invokePlugin` outside `src/components/zimlet-slot.js`. Do not document the manager's `invokePlugin` method definition as a data hook, and do not duplicate the generic `slot::` invocation implemented in `ZimletSlot`; its named slots are documented through their `ZimletSlot` placements.
 - Resolve a call's name only when its first argument is a literal or can be established from local code. Record the remaining arguments in order, their actual value flow, and how the caller consumes the result array.
 - Distinguish multiple callsites for the same invocation name when their arguments or result handling differ. Use one section for the shared invocation name and summarize placement differences within it.
 - Record only evidence-supported argument and result meanings. If handler output shape is not statically declared or cannot be established from consumers, label it inferred or unknown.

@@ -38,7 +38,7 @@ See xref:reference/files/config-template.adoc[config_template.xml] for every ele
 [#user-values]
 == Let users save their own value
 
-Register a settings section under the xref:reference/slots/settings.adoc#settings[`settings`] key, as xref:build-by-goal/recipe-settings.adoc[Add a settings] describes. Give the section a field of the type `modifyProperties`. The Settings dialog shows your section, and it saves the fields that the user changed when the user selects *Save*.
+Register a settings section under the xref:reference/slots/settings.adoc#settings[`settings`] data hook, as xref:build-by-goal/recipe-settings.adoc[Add a settings] describes. Give the section a field of the type `modifyProperties`. The Settings dialog shows your section, and it saves the fields that the user changed when the user selects *Save*.
 
 How a `modifyProperties` value is saved:
 

@@ -2,7 +2,7 @@
 
 The app shell is the frame around every screen of the xref:reference/glossary.adoc#modern-ui[Modern UI]. It holds the navigation, the menus in the header, the panels at the edge of the window and the search field. The slots in this group are not tied to Mail, Calendar, Contacts or Briefcase. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] adds something for the whole application. Examples are a menu link, a tab, an advertisement or a feature that runs in the background. The slots that hide a built-in part, such as the *About* item or the search tips link, are in xref:reference/slots/hide-built-in-ui.adoc[Hide built-in UI].
 
-Every slot has an entry with the place where it appears, the props its handler receives and what the handler returns. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+Every slot has an entry with the place where it appears, the props its handler receives and what the handler returns. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#screens]
 == Screens
@@ -28,4 +28,4 @@ Add content to the folder list that Mail, Calendar, Contacts and Briefcase share
 [#next-step]
 == Next step
 
-Continue with the slots of the Mail vertical in xref:reference/slots/mail.adoc[Mail], or return to the xref:reference/slots.adoc[slot index].
+Continue with the slots of the Mail vertical in xref:reference/slots/mail.adoc[Mail], or return to the xref:reference/slots.adoc[extension point index].

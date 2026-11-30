@@ -37,7 +37,7 @@ Called when the user adds, removes or edits a recipient. Its return value is ign
 +
 With <<address-field-address-field-type,`addressFieldType`>>, `value` is an object that holds the list under that name.
 [[address-field-placeholder]]pass:[<a class="anchor" href="#address-field-placeholder"></a>]`placeholder` (string)::
-The text shown while the field holds no recipient. Pass the translated text. A `<Text>` element works when the field is a child of a `Localizer`. See xref:go-deeper/localization.adoc[Localization].
+The text shown while the field holds no recipient. Pass the translated text. A xref:reference/shims/localization.adoc#text[`<Text>`] element works when the field is a child of a xref:reference/shims/localization.adoc#localizer[`Localizer`]. See xref:go-deeper/localization.adoc[Localization].
 [[address-field-validate-token]]pass:[<a class="anchor" href="#address-field-validate-token"></a>]`validateToken` (function `(text: string, token: object) => boolean`)::
 Called for each pill, with the text that the pill shows and the recipient. Return `false` to draw the pill as invalid, with a tooltip about the address. The pill stays in the list. The default accepts a valid email address.
 [[address-field-disabled]]pass:[<a class="anchor" href="#address-field-disabled"></a>]`disabled` (boolean)::
@@ -104,7 +104,7 @@ A `div` that holds the label (with `addressFieldType`), the pills and the text f
 * The user adds a recipient with *Enter*, *Tab*, a comma or a semicolon, or by leaving the field. Text with several addresses, or in the form `"Name" <address>`, becomes several pills.
 * A double click on a pill edits its address. *Backspace* and *Delete* remove the selected pills. *Ctrl+C* and *Ctrl+X* copy and cut them as `"Name" <address>;` text.
 * The suggestions come from the contacts of the user and from the global address list, and show after the user types three characters.
-* Each pill draws the `address-pill` slot, so a Zimlet that fills it adds to your pills too. See the xref:reference/slots.adoc[slot index].
+* Each pill draws the `address-pill` slot, so a Zimlet that fills it adds to your pills too. See the xref:reference/slots.adoc[extension point index].
 * The field holds no list of its own. If your `onChange` does not store the new list, the pill that the user adds disappears.
 
 [#tiny-mce-composer]

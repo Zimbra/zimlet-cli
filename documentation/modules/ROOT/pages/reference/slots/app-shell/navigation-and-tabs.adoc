@@ -1,6 +1,6 @@
 = Navigation and tabs
 
-These slots add items to the navigation of the xref:reference/glossary.adoc#modern-ui[Modern UI], and content to the start page of a vertical. The navigation has the tab bar of a xref:reference/glossary.adoc#vertical[vertical] and the list of verticals at the top. The start page is the landing page that opens when a user chooses Video, Chat or Cloud Storage. Use the slots when your xref:reference/glossary.adoc#zimlet[Zimlet] needs a tab or a link in the navigation. Use them also to tell users what it offers on a start page. For the menus in the header, see xref:reference/slots/app-shell/header-menus.adoc[Header menus]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots add items to the navigation of the xref:reference/glossary.adoc#modern-ui[Modern UI], and content to the start page of a vertical. The navigation has the tab bar of a xref:reference/glossary.adoc#vertical[vertical] and the list of verticals at the top. The start page is the landing page that opens when a user chooses Video, Chat or Cloud Storage. Use the slots when your xref:reference/glossary.adoc#zimlet[Zimlet] needs a tab or a link in the navigation. Use them also to tell users what it offers on a start page. For the menus in the header, see xref:reference/slots/app-shell/header-menus.adoc[Header menus]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -87,7 +87,7 @@ Content in the second column of the standard landing page.
 Each entry is an example that fills slots of this category. Follow one and use it as a model for the other slots.
 
 xref:build-by-goal/recipe-tab-and-route.adoc[Add a tab and a screen]::
-A recipe that adds a *Meeting rooms* tab to the Video vertical with <<vertical-tab-item,`<vertical>-tab-item`>>, and a screen that the tab opens. It also adds a line to the standard start page of Video with <<vertical-landing-page-description,`<vertical>-landing-page-description`>>. You learn to read the name of a vertical, to add a tab with `MenuItem` and to open a screen with a route. You also learn to add a line to a start page and to make the screen work on a narrow window. Every other slot in this category that adds an item or content is registered the same way. <<vertical-default-tab,`<vertical>-default-tab`>> and <<vertical-landing-page,`<vertical>-landing-page`>> replace content and are the exceptions.
+A recipe that adds a *Meeting rooms* tab to the Video vertical with <<vertical-tab-item,`<vertical>-tab-item`>>, and a screen that the tab opens. It also adds a line to the standard start page of Video with <<vertical-landing-page-description,`<vertical>-landing-page-description`>>. You learn to read the name of a vertical, to add a tab with xref:reference/shims/components/menus.adoc#menu-item[`MenuItem`] and to open a screen with a route. You also learn to add a line to a start page and to make the screen work on a narrow window. Every other slot in this category that adds an item or content is registered the same way. <<vertical-default-tab,`<vertical>-default-tab`>> and <<vertical-landing-page,`<vertical>-landing-page`>> replace content and are the exceptions.
 
 [#vertical-tab-item]
 == <vertical>-tab-item

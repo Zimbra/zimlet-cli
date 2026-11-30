@@ -76,7 +76,7 @@ Always handle a rejected promise with `.catch`. The Modern UI does not do it for
 
 Register a handler only when a condition holds. Remove it later with `plugins.unregister`. Pass the same function that you registered, because `unregister` matches the function itself and not its code. Keep that function in a variable.
 
-The example shows a tip about dragging messages below the folder list (the xref:reference/slots/app-shell/folder-list.adoc#folder-list-end[`folder-list-end`] slot). Dragging needs a mouse, so the example compares the result of `getPlatformType()` with `PLATFORM_TYPES.WEB` and registers the tip only in the web client. It does nothing on other platforms, such as the desktop and mobile apps. The tip has a button that removes it with `plugins.unregister` when the user dismisses it.
+The example shows a tip about dragging messages below the folder list (the xref:reference/slots/app-shell/folder-list.adoc#folder-list-end[`folder-list-end`] slot). Dragging needs a mouse, so the example compares the result of xref:reference/shims/errors-and-platform.adoc#get-platform-type[`getPlatformType()`] with `PLATFORM_TYPES.WEB` and registers the tip only in the web client. It does nothing on other platforms, such as the desktop and mobile apps. The tip has a button that removes it with `plugins.unregister` when the user dismisses it.
 
 .src/index.js
 [source,js]

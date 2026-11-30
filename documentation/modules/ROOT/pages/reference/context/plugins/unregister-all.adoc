@@ -1,6 +1,6 @@
 = unregisterAll
 
-Removes every plugin handler that your Zimlet registered, under every key. Use it to switch your whole Zimlet off at once, for example when the user signs out. To switch off one feature only, use xref:reference/context/plugins/unregister.adoc[unregister].
+Removes every plugin handler that your Zimlet registered, under every registration name. Use it to switch your whole Zimlet off at once, for example when the user signs out. To switch off one feature only, use xref:reference/context/plugins/unregister.adoc[unregister].
 
 WARNING: For a Zimlet that loads from the server, `unregisterAll` also removes the handlers of every other Zimlet that loads from the server. See xref:fundamentals/host-context.adoc#shared-name[the shared name].
 

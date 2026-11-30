@@ -13,13 +13,29 @@ zimbraBatchClient.jsonRequest(options)
 [#parameters]
 == Parameters
 
-[cols="2,2,6"]
+[cols="3,2,6",options="header"]
 |===
 |Name |Type |Description
 
 |`options`
 |object
-|The request. Its properties are listed below.
+|Required. The request. Its properties are the rows that follow.
+
+|`options.name`
+|string
+|Required. The name of the request without `Request`, such as `NoOp`.
+
+|`options.body`
+|object
+|Optional. The content of the request.
+
+|`options.namespace`
+|string
+|Optional. The namespace of the request. The default is `urn:zimbraMail`. Use `urn:zimbraAccount` for account requests.
+
+|`options.singleRequest`
+|boolean
+|Optional. Set it to `true` to send the request alone instead of batching it with others. The default is `false`.
 
 |===
 
@@ -31,10 +47,6 @@ A `promise of any` for the content of the matching response. The promise rejects
 [#usage-notes]
 == Usage notes
 
-* `options.name` (string): the request name without `Request`, such as `NoOp`.
-* `options.body` (object): the content of the request.
-* `options.namespace` (string): `urn:zimbraMail` by default. Use `urn:zimbraAccount` for account requests.
-* `options.singleRequest` (boolean): set it to `true` to send the request alone instead of batching it with others.
 * Find the name, the namespace, the `body` fields and the response fields of every request in the https://wiki.zimbra.com/wiki/SOAP_API_Reference_Manual[Zimbra SOAP API Reference Manual^]. Choose the manual for your Zimbra version. The page of each request shows its namespace, for example `urn:zimbraAccount` for `SearchGal`.
 
 [#example]

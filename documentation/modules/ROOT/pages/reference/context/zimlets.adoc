@@ -14,12 +14,12 @@ Event: Zimlets have finished loading.
 Event: a handler was added or removed.
 
 [[invoke-plugin]]pass:[<a class="anchor" href="#invoke-plugin"></a>]xref:reference/context/zimlets/invoke-plugin.adoc[`invokePlugin(name, ...args)`]::
-Calls every handler registered under a key.
+Calls every handler registered under a registration name.
 
 [[is-slot-active]]pass:[<a class="anchor" href="#is-slot-active"></a>]xref:reference/context/zimlets/is-slot-active.adoc[`isSlotActive(slot)`]::
-Tells whether a handler is registered under a key.
+Tells whether a handler is registered under a registration name.
 
 [#next-step]
 == Next step
 
-Learn how slots call handlers in xref:fundamentals/extending-the-ui.adoc[Slots and handlers].
+Learn how slots call handlers in xref:fundamentals/extending-the-ui.adoc[Extension points].

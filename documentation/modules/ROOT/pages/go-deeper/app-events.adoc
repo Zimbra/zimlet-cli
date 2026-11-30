@@ -51,7 +51,7 @@ Each event passes one data object to its listeners. The last column tells whethe
 |No
 
 |`ONSENDINVITEREPLY`
-|The user answers a calendar invitation.
+|The user answers an invitation in a message, or in an event that is open in its own tab.
 |`{ verb, invitation }`
 |Yes
 
@@ -68,7 +68,7 @@ Each event passes one data object to its listeners. The last column tells whethe
 
 `AFTERONSEND` does not run when a Zimlet sent the message in its own `ONSEND` listener.
 
-`verb` in `ONSENDINVITEREPLY` is the answer that the user chose: accept, tentative or decline. `invitation` is the invitation that the user answers.
+`verb` in `ONSENDINVITEREPLY` is the answer that the user chose. It is the upper case text `ACCEPT`, `TENTATIVE` or `DECLINE`, so compare it with exactly that text. `invitation` is the invitation that the user answers. The event does not run when the user answers in the event details window of the calendar view.
 
 [#listen-to-an-event]
 == Listen to an event

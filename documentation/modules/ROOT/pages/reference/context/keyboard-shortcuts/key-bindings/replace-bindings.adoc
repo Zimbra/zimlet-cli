@@ -2,6 +2,8 @@
 
 Replaces all bindings with the ones that you pass. Use it only when your Zimlet must control the whole set of shortcuts. To add or remove a few keys, use xref:reference/context/keyboard-shortcuts/key-bindings/add-bindings.adoc[addBindings] and xref:reference/context/keyboard-shortcuts/key-bindings/remove-bindings.adoc[removeBindings].
 
+WARNING: The Modern UI and every Zimlet share one set of bindings. This call removes each shortcut that is not in `newBindings`, including the shortcuts of the Modern UI and of other Zimlets. Start from the result of xref:reference/context/keyboard-shortcuts/key-bindings/get-bindings.adoc[getBindings] to keep them.
+
 [#signature]
 == Signature
 
@@ -31,7 +33,6 @@ Nothing (`undefined`).
 [#usage-notes]
 == Usage notes
 
-* It also removes the shortcuts of the Modern UI that are not in `newBindings`. Start from the result of `getBindings`, unless you mean to remove them.
 * Use xref:reference/context/keyboard-shortcuts/key-bindings/add-bindings.adoc[addBindings] to add a binding.
 
 [#example]

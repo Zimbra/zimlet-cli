@@ -18,20 +18,20 @@ zimlets.on('plugins::changed', handler)
 |Name |Type |Description
 
 |`handler`
-|function `(key: string) => void`
-|Called with the key that changed.
+|function `(name: string) => void`
+|Called with the registration name that changed.
 
 |===
 
 [#event-data]
 == Event data
 
-A string, the key, such as `slot::message-body-top`.
+A string, the registration name, such as xref:reference/slots/mail/message-viewer.adoc#message-body-top[`slot::message-body-top`].
 
 [#usage-notes]
 == Usage notes
 
-* It is emitted once for each `register`, `unregister` or `unregisterAll` call and for each key that changed.
+* It is emitted once for each `register`, `unregister` or `unregisterAll` call and for each registration name that changed.
 * The listener runs before the call that caused it returns.
 * A listener sees the changes of your own Zimlet too.
 

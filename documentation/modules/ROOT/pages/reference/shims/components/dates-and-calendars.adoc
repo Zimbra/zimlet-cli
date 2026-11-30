@@ -125,7 +125,7 @@ A `div` that holds the time field and its list.
 [#calendar-option-item]
 == CalendarOptionItem
 
-A calendar name with a small square in the colour of the calendar. Use it to draw a calendar in a list or as a selected value. An example is the `Option` children of a `Select` from xref:reference/shims/blocks/form-inputs-and-choices.adoc#select[Form inputs and choices]. It draws one calendar and is not interactive.
+A calendar name with a small square in the colour of the calendar. Use it to draw a calendar in a list or as a selected value. An example is the xref:reference/shims/blocks/form-inputs-and-choices.adoc#option[`Option`] children of a `Select` from xref:reference/shims/blocks/form-inputs-and-choices.adoc#select[Form inputs and choices]. It draws one calendar and is not interactive.
 
 === Signature
 

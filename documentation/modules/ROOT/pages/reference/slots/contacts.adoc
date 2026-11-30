@@ -1,6 +1,6 @@
 = Contacts
 
-The Contacts xref:reference/glossary.adoc#vertical[vertical] is where users keep people and distribution lists. Its slots add items to the menus of the contact list and rows to the details of a contact. They also extend the contact editor. Two slots reach further than Contacts. The card of a person opens from addresses in Mail, in Calendar and in the search field. The editor of a contact opens from that card in any vertical. Use these slots when your xref:reference/glossary.adoc#zimlet[Zimlet] adds to how users see or manage a person. Slots that serve every vertical, such as the folder list, are in xref:reference/slots/app-shell.adoc[App shell]. To hide the item of the menu of Trash that recovers deleted contacts, use xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The Contacts xref:reference/glossary.adoc#vertical[vertical] is where users keep people and distribution lists. Its slots add items to the menus of the contact list and rows to the details of a contact. They also extend the contact editor. Two slots reach further than Contacts. The card of a person opens from addresses in Mail, in Calendar and in the search field. The editor of a contact opens from that card in any vertical. Use these slots when your xref:reference/glossary.adoc#zimlet[Zimlet] adds to how users see or manage a person. Slots that serve every vertical, such as the folder list, are in xref:reference/slots/app-shell.adoc[App shell]. To hide the item of the menu of Trash that recovers deleted contacts, use xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -312,4 +312,4 @@ The contact that the editor holds, with the changes that the user has not saved 
 [#next-step]
 == Next step
 
-Continue with the Briefcase slots in xref:reference/slots/briefcase.adoc[Briefcase], or return to the xref:reference/slots.adoc[slot index].
+Continue with the Briefcase slots in xref:reference/slots/briefcase.adoc[Briefcase], or return to the xref:reference/slots.adoc[extension point index].
