@@ -26,16 +26,16 @@ The two options act on the message as a whole and are a choice that the user mak
 [#the-slot]
 === The slot
 
-`slot::compose-sender-options-menu`::
-The menu at the right end of the header of the composer, opened with the three dots. It comes below the built-in options such as *High priority* and *Plain text*. On a narrow window the same menu is in the toolbar of the xref:reference/glossary.adoc#modern-ui[Modern UI]. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/composer/mail-composer.adoc#compose-sender-options-menu[`slot::compose-sender-options-menu`]::
+The menu at the right end of the header of the composer, opened with the three dots. It comes below the built-in options such as *High priority* and *Plain text*. On a narrow window the same menu is in the toolbar of the xref:reference/glossary.adoc#modern-ui[Modern UI]. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
 
-`slot::composer-toolbar-start` and `slot::composer-toolbar-end`::
+xref:reference/slots/composer/editor-and-addresses.adoc#composer-toolbar-start[`slot::composer-toolbar-start`] and xref:reference/slots/composer/editor-and-addresses.adoc#composer-toolbar-end[`slot::composer-toolbar-end`]::
 The bar at the bottom of the composer, after the *Send* and *Attach* buttons. In the event editor of Calendar they are before and after the editor toolbar. Choose one for a button that acts on the text that the user is editing, such as a button for dictation. Both pass `activeEditor`.
 
-`slot::composer`::
+xref:reference/slots/composer/editor-and-addresses.adoc#composer[`slot::composer`]::
 The slot after the editing area of the editor. Choose it for code that works on the editor itself. It passes `getComposer` and `editorType`.
 
 [#set-up-the-project]
@@ -75,7 +75,7 @@ A function `(subject: string) => void`. It replaces the subject. The tab of the 
 [#build-the-group]
 == Build the group
 
-The `ConfidentialityOptions` component draws the two options. The first, *Insert confidentiality notice*, calls `insertAtCaret` with a paragraph. It is left out when `isPlainText` is `true`, because the call would do nothing. The second, *Mark subject as confidential*, puts the text of the constant before the subject. It is disabled once the subject starts with that text, so the text is never added twice. Wrap the component with `withIntl` to load the texts of your Zimlet. The text of the notice comes from `useText`, because it goes into the message and not onto the screen. See xref:go-deeper/localization.adoc[Localization] for the full approach.
+The `ConfidentialityOptions` component draws the two options. The first, *Insert confidentiality notice*, calls `insertAtCaret` with a paragraph. It is left out when `isPlainText` is `true`, because the call would do nothing. The second, *Mark subject as confidential*, puts the text of the constant before the subject. It is disabled once the subject starts with that text, so the text is never added twice. Wrap the component with `withIntl` to load the texts of your Zimlet. The text of the notice comes from xref:reference/shims/localization.adoc#use-text[`useText`], because it goes into the message and not onto the screen. See xref:go-deeper/localization.adoc[Localization] for the full approach.
 
 .components/confidentiality-options/index.js
 [source,js]
@@ -112,7 +112,7 @@ The example sets no prop on the group. The group draws no divider. It does not c
 [#action-menu-item]
 === The ActionMenuItem component
 
-`ActionMenuItem` draws one entry of an action menu. The recipe xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[Add menu items to the app] explains it. This example uses three props:
+xref:reference/shims/components/menus.adoc#action-menu-item[`ActionMenuItem`] draws one entry of an action menu. The recipe xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[Add menu items to the app] explains it. This example uses three props:
 
 `icon`::
 The icon component, from `lucide-preact`. The built-in options of the menu have an icon, so each option has one too.
@@ -126,7 +126,7 @@ Runs when the user chooses the item. The menu closes after it.
 [#register-the-options]
 == Register the options
 
-Register one handler in `init()` with `plugins.register`, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes. The handler passes on the four functions and values that the group uses. Read xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how handlers for a slot work.
+Register one handler in `init()` with `plugins.register`, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes. The handler passes on the four functions and values that the group uses. Read xref:fundamentals/extending-the-ui.adoc[Extension points] for how handlers for a slot work.
 
 .index.js
 [source,js]
@@ -175,8 +175,8 @@ The outlined subject and body line are what the two options added.
 == If it didn't work
 
 The options are not in the menu.::
-* Cause: The Zimlet is not loaded, or the handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows *Running*. Check that the key is `slot::compose-sender-options-menu` and that you register in `init()`. Reload the page and open the menu again.
+* Cause: The Zimlet is not loaded, or the handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows *Running*. Check that the registration name is `slot::compose-sender-options-menu` and that you register in `init()`. Reload the page and open the menu again.
 
 The notice is not inserted.::
 * Cause: The message is in plain text mode. The editor inserts only HTML.

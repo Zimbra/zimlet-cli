@@ -1,6 +1,6 @@
 = Add a settings
 
-The Settings dialog of the xref:reference/glossary.adoc#modern-ui[Modern UI] is where users change options, and a xref:reference/glossary.adoc#zimlet[Zimlet] can add to it. A section or control can save an option of your Zimlet, or a user preference of the Modern UI. Choose the recipe that matches what your Zimlet adds. The shared facts are here: how the dialog lists sections, the keys that a Zimlet registers and how a value is saved. Use a settings control for an option that a user sets once and expects to find with the other settings.
+The Settings dialog of the xref:reference/glossary.adoc#modern-ui[Modern UI] is where users change options, and a xref:reference/glossary.adoc#zimlet[Zimlet] can add to it. A section or control can save an option of your Zimlet, or a user preference of the Modern UI. Choose the recipe that matches what your Zimlet adds. The shared facts are here: how the dialog lists sections, the keys of the object that a Zimlet registers and how a value is saved. Use a settings control for an option that a user sets once and expects to find with the other settings.
 
 [#choose-a-goal]
 == Choose a goal
@@ -16,7 +16,7 @@ Choose it when one control belongs in a page that the Modern UI already has, suc
 
 The Settings dialog lists its sections on the left and shows the selected section on the right. It has one *Save* button and one *Cancel* button for all sections. The built-in sections come first, and the sections of Zimlets follow in the order in which the Zimlets register them.
 
-You register a plain object under the `settings` key. The dialog reads every object registered under that key, and reads them again when a Zimlet registers one. Use these keys of the object:
+You register a plain object for the `settings` data hook. The dialog reads every object registered for that data hook, and reads them again when a Zimlet registers one. Use these keys of the object:
 
 `id`::
 The name of the section. It is also the key of the values that the dialog passes to your component. Use an id that no other section uses.
@@ -33,7 +33,7 @@ The values that the section saves. Each field names the kind of value and the na
 `afterSave`::
 An optional function that runs when the user chooses *Save*.
 
-See xref:reference/slots/settings.adoc#settings[the `settings` key] for every key of the object, and xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how handlers for these keys work.
+See xref:reference/slots/settings.adoc#settings[the `settings` data hook] for every key of the object, and xref:fundamentals/extending-the-ui.adoc[Extension points] for how handlers work.
 
 [#fields]
 == Fields

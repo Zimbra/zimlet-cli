@@ -1,6 +1,6 @@
 = Calendar view
 
-These slots add content to the calendar screen, the toolbar menu and the sidebar. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] listens to what users do with events or lists calendars that the Modern UI does not show. Use them also to add an action for calendars as a whole. To hide the item that recovers deleted events, or *Print*, use the slots of xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots add content to the calendar screen, the toolbar menu and the sidebar. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] listens to what users do with events or lists calendars that the Modern UI does not show. Use them also to add an action for calendars as a whole. To hide the item that recovers deleted events, or *Print*, use the slots of xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

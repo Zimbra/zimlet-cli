@@ -9,7 +9,7 @@ You learn how to:
 
 * Choose the slot that puts content above the text of a message.
 * Read the sender and the text of the message from the props of the slot.
-* Draw a banner with `WarningBanner`, `Button`, `NakedButton` and `Icon`.
+* Draw a banner with xref:reference/shims/blocks/display-and-layout.adoc#warning-banner[`WarningBanner`], xref:reference/shims/blocks/buttons-and-progress.adoc#button[`Button`], `NakedButton` and `Icon`.
 * Hide the banner when it does not apply, or when the user dismisses it.
 
 [#before-you-start]
@@ -26,16 +26,16 @@ The banner must be in view when the user starts to read, and it concerns one mes
 [#the-slot]
 === The slot
 
-`slot::message-body-top`::
-The message viewer, directly above the text of the message. It shows after the banners of the Modern UI itself, such as the one for blocked images. Every Zimlet that fills the slot adds its content there, one below the other. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/mail/message-viewer.adoc#message-body-top[`slot::message-body-top`]::
+The message viewer, directly above the text of the message. It shows after the banners of the Modern UI itself, such as the one for blocked images. Every Zimlet that fills the slot adds its content there, one below the other. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
 
-`slot::message-header-additional-buttons`::
+xref:reference/slots/mail/message-viewer.adoc#message-header-additional-buttons[`slot::message-header-additional-buttons`]::
 The header of the message viewer. Choose it for a button that acts on the message, not for a note that needs a line of its own.
 
-`slot::desktop-viewer-footer`::
+xref:reference/slots/mail/message-viewer.adoc#desktop-viewer-footer[`slot::desktop-viewer-footer`]::
 The row of actions below the text of the message, on large screens only. Choose it for an action that the user takes after reading, such as *Reply*.
 
 To add an item to the menus of a message, see xref:build-by-goal/recipe-mail-action-menu.adoc[Add a mail menu item].
@@ -92,7 +92,7 @@ include::example$message-banner/hooks/use-link-count.js[]
 [#draw-the-banner]
 == Draw the banner
 
-The `ExternalSenderBanner` component holds one fact of its own: whether the user dismissed the banner. It returns `null`, so that nothing shows, in four cases. The user dismissed it, the sender is not known yet, the account is not known yet, or both domains are the same. The Modern UI creates a new viewer for each message, so the choice to dismiss applies only to the message that is open. Wrap the component with `withIntl` to load the texts of your Zimlet. The text of the banner comes from `<Text>`, as xref:go-deeper/localization.adoc[Localization] describes.
+The `ExternalSenderBanner` component holds one fact of its own: whether the user dismissed the banner. It returns `null`, so that nothing shows, in four cases. The user dismissed it, the sender is not known yet, the account is not known yet, or both domains are the same. The Modern UI creates a new viewer for each message, so the choice to dismiss applies only to the message that is open. Wrap the component with `withIntl` to load the texts of your Zimlet. The text of the banner comes from xref:reference/shims/localization.adoc#text[`<Text>`], as xref:go-deeper/localization.adoc[Localization] describes.
 
 .components/external-sender-banner/index.js
 [source,js]
@@ -186,7 +186,7 @@ See xref:reference/shims/blocks/display-and-layout.adoc#icon[Display and layout]
 [#register-the-banner]
 == Register the banner
 
-Register one handler in `init()` with `plugins.register`, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes. The handler passes on the three props that the banner reads. Read xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how handlers for a slot work.
+Register one handler in `init()` with `plugins.register`, as xref:fundamentals/factory-and-lifecycle.adoc#init[Factory and lifecycle] describes. The handler passes on the three props that the banner reads. Read xref:fundamentals/extending-the-ui.adoc[Extension points] for how handlers for a slot work.
 
 .index.js
 [source,js]
@@ -237,8 +237,8 @@ The outlined banner is yours. It names the domain of the sender and counts the t
 == If it didn't work
 
 No banner shows.::
-* Cause: The Zimlet is not loaded, or the handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error. The message can also be from your own domain.
-* Fix: Check that the sideloader shows *Running*. Check that the key is `slot::message-body-top` and that you register in `init()`. Test with a message from another domain, and reload the page.
+* Cause: The Zimlet is not loaded, or the handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error. The message can also be from your own domain.
+* Fix: Check that the sideloader shows *Running*. Check that the registration name is `slot::message-body-top` and that you register in `init()`. Test with a message from another domain, and reload the page.
 
 The banner shows for a message that should not get it.::
 * Cause: The domains differ as text, for example when the message comes from a subdomain of your organization.

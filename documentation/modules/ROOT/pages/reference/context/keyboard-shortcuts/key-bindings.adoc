@@ -6,7 +6,7 @@ Maps keys to commands. Use it to add, find or remove the keys that trigger comma
 == Members
 
 [[get-bindings]]pass:[<a class="anchor" href="#get-bindings"></a>]xref:reference/context/keyboard-shortcuts/key-bindings/get-bindings.adoc[`getBindings()`]::
-Returns a copy of all bindings.
+Returns all bindings, for reading. Only the top-level object is a copy.
 
 [[add-bindings]]pass:[<a class="anchor" href="#add-bindings"></a>]xref:reference/context/keyboard-shortcuts/key-bindings/add-bindings.adoc[`addBindings(newBindings)`]::
 Merges bindings into the existing ones.

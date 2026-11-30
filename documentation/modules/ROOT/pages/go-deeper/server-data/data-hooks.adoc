@@ -15,7 +15,7 @@ To offer a *Formatting tips* item in the settings menu only to users who compose
 include::example$data-hooks/index.js[]
 ----
 
-`usePreferences` comes from `@zimbra-client/hooks`, and `ActionMenuItem` comes from `@zimbra-client/components`. Both are xref:fundamentals/shared-libraries.adoc[shared modules] that the Modern UI provides, so you do not add a package for them. The recipe xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[Add menu items to the app] explains `ActionMenuItem`. `usePreferences` sends `GetPrefsRequest` to the server.
+`usePreferences` comes from `@zimbra-client/hooks`, and xref:reference/shims/components/menus.adoc#action-menu-item[`ActionMenuItem`] comes from `@zimbra-client/components`. Both are xref:fundamentals/shared-libraries.adoc[shared modules] that the Modern UI provides, so you do not add a package for them. The recipe xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[Add menu items to the app] explains `ActionMenuItem`. `usePreferences` sends `GetPrefsRequest` to the server.
 
 The reference page xref:reference/shims/hooks.adoc[Hooks] lists every hook.
 

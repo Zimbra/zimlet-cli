@@ -1,6 +1,6 @@
 = Behaviour helpers and constants
 
-Two wrappers that react to clicks and keys, a wrapper that measures its parent, and two sets of constants: key codes and colours. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] draws its own layer or panel. They close it on an outside click or on *Escape*, and they size content to its parent. The constants match the key codes and colours of the xref:reference/glossary.adoc#modern-ui[Modern UI]. `Dialog` and `Popover` already use these helpers, so reach for them only for a layer that you build yourself.
+Two wrappers that react to clicks and keys, a wrapper that measures its parent, and two sets of constants: key codes and colours. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] draws its own layer or panel. They close it on an outside click or on *Escape*, and they size content to its parent. The constants match the key codes and colours of the xref:reference/glossary.adoc#modern-ui[Modern UI]. xref:reference/shims/blocks/dialogs-and-overlays.adoc#dialog[`Dialog`] and xref:reference/shims/blocks/dialogs-and-overlays.adoc#popover[`Popover`] already use these helpers, so reach for them only for a layer that you build yourself.
 
 [#members]
 == Members

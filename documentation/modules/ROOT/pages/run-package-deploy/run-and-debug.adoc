@@ -43,6 +43,7 @@ The path of a custom build configuration file. The default is `./zimlet.config.j
 The sideloader is a Zimlet that loads another Zimlet from a web address into the Modern UI. To load any Zimlet:
 
 . Start the development server, as <<start-the-development-server,Start the development server>> describes.
+. On Zimbra 10.1.23 or later, check that an administrator has allowed your development server in the policy. Follow xref:getting-started/setup-environment.adoc#allow-csp[Allow your development server in the Content Security Policy].
 . Accept the certificate of the server in your browser the first time. Follow xref:getting-started/setup-environment.adoc#accept-certificate[Accept the development HTTPS certificate].
 . Sign in to the Modern UI. Choose *Integrations*, then choose the *Zimlets Sideloader* tab.
 . In the Zimlet Name field, enter the name of your Zimlet.
@@ -122,14 +123,14 @@ A row has no address. Clear *Persist on Reload* for it, reload the page and load
 [#debug-slots]
 == Show every slot in the page
 
-Add `?zimletSlots=show` to the address of the Modern UI and reload the page. Every slot in the page then shows a label with the text `ZimletSlot name=<slot-name>`, whether or not a Zimlet has registered a handler for it. You register your handler for the key `slot::<slot-name>`.
+Add `?zimletSlots=show` to the address of the Modern UI and reload the page. Every slot in the page then shows a label with the text `ZimletSlot name=<slot-name>`, whether or not a Zimlet has registered a handler for it. The registration name for your handler is `slot::<slot-name>`.
 
 .The Mail screen opened with ?zimletSlots=show
 image::run-and-debug-slot-labels.png["The Mail screen with a label over each slot, such as ZimletSlot name=email-tab-item beside the Mail tab, ZimletSlot name=vertical-menu-item in the top bar and ZimletSlot name=header-action-menu-item above the message pane"]
 
 A slot that passes its content to a function and draws nothing of its own has no label. It writes `non-visible ZimletSlot name=<slot-name>` to the console instead. Labels can overlap where slots sit close together. The flag stays on until you reload the page without it.
 
-Find the slot you need, then see xref:fundamentals/extending-the-ui.adoc[Slots and handlers] to register for it. The xref:reference/slots.adoc[slot index] lists every slot and its properties.
+Find the slot you need, then see xref:fundamentals/extending-the-ui.adoc[Extension points] to register for it. The xref:reference/slots.adoc[extension point index] lists every slot and its properties.
 
 [#expected-result]
 == Expected result

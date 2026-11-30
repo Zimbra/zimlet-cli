@@ -1,6 +1,6 @@
 = Folder list
 
-The folder list is the tree of folders, saved searches and tags in the sidebar of Mail, Calendar, Contacts and Briefcase. Three slots add content inside it. Use them for something that belongs with the folders of the user, such as a tip, a link or a group of your own. All four xref:reference/glossary.adoc#vertical[verticals] draw the same folder list, so your content shows in each of them. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The folder list is the tree of folders, saved searches and tags in the sidebar of Mail, Calendar, Contacts and Briefcase. Three slots add content inside it. Use them for something that belongs with the folders of the user, such as a tip, a link or a group of your own. All four xref:reference/glossary.adoc#vertical[verticals] draw the same folder list, so your content shows in each of them. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -48,7 +48,7 @@ Content at the bottom of the folder list.
 Each entry is an example that fills slots of this category. Follow one and use it as a model for the other slots.
 
 xref:build-by-goal/recipe-partner-mail.adoc[Mark senders]::
-A recipe that adds a *Partners* group with a link for each partner, with <<folder-group,`folder-group`>>. It also marks mail from partners in the message list. You learn to draw a group that opens and closes like the groups of the folder list, with `FolderListGroup`. You also learn to keep the list of partners in one place. <<folder-list-middle,`folder-list-middle`>> and <<folder-list-end,`folder-list-end`>> take the same handler and no props, so you register them the same way.
+A recipe that adds a *Partners* group with a link for each partner, with <<folder-group,`folder-group`>>. It also marks mail from partners in the message list. You learn to draw a group that opens and closes like the groups of the folder list, with xref:reference/shims/components/navigation.adoc#folder-list-group[`FolderListGroup`]. You also learn to keep the list of partners in one place. <<folder-list-middle,`folder-list-middle`>> and <<folder-list-end,`folder-list-end`>> take the same handler and no props, so you register them the same way.
 
 [#folder-list-middle]
 == folder-list-middle

@@ -44,7 +44,7 @@ import { ModalDialog } from '@zimbra-client/components';
 === Props
 
 [[modal-dialog-title]]pass:[<a class="anchor" href="#modal-dialog-title"></a>]`title` (string or xref:reference/glossary.adoc#node[node])::
-The heading of the dialog. A string is the id of a text, and the dialog shows that text, or the string itself when no text has that id. Pass a `<Text>` element for a text of your Zimlet.
+The heading of the dialog. A string is the id of a text, and the dialog shows that text, or the string itself when no text has that id. Pass a xref:reference/shims/localization.adoc#text[`<Text>`] element for a text of your Zimlet.
 [[modal-dialog-children]]pass:[<a class="anchor" href="#modal-dialog-children"></a>]`children` (xref:reference/glossary.adoc#node[node])::
 The content of the dialog.
 [[modal-dialog-on-action]]pass:[<a class="anchor" href="#modal-dialog-on-action"></a>]`onAction` (function `(event?: event) => void`)::

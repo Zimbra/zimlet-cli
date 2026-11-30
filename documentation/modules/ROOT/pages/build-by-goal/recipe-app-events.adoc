@@ -138,7 +138,7 @@ include::example$app-events-recipe/components/external-recipients-dialog/style.l
 The example uses these props:
 
 `title`::
-The heading of the dialog. Pass a `Text` element.
+The heading of the dialog. Pass a xref:reference/shims/localization.adoc#text[`Text`] element.
 
 `acceptText` and `rejectText`::
 The ids of the texts for the two buttons. They default to `buttons.yes` and `buttons.no`.
@@ -147,7 +147,9 @@ The ids of the texts for the two buttons. They default to `buttons.yes` and `but
 Shows a third button, *Cancel*, when it is not `false`. It defaults to `true`. The example sets it to `false`, because *Don't send* already stops the message.
 
 `onResult`::
-A function that the dialog calls with `true` for the accept button, `false` for the reject button and `null` for the close button.
+A function that the dialog calls with `true` for the accept button, `false` for the reject button and `null` for the close button. The keyboard gives the same answers: *Enter* and *Space* give `true`, and *Escape* and a click outside the dialog give `null`.
++
+WARNING: Pressing *Enter* or *Space* while the dialog is open gives `true`, the same as choosing *Send anyway*. The user can approve the send without clicking the button. Treat `null` as a refusal, as the example does, so that *Escape* and a click outside stop the message.
 
 The Modern UI draws the dialog outside your Zimlet, so wrap the component with `withIntl`, as xref:go-deeper/localization.adoc[Localization] describes. Without it, `Text` cannot find the texts of your Zimlet.
 
@@ -266,7 +268,7 @@ The outlined dialog is the *Logging out* dialog that your code shows.
 
 No dialog opens and the message is sent.::
 * Cause: The Zimlet is not running, or the recipient is in `INTERNAL_DOMAIN`. Or the Zimlet approved the domain in this session or an earlier one.
-* Fix: Check that the sideloader shows *Running*. Send to a domain that is not `INTERNAL_DOMAIN` and that you have not approved. Use the `ZIMBRA_ZIMLET_EVENTS` constant, because a misspelled event name adds a listener that the Modern UI never calls and shows no error.
+* Fix: Check that the sideloader shows *Running*. Send to a domain that is not `INTERNAL_DOMAIN` and that you have not approved. Use the xref:reference/shims/constants.adoc#zimbra-zimlet-events[`ZIMBRA_ZIMLET_EVENTS`] constant, because a misspelled event name adds a listener that the Modern UI never calls and shows no error.
 
 Choosing *Send* does nothing, and no dialog opens.::
 * Cause: A listener threw an error, or an asynchronous listener did not return a promise. The Modern UI then stops the send and writes the error to the browser console.

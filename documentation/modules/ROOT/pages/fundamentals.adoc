@@ -14,8 +14,8 @@ Decide what belongs in the factory and what belongs in `init()`, including async
 xref:fundamentals/host-context.adoc[The context object]::
 Learn how your Zimlet receives the context and which field fits which job.
 
-xref:fundamentals/extending-the-ui.adoc[Slots and handlers]::
-Add content to a screen of the Modern UI by registering a plugin handler for a slot.
+xref:fundamentals/extending-the-ui.adoc[Extension points]::
+Add content to a screen or change how the Modern UI works, with a plugin handler for a slot or a data hook.
 
 xref:fundamentals/shared-libraries.adoc[Shared libraries]::
 Tell apart the imports that the Modern UI provides from the packages that your Zimlet bundles.

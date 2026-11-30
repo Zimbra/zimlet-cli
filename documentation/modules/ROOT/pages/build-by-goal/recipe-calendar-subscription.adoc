@@ -28,22 +28,22 @@ The Modern UI has no calendar subscription of its own, and it draws no group for
 [#the-slots]
 === The slots
 
-`slot::calendar-subscription-menu`::
-The menu of the group *Others*, and the menu of the *Calendar* heading in a narrow window. The slot passes nothing to the handler. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/calendar/calendar-view.adoc#calendar-subscription-menu[`slot::calendar-subscription-menu`]::
+The menu of the group *Others*, and the menu of the *Calendar* heading in a narrow window. The slot passes nothing to the handler. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
-`slot::calendar-subscription-modal-flow`::
+xref:reference/slots/calendar/calendar-view.adoc#calendar-subscription-modal-flow[`slot::calendar-subscription-modal-flow`]::
 The Calendar screen. The slot draws all the time, and the Calendar passes a flag as `isActive` that says when the dialog must show. It also passes `refetchCalendars`, which loads the calendars again.
 
-`slot::calendar-subscription-list`::
+xref:reference/slots/calendar/calendar-view.adoc#calendar-subscription-list[`slot::calendar-subscription-list`]::
 The end of each of the three groups of the sidebar. It passes `isActive`, which is `true` in the group *Others*, and `renderItem`, which draws the row of a calendar. See xref:reference/slots/calendar/calendar-view.adoc#subscription-slots[Subscription slots] for how the three work together.
 
 [#other-slots]
 === Other slots
 
-`slot::calendar-context-add-holiday`::
+xref:reference/slots/calendar/calendar-view.adoc#calendar-context-add-holiday[`slot::calendar-context-add-holiday`]::
 The *More Options* menu of the Calendar toolbar. Choose it for an action on calendars as a whole that must not depend on the group *Others*.
 
-`slot::calendar-folder-list-end`::
+xref:reference/slots/calendar/calendar-view.adoc#calendar-folder-list-end[`slot::calendar-folder-list-end`]::
 Below the folder list of the sidebar. Choose it for calendars that the Modern UI does not draw and that need a group of their own. The holiday calendars of the user are an example.
 
 For a dialog that has no relation to the Calendar, use `addModal`, as xref:build-by-goal/recipe-app-events.adoc[React to app events] shows.
@@ -90,7 +90,7 @@ include::example$calendar-subscription/constants/index.js[]
 include::example$calendar-subscription/components/subscribe-menu-item/index.js[]
 ----
 
-The item is an `ActionMenuItem`, so it looks like the other items of the menu. See xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[The ActionMenuItem component] for what it is and for its props.
+The item is an xref:reference/shims/components/menus.adoc#action-menu-item[`ActionMenuItem`], so it looks like the other items of the menu. See xref:build-by-goal/recipe-gear-and-settings-menu.adoc#action-menu-item[The ActionMenuItem component] for what it is and for its props.
 
 [#draw-the-dialog]
 == Draw the dialog
@@ -143,7 +143,7 @@ The element that gets the focus when the dialog opens. The close button is the f
 [#text-input]
 === The TextInput component
 
-Each field is a `TextInput`. See xref:build-by-goal/recipe-settings/new-section.adoc#text-input[The TextInput component] for `value` and `onInput`, and xref:build-by-goal/recipe-server-data.adoc#text-input[Manage server data] for `placeholderId` and `aria-label`. The example also sets `wide`, which stretches the field to the width of the dialog.
+Each field is a xref:reference/shims/components/form-fields.adoc#text-input[`TextInput`]. See xref:build-by-goal/recipe-settings/new-section.adoc#text-input[The TextInput component] for `value` and `onInput`, and xref:build-by-goal/recipe-server-data.adoc#text-input[Manage server data] for `placeholderId` and `aria-label`. The example also sets `wide`, which stretches the field to the width of the dialog.
 
 [#create-the-calendar]
 == Create the calendar
@@ -221,8 +221,8 @@ The outlined group is the one that holds the calendar of the Zimlet. Its events 
 == If it didn't work
 
 The item is missing.::
-* Cause: The Zimlet is not loaded, or the handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows *Running*, that the key is `slot::calendar-subscription-menu` and that you register in `init()`. Reload the page.
+* Cause: The Zimlet is not loaded, or the handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows *Running*, that the registration name is `slot::calendar-subscription-menu` and that you register in `init()`. Reload the page.
 
 The item does nothing.::
 * Cause: The flag has another id than `calendar-subscription-modal-flow`, or the handler of the dialog slot ignores `isActive`.

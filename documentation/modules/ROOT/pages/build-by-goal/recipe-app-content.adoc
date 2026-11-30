@@ -25,16 +25,16 @@ The feature must start when the app has loaded and belong to no screen. The slot
 [#the-slot]
 === The slot
 
-`slot::app`::
-Rendered once for the whole Modern UI, with no place of its own. A component that you register for it stays active while the user moves between Mail, Calendar, Contacts and Briefcase. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/app-shell/app-frame.adoc#app[`slot::app`]::
+Rendered once for the whole Modern UI, with no place of its own. A component that you register for it stays active while the user moves between Mail, Calendar, Contacts and Briefcase. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots
 
-`slot::rightside-zimlet-slot`::
+xref:reference/slots/app-shell/app-frame.adoc#rightside-zimlet-slot[`slot::rightside-zimlet-slot`]::
 A panel at the right of the screen. Choose it for a block that stays in view, as xref:build-by-goal/recipe-sidebar-widget.adoc[Add a sidebar widget] shows.
 
-For a control on a screen, choose the slot of that screen, as xref:build-by-goal.adoc#choose-a-slot[Choose a slot] describes. For a change to messages with no screen, see xref:build-by-goal/recipe-message-processing.adoc[Transform messages].
+For a control on a screen, choose the slot of that screen, as xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point] describes. For a change to messages with no screen, see xref:build-by-goal/recipe-message-processing.adoc[Transform messages].
 
 [#set-up-the-project]
 == Set up the project
@@ -94,7 +94,7 @@ include::example$privacy-blur/components/privacy-blur/index.js[]
 include::example$privacy-blur/components/privacy-blur/style.less[]
 ----
 
-The overlay covers the window and blurs what is behind it with `backdrop-filter`. Its colors are tokens, so they follow the theme that the user chose, as xref:go-deeper/styling/shared-styles.adoc#light-dark[Light and dark mode] describes. It stays above the dialogs and menus of the Modern UI because its `z-index` is very high. The Modern UI and your Zimlet share one page, so keep the class name scoped, as xref:go-deeper/styling/write-and-scope-styles.adoc[Write and scope styles] describes. Wrap the component with `withIntl`, as xref:go-deeper/localization.adoc[Localization] describes, so that `Text` finds the texts of your Zimlet.
+The overlay covers the window and blurs what is behind it with `backdrop-filter`. Its colors are tokens, so they follow the theme that the user chose, as xref:go-deeper/styling/shared-styles.adoc#light-dark[Light and dark mode] describes. It stays above the dialogs and menus of the Modern UI because its `z-index` is very high. The Modern UI and your Zimlet share one page, so keep the class name scoped, as xref:go-deeper/styling/write-and-scope-styles.adoc[Write and scope styles] describes. Wrap the component with `withIntl`, as xref:go-deeper/localization.adoc[Localization] describes, so that xref:reference/shims/localization.adoc#text[`Text`] finds the texts of your Zimlet.
 
 [#hide-when-away]
 == Detect that the user looks away

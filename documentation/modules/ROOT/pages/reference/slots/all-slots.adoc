@@ -1,8 +1,8 @@
-= All slots A to Z
+= All extension points A to Z
 
-Every extension point of the xref:reference/glossary.adoc#modern-ui[Modern UI] in one alphabetical list: 134 slots and 9 data keys, each with a link to its entry. Use it when you already know a name, such as one from a Zimlet you read or from the browser console. To browse by screen instead, start from xref:reference/slots.adoc[Slots and extension points].
+Every extension point of the xref:reference/glossary.adoc#modern-ui[Modern UI] in one alphabetical list: 134 slots and 9 data hooks, each with a link to its entry. Use it when you already know a name, such as one from a Zimlet you read or from the browser console. To browse by screen instead, start from xref:reference/slots.adoc[Extension point index].
 
-You register a slot as `slot::<name>`, and the names here have no prefix. A data key has no prefix, so it appears as you register it. The names that repeat for each xref:reference/glossary.adoc#vertical[vertical] share one entry, such as `<vertical>-tab-item`. See xref:fundamentals/extending-the-ui.adoc[Slots and handlers] for how handlers work.
+You register a slot as `slot::<name>`, and the names here have no prefix. A data hook has no `slot::` prefix, so it appears as you register it, such as `messageProcessors:emailProcessor`. The names that repeat for each xref:reference/glossary.adoc#vertical[vertical] share one entry, such as `<vertical>-tab-item`. See xref:fundamentals/extending-the-ui.adoc[Extension points] for how handlers work.
 
 [#names-starting-with-a]
 == Names starting with A
@@ -350,28 +350,28 @@ Slot. Mail, Message viewer.
 Slot. Mail, Message viewer.
 
 [[messageprocessors-attachpopover]]pass:[<a class="anchor" href="#messageprocessors-attachpopover"></a>]xref:reference/slots/content-processors.adoc#attach-popover[`messageProcessors:attachPopover`]::
-Data key. Content processors.
+Data hook. Content processors.
 
 [[messageprocessors-composerprocessor]]pass:[<a class="anchor" href="#messageprocessors-composerprocessor"></a>]xref:reference/slots/content-processors.adoc#composer-processor[`messageProcessors:composerProcessor`]::
-Data key. Content processors.
+Data hook. Content processors.
 
 [[messageprocessors-dateinfopopover]]pass:[<a class="anchor" href="#messageprocessors-dateinfopopover"></a>]xref:reference/slots/content-processors.adoc#date-info-popover[`messageProcessors:dateInfoPopover`]::
-Data key. Content processors.
+Data hook. Content processors.
 
 [[messageprocessors-emailprocessor]]pass:[<a class="anchor" href="#messageprocessors-emailprocessor"></a>]xref:reference/slots/content-processors.adoc#email-processor[`messageProcessors:emailProcessor`]::
-Data key. Content processors.
+Data hook. Content processors.
 
 [[messageprocessors-eventexcerptprocessor]]pass:[<a class="anchor" href="#messageprocessors-eventexcerptprocessor"></a>]xref:reference/slots/content-processors.adoc#event-excerpt-processor[`messageProcessors:eventExcerptProcessor`]::
-Data key. Content processors.
+Data hook. Content processors.
 
 [[messageprocessors-eventlocationprocessor]]pass:[<a class="anchor" href="#messageprocessors-eventlocationprocessor"></a>]xref:reference/slots/content-processors.adoc#event-location-processor[`messageProcessors:eventLocationProcessor`]::
-Data key. Content processors.
+Data hook. Content processors.
 
 [[messageprocessors-eventnotesprocessor]]pass:[<a class="anchor" href="#messageprocessors-eventnotesprocessor"></a>]xref:reference/slots/content-processors.adoc#event-notes-processor[`messageProcessors:eventNotesProcessor`]::
-Data key. Content processors.
+Data hook. Content processors.
 
 [[messageprocessors-mailprintprocessor]]pass:[<a class="anchor" href="#messageprocessors-mailprintprocessor"></a>]xref:reference/slots/content-processors.adoc#mail-print-processor[`messageProcessors:mailPrintProcessor`]::
-Data key. Content processors.
+Data hook. Content processors.
 
 [#names-starting-with-p]
 == Names starting with P
@@ -422,7 +422,7 @@ Slot. Composer and editor, Editor and address fields.
 Slot. Settings.
 
 [[settings]]pass:[<a class="anchor" href="#settings"></a>]xref:reference/slots/settings.adoc#settings[`settings`]::
-Data key. Settings.
+Data hook. Settings.
 
 [[settings-dropdown-item]]pass:[<a class="anchor" href="#settings-dropdown-item"></a>]xref:reference/slots/app-shell/header-menus.adoc#settings-dropdown-item[`settings-dropdown-item`]::
 Slot. App shell, Header menus.
@@ -487,4 +487,4 @@ Slot. Settings.
 [#next-step]
 == Next step
 
-Learn how a handler is registered and what it returns in xref:fundamentals/extending-the-ui.adoc[Slots and handlers].
+Learn how a handler is registered and what it returns in xref:fundamentals/extending-the-ui.adoc[Extension points].

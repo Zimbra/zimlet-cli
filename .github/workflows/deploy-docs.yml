@@ -9,7 +9,8 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/deploy-docs.yml'
-  # Triggers deployment after running workflow explicitly.
+  # Triggers deployment after running workflow explicitly. Deployment runs only
+  # when the workflow is run on master; other branches only build.
   workflow_dispatch:
     inputs:
       deploy:
@@ -54,13 +55,13 @@ jobs:
           retention-days: 7
 
       - name: Upload Pages artifact
-        if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy == true && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v3
         with:
           path: documentation/build
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy == true && github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
     permissions:

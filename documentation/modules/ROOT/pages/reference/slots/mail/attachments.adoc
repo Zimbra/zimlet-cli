@@ -1,6 +1,6 @@
 = Attachments
 
-These slots add an action to an attachment, add a button to the dialog that saves attachments, and replace the preview of an attachment. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] acts on an attachment, offers another place to save it, or shows a file in its own way. The list of attachments also shows in the composer and in Calendar events. `email-attachment-action` renders in all of them, and the saving slots render in the event details. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots add an action to an attachment, add a button to the dialog that saves attachments, and replace the preview of an attachment. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] acts on an attachment, offers another place to save it, or shows a file in its own way. The list of attachments also shows in the composer and in Calendar events. `email-attachment-action` renders in all of them, and the saving slots render in the event details. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

@@ -7,9 +7,9 @@ This recipe gives your xref:reference/glossary.adoc#zimlet[Zimlet] a tab in the 
 
 * Choose the vertical and the tab slot (`slot::<vertical>-tab-item`).
 * Add a tab with `MenuItem`.
-* Add a screen and open it with a route (`slot::routes`).
+* Add a screen and open it with a route (xref:reference/slots/app-shell/app-frame.adoc#routes[`slot::routes`]).
 * Add a line to the standard start page of a vertical (`slot::<vertical>-landing-page-description`).
-* Share one address with `useClientConfig`.
+* Share one address with xref:reference/shims/hooks/environment.adoc#use-client-config[`useClientConfig`].
 * Make the screen work on a narrow window.
 
 [#before-you-start]
@@ -29,7 +29,7 @@ The slot of a tab decides the vertical that shows it, so choose the vertical fir
 |Mail
 |`email`
 |The account has the mail feature.
-|`slot::email-tab-item`
+|xref:reference/slots/app-shell/navigation-and-tabs.adoc#vertical-tab-item[`slot::email-tab-item`]
 
 |Calendar
 |`calendar`
@@ -67,9 +67,9 @@ The slot of a tab decides the vertical that shows it, so choose the vertical fir
 |`slot::integrations-tab-item`
 |===
 
-A handler for the tab slot of Video, Chat, Cloud Storage or Integrations adds that vertical. The first three verticals are also added by a handler for their landing page slot, such as `slot::videoapps-landing-page`. Integrations is also added by a handler for `slot::menu`. A handler from any Zimlet counts, so your Zimlet does not need another Zimlet to add the vertical. When several Zimlets add the same vertical, they share it, and it goes away only when none of them is enabled.
+A handler for the tab slot of Video, Chat, Cloud Storage or Integrations adds that vertical. The first three verticals are also added by a handler for their landing page slot, such as xref:reference/slots/app-shell/navigation-and-tabs.adoc#vertical-landing-page[`slot::videoapps-landing-page`]. Integrations is also added by a handler for xref:reference/slots/app-shell/navigation-and-tabs.adoc#menu[`slot::menu`]. A handler from any Zimlet counts, so your Zimlet does not need another Zimlet to add the vertical. When several Zimlets add the same vertical, they share it, and it goes away only when none of them is enabled.
 
-The names in the address are the defaults. The Modern UI reads them from its client configuration, so a deployment can use other names. Read them at run time, as <<read-the-vertical-name,Read the vertical name>> shows.
+The names in the address are the defaults. The Modern UI reads them from its client configuration, so a deployment can use other names. The tab slot name carries the same name. A handler registered under a default name adds the tab only where the deployment keeps that name. <<read-the-vertical-name,Read the vertical name>> shows how to read the name for the address of the tab and the route. See xref:reference/slots/app-shell/navigation-and-tabs.adoc#vertical-tab-item[`<vertical>-tab-item`].
 
 Choose the vertical by what the screen is for:
 
@@ -77,7 +77,7 @@ Choose the vertical by what the screen is for:
 * Put a screen for a meeting service in Video, for a chat service in Chat, and for a cloud drive in Cloud Storage. The vertical appears in the top navigation for users who have your Zimlet enabled.
 * Put anything else in Integrations. The sideloader that loads your Zimlets in development lives there.
 
-The tab shows only while the user is in its vertical. A handler for `slot::videoapps-tab-item` adds nothing to the Mail vertical. See xref:reference/slots/app-shell/navigation-and-tabs.adoc[Navigation and tabs] for the slots of a vertical and for the default page of a vertical that a Zimlet adds. The xref:reference/slots.adoc[slot index] lists every other slot.
+The tab shows only while the user is in its vertical. A handler for `slot::videoapps-tab-item` adds nothing to the Mail vertical. See xref:reference/slots/app-shell/navigation-and-tabs.adoc[Navigation and tabs] for the slots of a vertical and for the default page of a vertical that a Zimlet adds. The xref:reference/slots.adoc[extension point index] lists every other slot.
 
 [#the-slots]
 === The slots
@@ -94,7 +94,7 @@ The list on the standard start page of the Video vertical, under its introductio
 `slot::videoapps-landing-page`::
 The whole start page of the vertical. Choose it when your Zimlet owns the vertical and needs a page of its own, and not a line in the standard one.
 
-`slot::videoapps-landing-page-videos`::
+xref:reference/slots/app-shell/navigation-and-tabs.adoc#vertical-landing-page-videos[`slot::videoapps-landing-page-videos`]::
 The second column of the standard start page, beside the list. Choose it for demo videos or other media.
 
 [#set-up-the-project]
@@ -153,7 +153,7 @@ include::example$tab-and-route/components/meetings-tab-item/index.js[]
 [#menu-item]
 === The MenuItem component
 
-`MenuItem` draws one entry of a menu or tab bar in the style of the Modern UI. Choose it for a tab. For an item in an action menu, use `ActionMenuItem`, as xref:build-by-goal/recipe-gear-and-settings-menu.adoc[Add menu items to the app] shows.
+`MenuItem` draws one entry of a menu or tab bar in the style of the Modern UI. Choose it for a tab. For an item in an action menu, use xref:reference/shims/components/menus.adoc#action-menu-item[`ActionMenuItem`], as xref:build-by-goal/recipe-gear-and-settings-menu.adoc[Add menu items to the app] shows.
 
 *Without it:* a plain link in the tab slot, such as `<a href="/videoapps/meeting-rooms">`, opens the screen. It has none of what `MenuItem` adds: the styling of the other tabs, an icon, and the selected state while its screen is open. The tab looks different from its neighbours and does not show that its screen is open.
 
@@ -173,7 +173,7 @@ The address to open. The tab shows as selected while the address of the page mat
 A component from `lucide-preact`, such as `VideoIcon`. Pass the component, not a name.
 
 Children::
-The label of the tab, a `<Text>` from `en_US.json`.
+The label of the tab, a xref:reference/shims/localization.adoc#text[`<Text>`] from `en_US.json`.
 
 Look up every prop of `MenuItem` in xref:reference/shims/components/menus.adoc#menu-item[Menus].
 
@@ -188,7 +188,7 @@ The route tells the Modern UI when to show your screen. The Modern UI asks every
 include::example$tab-and-route/components/meetings-route/index.js[]
 ----
 
-The handler calls `useMeetingsPath` on every call, with no condition. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] describes the rules for hooks in a handler. The screen that the route shows follows in the next section.
+The handler calls `useMeetingsPath` on every call, with no condition. xref:fundamentals/extending-the-ui.adoc[Extension points] describes the rules for hooks in a handler. The screen that the route shows follows in the next section.
 
 [#add-the-screen]
 == Add the screen
@@ -212,7 +212,7 @@ The styles use the CSS variables of the Modern UI, such as `--spacing-lg` and `-
 [#mobile-toolbar-and-sidebar]
 === The toolbar and sidebar components
 
-`GenericMobileUIToolbar` and `GenericMobileUISidebar` come from `@zimbra-client/components`.
+xref:reference/shims/components/layout.adoc#generic-mobile-ui-toolbar[`GenericMobileUIToolbar`] and xref:reference/shims/components/layout.adoc#generic-mobile-ui-sidebar[`GenericMobileUISidebar`] come from `@zimbra-client/components`.
 
 *Without them:* the Modern UI shows the screen of a route as it is and adds nothing around it. In a narrow window the screen then has no toolbar and no sidebar button. It does not offer the sidebar that lists the tabs of the vertical.
 
@@ -285,12 +285,12 @@ The heading, the sentence and one row for each room fill the screen. The outline
 == If it didn't work
 
 The *Video* vertical is not in the top navigation.::
-* Cause: The Zimlet is not loaded, or the handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the key is `slot::videoapps-tab-item` and that you register it in `init()`. Reload the page, because the verticals are set up once the Zimlets have loaded. Add `?zimletSlots=show` to the address to see the slot labels, as xref:run-package-deploy/run-and-debug.adoc#debug-slots[Run and debug] describes.
+* Cause: The Zimlet is not loaded, or the handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows the Zimlet as *Running*. Check that the registration name is `slot::videoapps-tab-item` and that you register it in `init()`. Reload the page, because the verticals are set up once the Zimlets have loaded. Add `?zimletSlots=show` to the address to see the slot labels, as xref:run-package-deploy/run-and-debug.adoc#debug-slots[Run and debug] describes.
 
 The start page has no line.::
-* Cause: The handler is registered under another key. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the key is `slot::videoapps-landing-page-description`, that you register in `init()` and that the handler returns a list item. See xref:reference/slots/app-shell/navigation-and-tabs.adoc#vertical-landing-page-description[Navigation and tabs] for when the slot draws nothing.
+* Cause: The handler is registered under another registration name. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the registration name is `slot::videoapps-landing-page-description`, that you register in `init()` and that the handler returns a list item. See xref:reference/slots/app-shell/navigation-and-tabs.adoc#vertical-landing-page-description[Navigation and tabs] for when the slot draws nothing.
 
 The vertical is there, but the tab is not.::
 * Cause: A tab shows only while the user is in its vertical. A handler for the tab slot of another vertical adds nothing here.

@@ -1,6 +1,8 @@
 = getBindings
 
-Returns a copy of all bindings. Use it to read what is bound, for example to check that a key is free before you bind it, or as the starting point for xref:reference/context/keyboard-shortcuts/key-bindings/replace-bindings.adoc[replaceBindings].
+Returns all bindings in a new top-level object. Use it to read what is bound, for example to check that a key is free before you bind it. It is also the starting point for xref:reference/context/keyboard-shortcuts/key-bindings/replace-bindings.adoc[replaceBindings].
+
+WARNING: Do not change the objects inside the result. Only the top-level object is a copy, and each context object in it is the one that the Modern UI uses. A change such as `result.all['ctrl+K'] = 'MY_COMMAND'` changes the shortcuts of the Modern UI and of every Zimlet at once. Change bindings with xref:reference/context/keyboard-shortcuts/key-bindings/add-bindings.adoc[addBindings], xref:reference/context/keyboard-shortcuts/key-bindings/remove-bindings.adoc[removeBindings] or xref:reference/context/keyboard-shortcuts/key-bindings/replace-bindings.adoc[replaceBindings].
 
 [#signature]
 == Signature
@@ -18,12 +20,13 @@ None.
 [#returns]
 == Returns
 
-An object `{ <context>: { <key>: <command> } }`. Changing it does not change the bindings.
+An object `{ <context>: { <key>: <command> } }`. The object itself is new, but the context objects in it are shared with the Modern UI. Treat the result as read-only.
 
 [#usage-notes]
 == Usage notes
 
 * The result includes the shortcuts of the Modern UI.
+* To build the bindings for `replaceBindings`, copy a context object before you change it: `{ ...bindings.all, 'ctrl+K': 'MY_COMMAND' }`.
 
 [#example]
 == Example

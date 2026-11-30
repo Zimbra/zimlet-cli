@@ -42,4 +42,4 @@ Do not use these in new Zimlets. The xref:reference/context/deprecated.adoc[Depr
 [#next-step]
 == Next step
 
-Learn how handlers show content in the Modern UI in xref:fundamentals/extending-the-ui.adoc[Slots and handlers].
+Learn how handlers show content in the Modern UI in xref:fundamentals/extending-the-ui.adoc[Extension points].

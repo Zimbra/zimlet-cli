@@ -31,7 +31,7 @@ The action that you dispatched.
 [#usage-notes]
 == Usage notes
 
-* In a component, send an action with https://redux.js.org/react-redux/api/hooks#usedispatch[`useDispatch`^] from `react-redux` instead. Use `store.dispatch` where no component is running, such as in the factory, in `init()` or in an event listener.
+* In a component, send an action with https://redux.js.org/react-redux/api/hooks#usedispatch[`useDispatch`^] from xref:reference/shims/libraries.adoc#react-redux[`react-redux`] instead. Use `store.dispatch` where no component is running, such as in the factory, in `init()` or in an event listener.
 * This is the standard Redux method.
 * Dispatching an action that no reducer handles changes nothing.
 * To react to the change, see xref:reference/context/store/subscribe.adoc[subscribe].

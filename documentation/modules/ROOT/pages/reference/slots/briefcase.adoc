@@ -1,6 +1,6 @@
 = Briefcase
 
-The Briefcase xref:reference/glossary.adoc#vertical[vertical] is where users store, share and edit files. Its slots add actions for the files and folders that the user selects. They also add items to the *New* menu. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] works on files, for example to share, check or create them. Slots that serve every vertical, such as the folder list and the header menus, are in xref:reference/slots/app-shell.adoc[App shell]. To hide the item of the menu of Trash that recovers deleted files, use xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. The preview of a selected file is the slot `attachment-viewer`, in xref:reference/slots/mail/attachments.adoc#attachment-viewer[Attachments]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The Briefcase xref:reference/glossary.adoc#vertical[vertical] is where users store, share and edit files. Its slots add actions for the files and folders that the user selects. They also add items to the *New* menu. Use them when your xref:reference/glossary.adoc#zimlet[Zimlet] works on files, for example to share, check or create them. Slots that serve every vertical, such as the folder list and the header menus, are in xref:reference/slots/app-shell.adoc[App shell]. To hide the item of the menu of Trash that recovers deleted files, use xref:reference/slots/hide-built-in-ui.adoc#menus[Hide built-in UI]. The preview of a selected file is the slot `attachment-viewer`, in xref:reference/slots/mail/attachments.adoc#attachment-viewer[Attachments]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -252,4 +252,4 @@ Returns the queries to run again after your handler saves a file, so that the fi
 [#next-step]
 == Next step
 
-Continue with the dialog and the pages of the Settings screen in xref:reference/slots/settings.adoc[Settings], or return to the xref:reference/slots.adoc[slot index].
+Continue with the dialog and the pages of the Settings screen in xref:reference/slots/settings.adoc[Settings], or return to the xref:reference/slots.adoc[extension point index].

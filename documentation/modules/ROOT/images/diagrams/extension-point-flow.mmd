@@ -1,0 +1,24 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 300
+    rankSpacing: 36
+---
+flowchart TB
+  subgraph zimlets["Zimlets"]
+    A["Zimlet A registers a handler"]
+    B["Zimlet B registers a handler"]
+  end
+  subgraph host["Modern UI"]
+    C["Keeps the handlers of each name in order"]
+    D["Calls each handler, collects the results"]
+    subgraph part["The part that asked"]
+      E["Slot shows them on a screen"]
+      F["Data hook uses them as data"]
+    end
+  end
+  A --> C
+  B --> C
+  C -- "when asked" --> D
+  D --> E
+  D --> F

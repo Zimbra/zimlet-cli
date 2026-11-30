@@ -38,7 +38,7 @@ A block named after your Zimlet, for example `my-zimlet`, that holds the texts o
 A key can hold a string or another object, so you can group texts. The id joins the names with dots: the key `title` inside `dialog` inside `my-zimlet` has the id `my-zimlet.dialog.title`. Do not put a dot in a key name, because the lookup cannot reach it. An id that stops at an object instead of a string is a mistake, see <<plurals,Plural forms>>.
 
 [[values]]pass:[<a class="anchor" href="#values"></a>]Values::
-A string, shown as it is after its placeholders are filled in. Where a text is missing, the `Text` component shows its content instead, and nothing when it has none.
+A string, shown as it is after its placeholders are filled in. Where a text is missing, the xref:reference/shims/localization.adoc#text[`Text`] component shows its content instead, and nothing when it has none.
 
 [#strings-placeholders]
 == Placeholders

@@ -62,7 +62,7 @@ The preferences of the user. The form reads two of them:
 [[calendars]]pass:[<a class="anchor" href="#calendars"></a>]`calendars` (array of object)::
 The calendars of the user, in a flat list. Always set it. The form finds the calendar of the event by `id`, so a calendar inside another one needs an item of its own. The Modern UI flattens the `folders` and `linkedFolders` of each calendar first. Each item is a calendar, as xref:reference/shims/hooks/calendar-and-metadata.adoc#use-calendars-data[`useCalendarsData`] returns it. The form reads `id`, `owner`, `ownerZimbraId`, `sharedItemId` and `permissions`.
 [[insertable-calendar]]pass:[<a class="anchor" href="#insertable-calendar"></a>]`insertableCalendar` (array of object)::
-The calendars that can hold a new event. They are the choices of the calendar field. Always set it. `filterNonInsertableCalendars` of `@zimbra-client/util` builds the list. See xref:reference/shims/utilities.adoc[Utilities].
+The calendars that can hold a new event. They are the choices of the calendar field. Always set it. xref:reference/shims/utilities/smime-and-calendar.adoc#filter-non-insertable-calendars[`filterNonInsertableCalendars`] of `@zimbra-client/util` builds the list. See xref:reference/shims/utilities.adoc[Utilities].
 [[identities-info]]pass:[<a class="anchor" href="#identities-info"></a>]`identitiesInfo` (object)::
 The identities of the account, as an object with an `identity` array. Each item has a `_attrs.zimbraPrefFromAddress` field. The form uses it to find the calendar owner when it asks for the free or busy times of the attendees.
 [[primary-address]]pass:[<a class="anchor" href="#primary-address"></a>]`primaryAddress` (string)::

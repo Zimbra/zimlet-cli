@@ -1,6 +1,6 @@
 = Localization
 
-A Zimlet shows its texts in the language that the user chose in the xref:reference/glossary.adoc#modern-ui[Modern UI]. You keep the texts in one JSON file for each language, load them with a wrapper and show them with the `Text` component. The label and description of the Zimlet follow the same languages. Use it when your Zimlet shows text to users, or when you add a language to an existing Zimlet. English is the base language, so a Zimlet works for every user from its first build.
+A Zimlet shows its texts in the language that the user chose in the xref:reference/glossary.adoc#modern-ui[Modern UI]. You keep the texts in one JSON file for each language, load them with a wrapper and show them with the xref:reference/shims/localization.adoc#text[`Text`] component. The label and description of the Zimlet follow the same languages. Use it when your Zimlet shows text to users, or when you add a language to an existing Zimlet. English is the base language, so a Zimlet works for every user from its first build.
 
 [#locale-files]
 == Locale files
@@ -39,7 +39,7 @@ Two parts make a text appear in a component:
 * A wrapper that loads `en_US.json` and the file for the language of the user. The template has it in `src/enhancers/index.js` as `withIntl`. See xref:reference/shims/hocs/localization.adoc[Localization HOCs] for its parameters.
 * The `Text` component from `@zimbra/preact-i18n`, which looks up an id and shows the text.
 
-A Zimlet adds a reminder to the footer of the mail sidebar. The `Reminder` component wraps itself with `withIntl()`, shows its text with `Text` and fills the placeholder through `fields`. The files go in the folders shown in their titles. The slot is explained in xref:fundamentals/extending-the-ui.adoc[Slots and handlers].
+A Zimlet adds a reminder to the footer of the mail sidebar. The `Reminder` component wraps itself with `withIntl()`, shows its text with `Text` and fills the placeholder through `fields`. The files go in the folders shown in their titles. The slot is explained in xref:fundamentals/extending-the-ui.adoc[Extension points].
 
 .index.js
 [source,js]

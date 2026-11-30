@@ -86,7 +86,7 @@ A container with the button, which shows a question mark icon. When the user pre
 
 * The tooltip closes when the user presses the close button, presses *Escape* or clicks outside it.
 * The state of the tooltip is local to the component. The tooltip opens only from the button, and a parent cannot open or close it.
-* Wrap your component with `withIntl` so that a `Text` in the help text finds the texts of your Zimlet. See xref:go-deeper/localization.adoc[Localization]. The recipe xref:build-by-goal/recipe-settings/existing-section.adoc[Add a control to a built-in settings page] uses it beside a field.
+* Wrap your component with `withIntl` so that a xref:reference/shims/localization.adoc#text[`Text`] in the help text finds the texts of your Zimlet. See xref:go-deeper/localization.adoc[Localization]. The recipe xref:build-by-goal/recipe-settings/existing-section.adoc[Add a control to a built-in settings page] uses it beside a field.
 * The component reads only the props above. Any other prop is ignored.
 
 [#error-alert]

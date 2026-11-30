@@ -1,6 +1,6 @@
 = App frame
 
-The frame of the xref:reference/glossary.adoc#modern-ui[Modern UI] has parts that no single screen owns. Use these slots to run a feature for the whole application and to add screens with routes. They also fill the strip and the panel at the right edge of the window. Choose them when your xref:reference/glossary.adoc#zimlet[Zimlet] adds something to the application as a whole and not to one screen. To hide the *Show details* button of the error dialog, use xref:reference/slots/hide-built-in-ui.adoc#show-details-notification-button[`show-details-notification-button`]. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The frame of the xref:reference/glossary.adoc#modern-ui[Modern UI] has parts that no single screen owns. Use these slots to run a feature for the whole application and to add screens with routes. They also fill the strip and the panel at the right edge of the window. Choose them when your xref:reference/glossary.adoc#zimlet[Zimlet] adds something to the application as a whole and not to one screen. To hide the *Show details* button of the error dialog, use xref:reference/slots/hide-built-in-ui.adoc#show-details-notification-button[`show-details-notification-button`]. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler

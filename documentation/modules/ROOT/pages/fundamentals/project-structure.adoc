@@ -172,7 +172,7 @@ WARNING: Do not use `"`, `&` or `<` in `label` or `description`. `zimlet package
 [#strings-components]
 === Texts in your components
 
-The `withIntl()` enhancer in `src/enhancers/index.js` loads the strings for the components it wraps. It loads `en_US.json` and the file for the user's language. A `<Text id="my-zimlet.helloWorld" />` in a wrapped component then shows the text of that key. If the language file has no such key, or no file exists for that language, the English text appears.
+The `withIntl()` enhancer in `src/enhancers/index.js` loads the strings for the components it wraps. It loads `en_US.json` and the file for the user's language. A xref:reference/shims/localization.adoc#text[`<Text id="my-zimlet.helloWorld" />`] in a wrapped component then shows the text of that key. If the language file has no such key, or no file exists for that language, the English text appears.
 
 The build bundles every file of `src/intl/` that `withIntl()` can load into `build/index.js`, so the texts travel with the Zimlet. A Zimlet that never imports its strings, such as the minimum package above, bundles none.
 

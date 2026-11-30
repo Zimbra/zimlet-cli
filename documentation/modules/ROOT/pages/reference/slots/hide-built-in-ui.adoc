@@ -1,6 +1,6 @@
 = Hide built-in UI
 
-These slots hide one built-in control, menu item, label or link of the xref:reference/glossary.adoc#modern-ui[Modern UI] and add nothing. Use them when a deployment must remove a part of the interface, such as the *Print* item or the *Delegates* settings. Every slot takes the same handler and follows the same rule, whichever screen it belongs to. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+These slots hide one built-in control, menu item, label or link of the xref:reference/glossary.adoc#modern-ui[Modern UI] and add nothing. Use them when a deployment must remove a part of the interface, such as the *Print* item or the *Delegates* settings. Every slot takes the same handler and follows the same rule, whichever screen it belongs to. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -129,4 +129,4 @@ Hides the *Show details* button of the dialog that reports an error. Use it when
 [#next-step]
 == Next step
 
-Continue with xref:reference/slots/content-processors.adoc[Content processors], the other slots that draw nothing, or return to the xref:reference/slots.adoc[slot index].
+Continue with xref:reference/slots/content-processors.adoc[Content processors], the other slots that draw nothing, or return to the xref:reference/slots.adoc[extension point index].

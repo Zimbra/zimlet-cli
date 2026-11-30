@@ -232,13 +232,15 @@ a|The `attributes` of a contact. It needs no field. The function reads these:
 
 |`sanitize`
 |boolean
-|Optional. Set it to `true` to HTML-encode the result: `<` becomes `&lt;`.
+a|Optional. Set it to `true` to HTML-encode the result: `<` becomes `&lt;`.
+
+WARNING: With `sanitize`, a contact that has none of the values above gives the text `undefined`, which then shows as the name. Call `getName(attributes)` without `sanitize`, and encode the result with xref:reference/shims/utilities/data-text-and-functions.adoc#html-encode[`htmlEncode`] only when it is a string.
 
 |===
 
 === Returns
 
-A string, or `undefined` when the contact has none of these values. With `sanitize`, an empty string instead of `undefined`.
+A string, or `undefined` when the contact has none of these values. With `sanitize`, the text `undefined` in that case, not an empty string.
 
 === Usage notes
 

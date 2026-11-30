@@ -1,6 +1,6 @@
 = Composer and editor
 
-The composer is the window where a user writes an email. Its slots add buttons and menu items, replace the sender selector and add content to the header. The rich text editor and the address fields of the composer are shared components, so their slots also reach other screens. Use these slots when your xref:reference/glossary.adoc#zimlet[Zimlet] changes how users write a message, format text or see an address. The slots of the folder list are in xref:reference/slots/app-shell/folder-list.adoc[Folder list]. Every slot has an entry with the place where it appears, the props its handler receives and what the handler returns. xref:fundamentals/extending-the-ui.adoc[Slots and handlers] explains how a handler fills a slot.
+The composer is the window where a user writes an email. Its slots add buttons and menu items, replace the sender selector and add content to the header. The rich text editor and the address fields of the composer are shared components, so their slots also reach other screens. Use these slots when your xref:reference/glossary.adoc#zimlet[Zimlet] changes how users write a message, format text or see an address. The slots of the folder list are in xref:reference/slots/app-shell/folder-list.adoc[Folder list]. Every slot has an entry with the place where it appears, the props its handler receives and what the handler returns. xref:fundamentals/extending-the-ui.adoc[Extension points] explains how a handler fills a slot.
 
 [#screens]
 == Screens
@@ -14,4 +14,4 @@ Add content to every rich text editor or a control to the bar around its toolbar
 [#next-step]
 == Next step
 
-Start with xref:reference/slots/composer/mail-composer.adoc[Mail composer], or return to the xref:reference/slots.adoc[slot index].
+Start with xref:reference/slots/composer/mail-composer.adoc[Mail composer], or return to the xref:reference/slots.adoc[extension point index].

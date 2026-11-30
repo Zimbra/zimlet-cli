@@ -39,10 +39,10 @@ The box at the top of the right column of Mail, Calendar and Contacts. The box i
 
 The other slots of xref:reference/slots/hide-built-in-ui.adoc[Hide built-in UI] hide the *About* item, the *Language* item, the *Deleted Items* items and some settings. Register them the same way.
 
-`slot::adSlot-news`::
+xref:reference/slots/app-shell/ad-slots.adoc#adslot-news[`slot::adSlot-news`]::
 A box in the right column with no height limit. Choose it for a notice that is longer than 250 px.
 
-`slot::adSlot-adhesion-320-50`::
+xref:reference/slots/app-shell/ad-slots.adoc#adslot-adhesion-320-50[`slot::adSlot-adhesion-320-50`]::
 A strip along the bottom edge of a narrow window. Choose it when the notice must show on a small screen too. See xref:reference/slots/app-shell/ad-slots.adoc[Ad slots] for the strips.
 
 [#set-up-the-project]
@@ -100,7 +100,7 @@ The box is 300 px wide and cuts off content that is taller than 250 px. The noti
 [#icon]
 === The Icon and Button components
 
-`Icon` draws the shield beside the heading. xref:build-by-goal/recipe-message-banner.adoc#icon[Show a message banner] explains it. The link is a `Button` with the `text` style that opens the policy in a new tab. xref:build-by-goal/recipe-message-banner.adoc#button-as-link[Show a message banner] explains its props.
+xref:reference/shims/blocks/display-and-layout.adoc#icon[`Icon`] draws the shield beside the heading. xref:build-by-goal/recipe-message-banner.adoc#icon[Show a message banner] explains it. The link is a xref:reference/shims/blocks/buttons-and-progress.adoc#button[`Button`] with the `text` style that opens the policy in a new tab. xref:build-by-goal/recipe-message-banner.adoc#button-as-link[Show a message banner] explains its props.
 
 [#register-the-handlers]
 == Register the handlers
@@ -153,12 +153,12 @@ The outlined box is the one that the Zimlet adds.
 == If it didn't work
 
 *Print* or *Empty folder* still shows.::
-* Cause: The Zimlet is not loaded, the handler is registered under another key, or the handler returns nothing. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error. A handler such as `() => {}` returns nothing, so it keeps the item.
-* Fix: Check that the sideloader shows *Running*, that the keys are `slot::print-link` and `slot::empty-folder-option`, and that each handler returns `true`.
+* Cause: The Zimlet is not loaded, the handler is registered under another registration name, or the handler returns nothing. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error. A handler such as `() => {}` returns nothing, so it keeps the item.
+* Fix: Check that the sideloader shows *Running*, that the registration names are `slot::print-link` and `slot::empty-folder-option`, and that each handler returns `true`.
 
 The notice does not show.::
-* Cause: The window is narrower than 1300 px, the screen is not Mail, Calendar or Contacts, or the handler is registered under another key.
-* Fix: Widen the window and open Mail. Check that the key is `slot::adSlot-300-250-top`. Add `?zimletSlots=show` to the address to see the slot labels, as xref:run-package-deploy/run-and-debug.adoc#debug-slots[Run and debug] describes.
+* Cause: The window is narrower than 1300 px, the screen is not Mail, Calendar or Contacts, or the handler is registered under another registration name.
+* Fix: Widen the window and open Mail. Check that the registration name is `slot::adSlot-300-250-top`. Add `?zimletSlots=show` to the address to see the slot labels, as xref:run-package-deploy/run-and-debug.adoc#debug-slots[Run and debug] describes.
 
 The texts show as keys.::
 * Cause: The texts are not merged into `src/intl/en_US.json`, or the component is not wrapped with `withIntl`.

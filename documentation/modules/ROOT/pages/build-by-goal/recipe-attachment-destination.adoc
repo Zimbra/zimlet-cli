@@ -26,21 +26,21 @@ The button must be in the dialog where the user chooses where to save, and it mu
 [#the-slots]
 === The slots
 
-`slot::attachment-single-action`::
-The *Save file to* dialog for one attachment. It opens from the download button of a tile, or from the button above a list that has one attachment. The slot passes `attachment`. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/mail/attachments.adoc#attachment-single-action[`slot::attachment-single-action`]::
+The *Save file to* dialog for one attachment. It opens from the download button of a tile, or from the button above a list that has one attachment. The slot passes `attachment`. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
-`slot::attachment-multi-action`::
-The same dialog for several attachments, which opens from the button above a list that has more than one. The slot passes `attachments`, an array. Look up the slot in the xref:reference/slots.adoc[slot index].
+xref:reference/slots/mail/attachments.adoc#attachment-multi-action[`slot::attachment-multi-action`]::
+The same dialog for several attachments, which opens from the button above a list that has more than one. The slot passes `attachments`, an array. Look up the slot in the xref:reference/slots.adoc[extension point index].
 
 Both slots also pass `buttonClass`, `divClass`, `iconClass` and `closeModal`. A handler for either slot changes how saving works for every user. See xref:reference/slots/mail/attachments.adoc#saving-an-attachment[Saving an attachment].
 
 [#other-slots]
 === Other slots
 
-`slot::email-attachment-action`::
+xref:reference/slots/mail/attachments.adoc#email-attachment-action[`slot::email-attachment-action`]::
 The tile of an attachment, in the viewer, the composer and Calendar. Choose it for an action on one attachment that must be one click away, and not in a dialog.
 
-`slot::attachment-viewer`::
+xref:reference/slots/mail/attachments.adoc#attachment-viewer[`slot::attachment-viewer`]::
 The preview of an attachment. Choose it to show a file in your own way, and not to save it.
 
 [#set-up-the-project]
@@ -106,7 +106,7 @@ The slots pass props that help the button fit into the dialog:
 The class of the block that holds a button of the dialog. The example puts it on the `div` around its button, so that the button sits like the others.
 
 `buttonClass`::
-The class that the dialog gives its buttons. The example puts it on its `Button`.
+The class that the dialog gives its buttons. The example puts it on its xref:reference/shims/blocks/buttons-and-progress.adoc#button[`Button`].
 
 `closeModal`::
 A function that closes the dialog. The dialog does not close when the user chooses a button. The example calls it first, so the user sees the page again while the request runs.
@@ -122,7 +122,7 @@ The class of the icon of a button. The example does not use it, because `Button`
 [#report-the-result]
 == Report the result
 
-The dialog is gone when the request ends, so a notification tells the user what happened. Get `notify` in the handler and pass it to the component, as xref:build-by-goal/recipe-mail-action-menu.adoc#notify[Add a mail menu item] describes. The example reads the texts of the notification with `useText`, which returns them as strings that `notify` takes as its message.
+The dialog is gone when the request ends, so a notification tells the user what happened. Get `notify` in the handler and pass it to the component, as xref:build-by-goal/recipe-mail-action-menu.adoc#notify[Add a mail menu item] describes. The example reads the texts of the notification with xref:reference/shims/localization.adoc#use-text[`useText`], which returns them as strings that `notify` takes as its message.
 
 [#register-the-handlers]
 == Register the handlers
@@ -171,8 +171,8 @@ The outlined button is the one that the Zimlet adds.
 == If it didn't work
 
 The download button saves the file, and the dialog does not open.::
-* Cause: The Zimlet is not loaded, or the handlers are registered under other keys. The Modern UI does not check keys, so a misspelled key adds nothing and shows no error.
-* Fix: Check that the sideloader shows *Running*, that the keys are `slot::attachment-single-action` and `slot::attachment-multi-action`, and that you register in `init()`. Reload the page. An account that blocks attachments has no download button.
+* Cause: The Zimlet is not loaded, or the handlers are registered under other registration names. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+* Fix: Check that the sideloader shows *Running*, that the registration names are `slot::attachment-single-action` and `slot::attachment-multi-action`, and that you register in `init()`. Reload the page. An account that blocks attachments has no download button.
 
 The dialog does not close.::
 * Cause: The component does not call `closeModal`.

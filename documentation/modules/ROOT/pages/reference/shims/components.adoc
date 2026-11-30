@@ -1,6 +1,6 @@
 = Components
 
-The `@zimbra-client/components` module holds the larger parts of the xref:reference/glossary.adoc#modern-ui[Modern UI] screens. They include sidebars, folder lists, menus, dialogs, form fields and the contact and calendar widgets. Use it when your xref:reference/glossary.adoc#zimlet[Zimlet] needs a part that looks and behaves like the Modern UI's own. Examples are an `ActionMenu` in a slot handler and a `ModalDialog` that opens from a button. Its parts are in twelve areas. For small controls such as `Button` and `Icon`, see xref:reference/shims/blocks.adoc[Blocks UI kit].
+The `@zimbra-client/components` module holds the larger parts of the xref:reference/glossary.adoc#modern-ui[Modern UI] screens. They include sidebars, folder lists, menus, dialogs, form fields and the contact and calendar widgets. Use it when your xref:reference/glossary.adoc#zimlet[Zimlet] needs a part that looks and behaves like the Modern UI's own. Examples are an xref:reference/shims/components/menus.adoc#action-menu[`ActionMenu`] in a slot handler and a `ModalDialog` that opens from a button. Its parts are in twelve areas. For small controls such as xref:reference/shims/blocks/buttons-and-progress.adoc#button[`Button`] and xref:reference/shims/blocks/display-and-layout.adoc#icon[`Icon`], see xref:reference/shims/blocks.adoc[Blocks UI kit].
 
 The Modern UI shares the module with every Zimlet, so the build does not copy it into your Zimlet. Import a name as in `import { MenuItem } from '@zimbra-client/components';`. See xref:fundamentals/shared-libraries.adoc[Shared libraries] for how shared modules work.
 
@@ -8,40 +8,40 @@ The Modern UI shares the module with every Zimlet, so the build does not copy it
 == Areas
 
 [[layout]]pass:[<a class="anchor" href="#layout"></a>]xref:reference/shims/components/layout.adoc[Layout]::
-Use these to show a message bar and to lay out a small screen with its toolbar and sidebar. Two list components handle selection and loading more rows as the user scrolls. Exports: `SmartList`, `InfiniteScroll`, `InfoBar`, `GenericMobileUIToolbar` and `GenericMobileUISidebar`.
+Use these to show a message bar and to lay out a small screen with its toolbar and sidebar. Two list components handle selection and loading more rows as the user scrolls. Exports: xref:reference/shims/components/layout.adoc#smart-list[`SmartList`], xref:reference/shims/components/layout.adoc#infinite-scroll[`InfiniteScroll`], xref:reference/shims/components/layout.adoc#info-bar[`InfoBar`], xref:reference/shims/components/layout.adoc#generic-mobile-ui-toolbar[`GenericMobileUIToolbar`] and xref:reference/shims/components/layout.adoc#generic-mobile-ui-sidebar[`GenericMobileUISidebar`].
 
 [[menus]]pass:[<a class="anchor" href="#menus"></a>]xref:reference/shims/components/menus.adoc[Menus]::
-Use these to offer actions in a menu. They are menu items, drop-down menus, a nested menu, a context menu and a menu that moves items to a folder. Exports: `MenuItem`, `ActionMenu`, `DropDownWrapper`, `ActionMenuItem`, `ActionMenuGroup`, `ActionMenuMoveFolder`, `NestedActionMenuItem` and `ContextMenu`.
+Use these to offer actions in a menu. They are menu items, drop-down menus, a nested menu, a context menu and a menu that moves items to a folder. Exports: xref:reference/shims/components/menus.adoc#menu-item[`MenuItem`], `ActionMenu`, xref:reference/shims/components/menus.adoc#drop-down-wrapper[`DropDownWrapper`], xref:reference/shims/components/menus.adoc#action-menu-item[`ActionMenuItem`], xref:reference/shims/components/menus.adoc#action-menu-group[`ActionMenuGroup`], xref:reference/shims/components/menus.adoc#action-menu-move-folder[`ActionMenuMoveFolder`], xref:reference/shims/components/menus.adoc#nested-action-menu-item[`NestedActionMenuItem`] and xref:reference/shims/components/menus.adoc#context-menu[`ContextMenu`].
 
 [[buttons-and-actions]]pass:[<a class="anchor" href="#buttons-and-actions"></a>]xref:reference/shims/components/buttons-and-actions.adoc[Buttons and actions]::
-Use these to offer an action as a button. `DeleteWrapper` passes the delete handlers for Briefcase items to its children. `SMIMEOperationDropDown` is the drop-down that sets how a message is signed and encrypted with S/MIME (Secure/Multipurpose Internet Mail Extensions). Exports: `ActionButton`, `NakedButton`, `CloseButton`, `HelpButton`, `SMIMEOperationDropDown` and `DeleteWrapper`.
+Use these to offer an action as a button. xref:reference/shims/components/buttons-and-actions.adoc#delete-wrapper[`DeleteWrapper`] passes the delete handlers for Briefcase items to its children. xref:reference/shims/components/buttons-and-actions.adoc#smime-operation-drop-down[`SMIMEOperationDropDown`] is the drop-down that sets how a message is signed and encrypted with S/MIME (Secure/Multipurpose Internet Mail Extensions). Exports: xref:reference/shims/components/buttons-and-actions.adoc#action-button[`ActionButton`], xref:reference/shims/components/buttons-and-actions.adoc#naked-button[`NakedButton`], xref:reference/shims/components/buttons-and-actions.adoc#close-button[`CloseButton`], xref:reference/shims/components/buttons-and-actions.adoc#help-button[`HelpButton`], `SMIMEOperationDropDown` and `DeleteWrapper`.
 
 [[dialogs]]pass:[<a class="anchor" href="#dialogs"></a>]xref:reference/shims/components/dialogs.adoc[Dialogs]::
-Use these to show content above the page, and to ask the user to confirm. `@zimbra-client/blocks` also has a `ModalDialog`, which is a different component. Exports: `ModalDialog`, `ConfirmModalDialog`, `ModalDrawer`, `ModalDrawerToolbar`, `ResponsiveModal` and `CertificateModal`.
+Use these to show content above the page, and to ask the user to confirm. `@zimbra-client/blocks` also has a `ModalDialog`, which is a different component. Exports: `ModalDialog`, xref:reference/shims/components/dialogs.adoc#confirm-modal-dialog[`ConfirmModalDialog`], xref:reference/shims/components/dialogs.adoc#modal-drawer[`ModalDrawer`], xref:reference/shims/components/dialogs.adoc#modal-drawer-toolbar[`ModalDrawerToolbar`], xref:reference/shims/components/dialogs.adoc#responsive-modal[`ResponsiveModal`] and xref:reference/shims/components/dialogs.adoc#certificate-modal[`CertificateModal`].
 
 [[warnings-and-help]]pass:[<a class="anchor" href="#warnings-and-help"></a>]xref:reference/shims/components/warnings-and-help.adoc[Warnings and help]::
-Use these to warn the user before leaving a page, to show help, and to show an error. Exports: `CaptureBeforeUnload`, `HelpTooltip` and `ErrorAlert`.
+Use these to warn the user before leaving a page, to show help, and to show an error. Exports: xref:reference/shims/components/warnings-and-help.adoc#capture-before-unload[`CaptureBeforeUnload`], xref:reference/shims/components/warnings-and-help.adoc#help-tooltip[`HelpTooltip`] and xref:reference/shims/components/warnings-and-help.adoc#error-alert[`ErrorAlert`].
 
 [[form-fields]]pass:[<a class="anchor" href="#form-fields"></a>]xref:reference/shims/components/form-fields.adoc[Form fields]::
-Use these to let the user enter or pick a value, and to group fields. `@zimbra-client/blocks` also has a `Select`, which is a different component. Exports: `Select`, `TextInput`, `FormGroup` and `AddMore`.
+Use these to let the user enter or pick a value, and to group fields. `@zimbra-client/blocks` also has a `Select`, which is a different component. Exports: `Select`, xref:reference/shims/components/form-fields.adoc#text-input[`TextInput`], xref:reference/shims/components/form-fields.adoc#form-group[`FormGroup`] and xref:reference/shims/components/form-fields.adoc#add-more[`AddMore`].
 
 [[dates-and-calendars]]pass:[<a class="anchor" href="#dates-and-calendars"></a>]xref:reference/shims/components/dates-and-calendars.adoc[Dates and calendars]::
-Use these to let the user enter a date or a time, and to show a calendar by its name and colour. Exports: `DateInput`, `CustomTimePicker` and `CalendarOptionItem`.
+Use these to let the user enter a date or a time, and to show a calendar by its name and colour. Exports: xref:reference/shims/components/dates-and-calendars.adoc#date-input[`DateInput`], xref:reference/shims/components/dates-and-calendars.adoc#custom-time-picker[`CustomTimePicker`] and xref:reference/shims/components/dates-and-calendars.adoc#calendar-option-item[`CalendarOptionItem`].
 
 [[recipients-and-rich-text]]pass:[<a class="anchor" href="#recipients-and-rich-text"></a>]xref:reference/shims/components/recipients-and-rich-text.adoc[Recipients and rich text]::
-Use these to let the user enter recipients, write formatted text or choose an emoji. Exports: `AddressField`, `TinyMceComposer` and `Picker`.
+Use these to let the user enter recipients, write formatted text or choose an emoji. Exports: xref:reference/shims/components/recipients-and-rich-text.adoc#address-field[`AddressField`], xref:reference/shims/components/recipients-and-rich-text.adoc#tiny-mce-composer[`TinyMceComposer`] and xref:reference/shims/components/recipients-and-rich-text.adoc#picker[`Picker`].
 
 [[contacts]]pass:[<a class="anchor" href="#contacts"></a>]xref:reference/shims/components/contacts.adoc[Contacts]::
-Use these to show or edit contacts: a list, an editor, a hover card and an avatar. Exports: `ContactList`, `ContactEditor`, `ContactHoverCardWrapper` and `Avatar`.
+Use these to show or edit contacts: a list, an editor, a hover card and an avatar. Exports: xref:reference/shims/components/contacts.adoc#contact-list[`ContactList`], xref:reference/shims/components/contacts.adoc#contact-editor[`ContactEditor`], xref:reference/shims/components/contacts.adoc#contact-hover-card-wrapper[`ContactHoverCardWrapper`] and xref:reference/shims/components/contacts.adoc#avatar[`Avatar`].
 
 [[signatures-and-files]]pass:[<a class="anchor" href="#signatures-and-files"></a>]xref:reference/shims/components/signatures-and-files.adoc[Signatures and files]::
-Use these to edit a signature and to show a PDF file. `DraggableCard` is a card that the user can drag, and `ClientLogo` shows the application logo. Exports: `SignatureBox`, `PdfjsViewer`, `DraggableCard` and `ClientLogo`.
+Use these to edit a signature and to show a PDF file. xref:reference/shims/components/signatures-and-files.adoc#draggable-card[`DraggableCard`] is a card that the user can drag, and xref:reference/shims/components/signatures-and-files.adoc#client-logo[`ClientLogo`] shows the application logo. Exports: xref:reference/shims/components/signatures-and-files.adoc#signature-box[`SignatureBox`], xref:reference/shims/components/signatures-and-files.adoc#pdfjs-viewer[`PdfjsViewer`], `DraggableCard` and `ClientLogo`.
 
 [[appointment-edit]]pass:[<a class="anchor" href="#appointment-edit"></a>]xref:reference/shims/components/appointment-edit.adoc[AppointmentEdit]::
 Use this to show the form that creates or edits an appointment. Export: `AppointmentEdit`.
 
 [[navigation]]pass:[<a class="anchor" href="#navigation"></a>]xref:reference/shims/components/navigation.adoc[Navigation]::
-Use these to show the sidebar and the folder tree. Exports: `Sidebar`, `MailSidebar`, `FolderList`, `FolderListLight` and `FolderListGroup`.
+Use these to show the sidebar and the folder tree. Exports: xref:reference/shims/components/navigation.adoc#sidebar[`Sidebar`], xref:reference/shims/components/navigation.adoc#mail-sidebar[`MailSidebar`], xref:reference/shims/components/navigation.adoc#folder-list[`FolderList`], xref:reference/shims/components/navigation.adoc#folder-list-light[`FolderListLight`] and xref:reference/shims/components/navigation.adoc#folder-list-group[`FolderListGroup`].
 
 [#next-step]
 == Next step

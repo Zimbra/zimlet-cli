@@ -22,7 +22,7 @@ A small button that adds one more row to a list of settings.
 [#select]
 == Select
 
-A drop-down list of the browser (a `select` element) in the style of the Modern UI. Use it when the user picks one value from a short list in a dialog or a settings section. You give it `option` elements as children. Use xref:reference/shims/blocks/form-inputs-and-choices.adoc#select[`Select` of the Blocks UI kit] for a list that is built from `Option` components and drawn by the Modern UI.
+A drop-down list of the browser (a `select` element) in the style of the Modern UI. Use it when the user picks one value from a short list in a dialog or a settings section. You give it `option` elements as children. Use xref:reference/shims/blocks/form-inputs-and-choices.adoc#select[`Select` of the Blocks UI kit] for a list that is built from xref:reference/shims/blocks/form-inputs-and-choices.adoc#option[`Option`] components and drawn by the Modern UI.
 
 === Signature
 
@@ -79,7 +79,7 @@ A `div` that holds the arrow icon, the label (with `collapseLabel`) and the `sel
 
 === Usage notes
 
-* The options are plain `option` elements. An `option` can hold a `<Text>` element for its label. See xref:go-deeper/localization.adoc[Localization].
+* The options are plain `option` elements. An `option` can hold a xref:reference/shims/localization.adoc#text[`<Text>`] element for its label. See xref:go-deeper/localization.adoc[Localization].
 * The select has no label of its own. Name it for a screen reader with `aria-label`, or with a `label` element for its `id`.
 * Without `value`, the browser selects the first option, and `collapseLabel` shows that option.
 

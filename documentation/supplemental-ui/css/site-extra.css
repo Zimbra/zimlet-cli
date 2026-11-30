@@ -227,15 +227,7 @@ kbd,
 	text-decoration: none;
 }
 
-.navbar-logo {
-	display: block;
-	width: auto;
-	height: 32px;
-}
-
 .navbar-title {
-	padding-left: 12px;
-	border-left: 1px solid var(--line);
 	line-height: 32px;
 }
 
@@ -425,10 +417,14 @@ main > .content {
 	visibility: visible;
 }
 
+/* Fixed, not sticky: a sticky panel is pushed up under the header when the page end is reached */
 .nav {
-	position: sticky;
+	position: fixed;
 	top: var(--hdr);
-	height: calc(100vh - var(--hdr));
+	bottom: 0;
+	left: 0;
+	width: 240px;
+	height: auto;
 	background: var(--side);
 	border-right: 1px solid var(--line);
 	box-shadow: none;
@@ -1515,6 +1511,7 @@ aside.toc.sidebar {
 /* Footer */
 footer.footer {
 	flex: none;
+	margin-left: 240px;
 	padding: 20px;
 	background: var(--foot-bg);
 	border: 0;
@@ -1575,10 +1572,6 @@ footer.footer {
 		display: none;
 	}
 
-	.navbar-logo {
-		height: 28px;
-	}
-
 	.header-search {
 		flex: 1;
 		min-width: 0;
@@ -1619,7 +1612,12 @@ footer.footer {
 	.nav {
 		position: relative;
 		top: 0 !important;
+		width: auto;
 		height: 100% !important;
+	}
+
+	footer.footer {
+		margin-left: 0;
 	}
 
 	.nav-row {
@@ -1652,10 +1650,6 @@ footer.footer {
 	.navbar {
 		gap: 4px;
 		padding: 0 8px;
-	}
-
-	.navbar-logo {
-		height: 22px;
 	}
 }
 

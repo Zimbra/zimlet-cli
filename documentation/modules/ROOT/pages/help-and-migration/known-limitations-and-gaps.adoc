@@ -71,7 +71,7 @@ The build points imports of `react` and `react-dom` to Preact, but not the subpa
 == Shared libraries
 
 [[names-missing-at-run-time]]pass:[<a class="anchor" href="#names-missing-at-run-time"></a>]An import of a name that the Modern UI does not export builds without a warning::
-The build does not check a named import against what the Modern UI exports, and it prints no warning. The failure comes when the Zimlet runs. If the build knows the name, calling it throws `Export <module>.<name> was not found`. An example is `useStore` from `react-redux`. If the build does not know the name, the import is `undefined`, and calling it throws a `TypeError`.
+The build does not check a named import against what the Modern UI exports, and it prints no warning. The failure comes when the Zimlet runs. If the build knows the name, calling it throws `Export <module>.<name> was not found`. An example is `useStore` from xref:reference/shims/libraries.adoc#react-redux[`react-redux`]. If the build does not know the name, the import is `undefined`, and calling it throws a `TypeError`.
 +
 * Suggestion: Import only the names that the reference pages list.
 * See xref:reference/shims/libraries.adoc[Third-party libraries] and xref:reference/shims.adoc[Shared modules].
@@ -128,7 +128,7 @@ Whatever `id` you pass, the call removes all the dialogs that Zimlets added.
 * See xref:reference/context/store/zimlet-redux/actions.adoc#remove-modal[removeModal].
 
 [[email-processor-error]]pass:[<a class="anchor" href="#email-processor-error"></a>]One failing message processor breaks the message view::
-When a handler for xref:reference/slots/content-processors.adoc#email-processor[`messageProcessors:emailProcessor`] throws, or returns something that is not a function, the viewer fails. The browser console shows a `TypeError` that ends with `is not a function`. The names before that text depend on the build of the Modern UI, so a production build shows short names such as `t[e]`. The same applies to the other processor keys that go through the message sanitizer.
+When a handler for xref:reference/slots/content-processors.adoc#email-processor[`messageProcessors:emailProcessor`] throws, or returns something that is not a function, the viewer fails. The browser console shows a `TypeError` that ends with `is not a function`. The names before that text depend on the build of the Modern UI, so a production build shows short names such as `t[e]`. The same applies to the other processor data hooks that go through the message sanitizer.
 +
 * Suggestion: Wrap the body of your handler in `try` and `catch`, and always return a function.
 * See xref:reference/slots/content-processors.adoc#email-processor[messageProcessors:emailProcessor].

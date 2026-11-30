@@ -1,6 +1,6 @@
 = Settings
 
-The Settings dialog is where users change their options. A xref:reference/glossary.adoc#zimlet[Zimlet] can add a section of its own with the `settings` key. It can also fill a slot to add a control to a page that the dialog already has. Use a section for options that your Zimlet owns. Use a slot for one control that belongs next to a built-in setting. To remove a built-in control, use the slots of xref:reference/slots/hide-built-in-ui.adoc#settings-dialog[Hide built-in UI].
+The Settings dialog is where users change their options. A xref:reference/glossary.adoc#zimlet[Zimlet] can add a section of its own with the `settings` data hook. It can also fill a slot to add a control to a page that the dialog already has. Use a section for options that your Zimlet owns. Use a slot for one control that belongs next to a built-in setting. To remove a built-in control, use the slots of xref:reference/slots/hide-built-in-ui.adoc#settings-dialog[Hide built-in UI].
 
 [#before-you-register-a-handler]
 == Before you register a handler
@@ -8,7 +8,7 @@ The Settings dialog is where users change their options. A xref:reference/glossa
 [#settings-dialog]
 === Settings dialog
 
-The dialog has a list of pages at the left and the open page at the right. A section that you add with the `settings` key is another item in that list, after the built-in pages. A slot adds a control to a built-in page.
+The dialog has a list of pages at the left and the open page at the right. A section that you add with the `settings` data hook is another item in that list, after the built-in pages. A slot adds a control to a built-in page.
 
 .The Settings dialog on the Writing Email page
 image::slots-settings-dialog.png["The Settings dialog over the Mail screen, with the Writing Email page open. Outlined in red: the list of pages at the left, with General, Viewing Email, Writing Email and the other pages, and the block Composer of the open page with the font choices."]
@@ -18,7 +18,7 @@ The outlined list holds the pages of the dialog. The outlined *Composer* block b
 [#saving-a-value]
 === Saving a value
 
-A slot only draws a control. The dialog saves the value of a control only for a field that it knows. To save the value, register the `settings` key with the id of the built-in page and the field, as <<settings,`settings`>> describes:
+A slot only draws a control. The dialog saves the value of a control only for a field that it knows. To save the value, register the `settings` data hook with the id of the built-in page and the field, as <<settings,`settings`>> describes:
 
 [source,js]
 ----
@@ -33,7 +33,7 @@ The slots `writing-email-post-composer-settings`, `writting-email-additional-set
 == Members
 
 <<settings,`settings`>>::
-A data key that adds a section to the Settings dialog, or adds fields to a section that the dialog already has.
+A data hook that adds a section to the Settings dialog, or adds fields to a section that the dialog already has.
 
 <<dynamic-settings,`dynamic-settings`>>::
 Registers field types and sources of values, and edits the fields of built-in sections.
@@ -68,15 +68,15 @@ A control in the *Event Reminders* block of the Calendar and Reminders page.
 Each entry is an example that fills slots of this category. Follow one and use it as a model for the other slots.
 
 xref:build-by-goal/recipe-settings/new-section.adoc[Add a section to the Settings dialog]::
-A recipe that adds a *Reply reminders* section with a check box and a number of days, with <<settings,`settings`>> and an id of your own. You learn to report a change with `onFieldChange` and to keep *Save* disabled for invalid values. You also learn to build controls with `ChoiceInput` and `TextInput`. Any section of your own follows the same steps.
+A recipe that adds a *Reply reminders* section with a check box and a number of days, with <<settings,`settings`>> and an id of your own. You learn to report a change with `onFieldChange` and to keep *Save* disabled for invalid values. You also learn to build controls with xref:reference/shims/blocks/form-inputs-and-choices.adoc#choice-input[`ChoiceInput`] and xref:reference/shims/components/form-fields.adoc#text-input[`TextInput`]. Any section of your own follows the same steps.
 
 xref:build-by-goal/recipe-settings/existing-section.adoc[Add a control to a built-in settings page]::
-A recipe that adds a *Closing phrase* field at the end of the Writing Email page. It uses <<writting-email-additional-settings,`writting-email-additional-settings`>> for the control and <<settings,`settings`>> with the id of a built-in section to save it. You learn to pair a slot of a built-in page with the key, to register `fields` only and to show help text with `HelpTooltip`. <<writing-email-post-composer-settings,`writing-email-post-composer-settings`>> and <<calendar-and-reminders-video-call-preferences,`calendar-and-reminders-video-call-preferences`>> receive the same `value` and `onFieldChange`, so use the same steps with the id of their page.
+A recipe that adds a *Closing phrase* field at the end of the Writing Email page. It uses <<writting-email-additional-settings,`writting-email-additional-settings`>> for the control and <<settings,`settings`>> with the id of a built-in section to save it. You learn to pair a slot of a built-in page with `settings`, to register `fields` only and to show help text with xref:reference/shims/components/warnings-and-help.adoc#help-tooltip[`HelpTooltip`]. <<writing-email-post-composer-settings,`writing-email-post-composer-settings`>> and <<calendar-and-reminders-video-call-preferences,`calendar-and-reminders-video-call-preferences`>> receive the same `value` and `onFieldChange`, so use the same steps with the id of their page.
 
 [#settings]
 == settings
 
-Adds a section to the Settings dialog, or adds fields to a section that the dialog already has. The key belongs to the whole dialog and not to one page.
+Adds a section to the Settings dialog, or adds fields to a section that the dialog already has. The data hook belongs to the whole dialog and not to one page.
 
 [#settings-register-a-handler]
 === Register a handler
@@ -88,7 +88,7 @@ plugins.register('settings', settings)
 // settings: { id, title, component, fields, afterSave?, hide? }
 ----
 
-Pass the object itself, or a function that returns it. The dialog reads every object registered under the key.
+Pass the object itself, or a function that returns it. The dialog reads every object registered for the data hook.
 
 [#settings-object]
 === Settings object
@@ -174,7 +174,7 @@ Opens the section with the given `id`.
 [#dynamic-settings]
 == dynamic-settings
 
-Changes how the Settings dialog reads and saves values. Use it when a section needs a source of values, or a place to save them, that the built-in field types do not offer. To add fields to a built-in section, use it with the `settings` key.
+Changes how the Settings dialog reads and saves values. Use it when a section needs a source of values, or a place to save them, that the built-in field types do not offer. To add fields to a built-in section, use it with the `settings` data hook.
 
 [#dynamic-settings-register-a-handler]
 === Register a handler
@@ -192,7 +192,7 @@ The Modern UI calls the handler as a function and draws what it returns. Registe
 === Props
 
 [[dynamic-settings-on-edit-settings]]pass:[<a class="anchor" href="#dynamic-settings-on-edit-settings"></a>]`onEditSettings` (function `(sectionId: string, fields: object) => void`)::
-Adds fields to the built-in section with the given `id`. The `fields` object has the same shape as the `fields` of the `settings` key.
+Adds fields to the built-in section with the given `id`. The `fields` object has the same shape as the `fields` of the `settings` data hook.
 
 [[dynamic-settings-on-add-zimlet-data-source]]pass:[<a class="anchor" href="#dynamic-settings-on-add-zimlet-data-source"></a>]`onAddZimletDataSource` (function `(key: string, load: (props: object) => Promise) => void`)::
 Loads a set of values. The dialog calls `load` with its own props and keeps the object that the promise returns under `key`. A selector of a field type reads it from `zimletDataSources[key]` in its second argument.
@@ -289,7 +289,7 @@ Reports a change to one of your fields. See <<settings-prop-on-field-change,Comp
 [#writing-email-post-composer-settings-usage-notes]
 === Usage notes
 
-* Add your field to the page with the `settings` key and the page `id` `writingEmail`. The dialog saves only fields that it knows.
+* Add your field to the page with the `settings` data hook and the page `id` `writingEmail`. The dialog saves only fields that it knows.
 
 [#writting-email-additional-settings]
 == writting-email-additional-settings
@@ -320,7 +320,7 @@ Reports a change to one of your fields. See <<settings-prop-on-field-change,Comp
 [#writting-email-additional-settings-usage-notes]
 === Usage notes
 
-* Add your field to the page with the `settings` key and the page `id` `writingEmail`. The dialog saves only fields that it knows.
+* Add your field to the page with the `settings` data hook and the page `id` `writingEmail`. The dialog saves only fields that it knows.
 * For a complete example, see xref:build-by-goal/recipe-settings/existing-section.adoc[Add a control to a built-in settings page].
 
 [#additional-signature-settings]
@@ -458,7 +458,7 @@ Reports a change to one of your fields. See <<settings-prop-on-field-change,Comp
 [#calendar-and-reminders-video-call-preferences-usage-notes]
 === Usage notes
 
-* Add your field to the page with the `settings` key and the page `id` `calendarAndReminders`. The dialog saves only fields that it knows.
+* Add your field to the page with the `settings` data hook and the page `id` `calendarAndReminders`. The dialog saves only fields that it knows.
 
 [#next-step]
 == Next step
