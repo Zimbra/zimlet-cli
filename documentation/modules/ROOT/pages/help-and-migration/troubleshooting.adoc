@@ -42,7 +42,7 @@ image::troubleshooting-sideloader-error.png["The Zimlets Sideloader tab of the M
 * Fix: Open the address in your browser. It must show the JavaScript of your Zimlet. If it does, read the error in the console and correct `init()`.
 
 [[port-in-use]]pass:[<a class="anchor" href="#port-in-use"></a>]The terminal prints `Error: listen EADDRINUSE`::
-* Cause: Another program already uses the port, for example a second `zimlet watch`. The tool normally moves to the next free port, but it can miss a program that listens only on `localhost`.
+* Cause: Another program already uses the port, for example a second `zimlet watch`. The Zimlet CLI normally moves to the next free port, but it can miss a program that listens only on `localhost`.
 * Fix: Choose a free port with the `--port` option. Use the port that the terminal prints in the sideloader address. See xref:run-package-deploy/run-and-debug.adoc#watch-options[Options of zimlet watch].
 
 [[old-code-after-save]]pass:[<a class="anchor" href="#old-code-after-save"></a>]The Modern UI still shows the old code after you save a file::

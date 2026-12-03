@@ -1,6 +1,6 @@
 = CLI reference
 
-The `zimlet` command is the tool that creates, runs, builds and packages a xref:reference/glossary.adoc#zimlet[Zimlet]. It runs on your machine and needs no Zimbra server. The project that `zimlet create` makes already has an npm script for each command, so you rarely type the full command. Look here when you need an option, a default or the exact output of a command. Run a command in the project folder, where `package.json` is. Every command accepts `--help`, which prints its usage.
+The Zimlet CLI provides the `zimlet` command. It creates, runs, builds and packages a xref:reference/glossary.adoc#zimlet[Zimlet]. It runs on your machine and needs no Zimbra server. The project that `zimlet create` makes already has an npm script for each command, so you rarely type the full command. Look here when you need an option, a default or the exact output of a command. Run a command in the project folder, where `package.json` is. Every command accepts `--help`, which prints its usage.
 
 [#commands]
 == Commands
@@ -20,7 +20,7 @@ Adds a descriptor to the build and zips it for deployment. Use it when the Zimle
 [#how-to-run]
 == Run a command
 
-The default template adds the `watch`, `build` and `package` scripts to `package.json`, so you run them with `npm run`. See xref:reference/files/package-json.adoc#package-json-scripts[Scripts of the package.json file]. To pass an option to a script, add it after `--`, for example `npm start -- --port 8082`. To run a command yourself, use `npx zimlet <command>` in the project folder, or `zimlet <command>` when you installed the tool with `npm install --global`. See xref:getting-started/setup-environment.adoc[Set up your machine].
+The default template adds the `watch`, `build` and `package` scripts to `package.json`, so you run them with `npm run`. See xref:reference/files/package-json.adoc#package-json-scripts[Scripts of the package.json file]. To pass an option to a script, add it after `--`, for example `npm start -- --port 8082`. To run a command yourself, use `npx zimlet <command>` in the project folder, or `zimlet <command>` when you installed the Zimlet CLI with `npm install --global`. See xref:getting-started/setup-environment.adoc[Set up your machine].
 
 [#create]
 == zimlet create
@@ -267,7 +267,7 @@ These messages show a problem:
 * The folder of `--resourcedir` is copied to the build folder under its own name, so `./src/dictionary` becomes `build/dictionary`. A trailing slash makes no difference.
 * The descriptor lists the copied files like every other file of the build folder. A `.js` file becomes an `include` and a `.css` file an `includeCSS`, not a `resource`.
 * The copy overwrites files of the same name, and it does not remove files you deleted from the source folder. Delete the `build` folder and run `zimlet build` again to get a clean package.
-* `-v` is the short form of `--pkg-version`. `--version` prints the version of the tool.
+* `-v` is the short form of `--pkg-version`. `--version` prints the version of the Zimlet CLI.
 * The `package` script of the default template passes the name and version of `package.json` and `--zimbraXVersion '^{modern-ui-version}'`.
 
 === Example

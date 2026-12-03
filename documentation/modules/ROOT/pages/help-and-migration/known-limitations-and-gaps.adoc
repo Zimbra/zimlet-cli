@@ -56,7 +56,7 @@ With the default `--https true`, the printed address starts with `http://`, and 
 * See xref:run-package-deploy/run-and-debug.adoc#start-the-development-server[Start the development server].
 
 [[watch-port]]pass:[<a class="anchor" href="#watch-port"></a>]`zimlet watch` can miss a port that is in use::
-The tool moves to the next free port and prints it. It does not detect a program that listens only on `localhost`, such as a second `zimlet watch`. The command then stops with `EADDRINUSE`.
+The Zimlet CLI moves to the next free port and prints it. It does not detect a program that listens only on `localhost`, such as a second `zimlet watch`. The command then stops with `EADDRINUSE`.
 +
 * Suggestion: Choose a free port with `--port`. Use the port that the terminal prints in the sideloader address.
 * See xref:reference/cli.adoc#watch[zimlet watch].
