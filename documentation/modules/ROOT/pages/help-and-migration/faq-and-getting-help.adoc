@@ -8,7 +8,7 @@ Zimlet authors ask the same few questions when they set up, build, run and deplo
 [#need-a-server]
 === Do I need my own Zimbra server?
 
-Yes. The `zimlet` tool only builds your Zimlet and serves it from your machine. A Zimbra server that runs the xref:reference/glossary.adoc#modern-ui[Modern UI] loads and runs it. See xref:getting-started/prerequisites.adoc#zimbra-server[Get a Zimbra server].
+Yes. The Zimlet CLI only builds your Zimlet and serves it from your machine. A Zimbra server that runs the xref:reference/glossary.adoc#modern-ui[Modern UI] loads and runs it. See xref:getting-started/prerequisites.adoc#zimbra-server[Get a Zimbra server].
 
 [#node-version]
 === Which Node.js version do I need?
@@ -91,7 +91,7 @@ Your problem may already have an answer:
 [#report]
 === Ask a question or report a problem
 
-Open an issue in the https://github.com/Zimbra/zimlet-cli/issues[Zimlet CLI issue tracker^]. Use it for a question you cannot answer from these pages and for a page that is unclear, wrong or missing a step. Use it also for a problem with the default template or the `zimlet` tool. Open one issue for each question or problem.
+Open an issue in the https://github.com/Zimbra/zimlet-cli/issues[Zimlet CLI issue tracker^]. Use it for a question you cannot answer from these pages and for a page that is unclear, wrong or missing a step. Use it also for a problem with the default template or the Zimlet CLI. Open one issue for each question or problem.
 
 [#what-to-include]
 === What to include

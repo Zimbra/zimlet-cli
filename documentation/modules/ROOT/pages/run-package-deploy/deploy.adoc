@@ -323,4 +323,4 @@ The settings of the Zimlet went back to their defaults after an update.::
 
 == Next step
 
-Look up a command or an option of the `zimlet` tool in the xref:reference/cli.adoc[CLI reference].
+Look up a command or an option of the Zimlet CLI in the xref:reference/cli.adoc[CLI reference].

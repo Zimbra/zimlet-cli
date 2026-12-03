@@ -122,6 +122,11 @@ A top-level section of the xref:reference/glossary.adoc#modern-ui[Modern UI], su
 
 An extension of the xref:reference/glossary.adoc#modern-ui[Modern UI]. It is one JavaScript bundle and a xref:run-package-deploy/build-and-package.adoc[descriptor], packaged in a zip file. The Modern UI loads and runs it in the browser. A Zimlet can add content to existing screens, new screens, settings and event handling. See xref:getting-started/concepts.adoc[How Zimlets work].
 
+[[zimlet-cli]]
+== Zimlet CLI
+
+The command-line tool that creates, runs, builds and packages a xref:reference/glossary.adoc#zimlet[Zimlet] on your machine. You run it with the `zimlet` command, and you install it from the `@zimbra/zimlet-cli` package. See xref:reference/cli.adoc[CLI reference].
+
 [[zmzimletctl]]
 == `zmzimletctl`
 

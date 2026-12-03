@@ -1,22 +1,41 @@
 = Breaking changes
 :keywords: EBADENGINE, Unsupported engine, ERESOLVE, unable to resolve dependency tree, legacy-peer-deps, npm ci, package-lock.json, Error executing transformer, ERR_REQUIRE_ASYNC_MODULE, Cannot use import statement outside a module, zimlet.config.js, Build failed, export default from, Can't resolve 'raw-loader', Can't resolve 'preact-i18n', Can't resolve 'recompose', Can't resolve 'preact-pwa-install', Can't resolve 'preact-context-provider', ESLint couldn't find an eslint.config file, Cannot read properties of undefined, received name as string, BackArrow, NODE_ENV, Module not found
 
-Moving an existing xref:reference/glossary.adoc#zimlet[Zimlet] to `zimlet` 20.0.0 and Modern UI 5.0.0 (Zimbra 10.1.23), which you use together, can break its build or its behaviour. A move from `zimlet` 18 brings all the changes at once. Do not stop at `zimlet` 19.0.0, an intermediate release that lacks parts of Modern UI 5.0.0 support.
+This page lists the changes that can break an existing xref:reference/glossary.adoc#zimlet[Zimlet] when you move it to Zimlet CLI 20.0.0, and says what to do about each one. Read this page if you are moving a Zimlet to a newer version of the Zimlet CLI, or if a Zimlet that used to work now fails to build or fails in the Modern UI. Each change has its own entry. Find the one that matches your problem and follow the steps in it.
 
-The major changes are:
+[#versions-covered]
+== Versions this page covers
 
-* Building a Zimlet needs Node.js 24 and npm 11.
-* esbuild replaces Babel in the build.
-* The Modern UI no longer shares several libraries, such as `preact-i18n` and `recompose`, and no longer provides legacy context.
-* A Zimlet packaged with a version range that excludes 5.0.0 is left out of Modern UI 5.0.0.
-* A Zimbra server 10.1.23 or later enforces a Content Security Policy that can block code.
+Three versions are involved:
 
-Check the changes below when you update a Zimlet, or when a Zimlet that worked before no longer builds or fails in the Modern UI.
+Zimlet CLI 20.0.0:: The command-line tool, run with the `zimlet` command, that builds and packages your Zimlet.
+Modern UI 5.0.0:: The web client that loads and runs your Zimlet. It comes with Zimbra 10.1.23.
+Zimbra 10.1.23:: The server release that sends the Modern UI to the browser. From this release, the server also enforces a Content Security Policy (CSP) that can block code in your Zimlet.
+
+Use Zimlet CLI 20.0.0 and Modern UI 5.0.0 together. If your Zimlet uses an older version of the Zimlet CLI, you get all the changes on this page at once.
+
+[#what-changed-in-short]
+== What changed in short
+
+* *Newer Node.js to build.* Building a Zimlet needs Node.js 24 and npm 11. This affects only the machine that builds the Zimlet, not how it runs.
+* *A different build.* esbuild replaces Babel in the build, and a few build and lint settings changed.
+* *Shared libraries changed or replaced.* The Modern UI no longer shares several libraries with Zimlets, such as `preact-i18n` and `recompose`, and no longer provides legacy context. Most have a replacement, such as `@zimbra/preact-i18n`, `@zimbra-client/pwa-utils`, the helpers of `@zimbra-client/util`, or props. If your Zimlet imports one of the old libraries, replace it as the matching entry describes.
+* *A version range that must include 5.0.0.* The server sends the Modern UI only the Zimlets whose version range includes its version. A Zimlet that you packaged with a range that excludes 5.0.0 does not appear in Modern UI 5.0.0.
+* *A Content Security Policy.* A Zimbra server 10.1.23 or later enforces a policy that can block scripts, styles and requests of your Zimlet.
+
+[#how-to-use-this-page]
+== How to use this page
+
+. Move the project to Node.js 24 and Zimlet CLI 20.0.0, and build it. The steps are in <<node-js-upgrade,Node.js 24 and npm 11>>.
+. If the build fails, search this page for the error message. The entries list the errors that each change causes under *Related error*.
+. When the build works, load the Zimlet in the Modern UI and check that it behaves as before. If it is missing or fails at run time, check <<version-range-excluded,Zimlet left out of Modern UI 5.0.0>>, the other <<modern-ui-behaviour-updates,Modern UI behaviour updates>> and <<content-security-policy-upgrade,Content Security Policy enforcement>>.
+
+Most entries have the same three parts: *What changed*, *Action required* and *Related error*. You do not have to read the whole page.
 
 [#changes-at-a-glance]
 == Changes at a glance
 
-The Node.js upgrade arrived together with other changes to the build tool.
+This list shows every change, grouped by where you notice it. Each link goes to its entry.
 
 Node.js and npm updates::
 * <<node-js-upgrade,Node.js 24 and npm 11>>
@@ -48,26 +67,17 @@ Modern UI behaviour updates::
 Content Security Policy enforcement (Zimbra 10.1.23)::
 * <<content-security-policy-upgrade,Content Security Policy of the Modern UI>>
 
-[#already-on-19]
-== If you already use zimlet 19.0.0
-
-`zimlet` 20.0.0 adds three things to `zimlet` 19.0.0. All other changes below apply to both.
-
-* <<back-arrow-removed,BackArrow removed>>: `zimlet` 20.0.0 no longer shares `BackArrow`.
-* xref:reference/shims/utilities/browser-and-app.adoc#get-csp-nonce[`getCspNonce`] is new in `@zimbra-client/util`. See <<csp-script-nonce,Add the nonce to a script>>.
-* xref:reference/shims/localization.adoc#unsafe-html[`unsafeHtml`] is new in `@zimbra/preact-i18n`. See <<markup-text-encoding,MarkupText encodes field values>>.
-
 [#node-js-and-npm-updates]
 == Node.js and npm updates
 
-These changes come from the Node.js upgrade, which brings npm 11. Each entry explains the change, says what you must do, then lists the errors that it can cause.
+These changes come from the Node.js upgrade, which brings npm 11.
 
 [#node-js-upgrade]
 === Node.js 24 and npm 11
 
-*What changed:* Earlier releases of the tool required Node.js 18.20 and npm 6. The tool now requires Node.js 24.18.0 or a later 24 release, and npm 11. Node.js 24 includes npm 11. The Node.js version affects only the machine that builds your Zimlet, not how the Zimlet runs in the Modern UI. See xref:getting-started/prerequisites.adoc[Prerequisites] for the technologies that you need.
+*What changed:* Earlier releases of the Zimlet CLI required Node.js 18.20 and npm 6. The Zimlet CLI now requires Node.js 24.18.0 or a later 24 release, and npm 11. Node.js 24 includes npm 11. The Node.js version affects only the machine that builds your Zimlet, not how the Zimlet runs in the Modern UI. See xref:getting-started/prerequisites.adoc[Prerequisites] for the technologies that you need.
 
-[[node-js-update-steps]]*Action required:* Move the project to Node.js 24 and `zimlet` 20.0.0, then build it.
+[[node-js-update-steps]]*Action required:* Move the project to Node.js 24 and Zimlet CLI 20.0.0, then build it.
 
 . Check the versions on your machine:
 +
@@ -120,12 +130,12 @@ The build prints `Compiled successfully!`.
 [#build-tool-updates]
 == Build tool updates
 
-These changes affect how the `zimlet` tool builds and lints a Zimlet. Each entry explains the change, says what you must do, then lists the errors that it can cause.
+These changes affect how the Zimlet CLI builds and lints a Zimlet.
 
 [#zimlet-config-loading]
 === Loading of zimlet.config.js
 
-*What changed:* The tool now loads `zimlet.config.js` with Node.js and no longer through Babel. The file can use `module.exports` or `export default`. See xref:reference/files/zimlet-config.adoc[zimlet.config.js] for what the file can change.
+*What changed:* The Zimlet CLI now loads `zimlet.config.js` with Node.js and no longer through Babel. The file can use `module.exports` or `export default`. See xref:reference/files/zimlet-config.adoc[zimlet.config.js] for what the file can change.
 
 *Action required:* Check `zimlet.config.js`:
 
@@ -134,15 +144,15 @@ These changes affect how the `zimlet` tool builds and lints a Zimlet. Each entry
 [[error-config-await]]*Related error:* `zimlet build` prints `Error executing transformer at` the path of the file, and then `Compiled successfully!`. The error names `ERR_REQUIRE_ASYNC_MODULE`. The build continues without the changes of the file.
 * Export a function, as `export default function configure(config, env) {}` does.
 +
-[[error-config-export]]*Related error:* `zimlet build` prints no error, but the changes of `zimlet.config.js` have no effect. The tool ignores any other export without a message.
+[[error-config-export]]*Related error:* `zimlet build` prints no error, but the changes of `zimlet.config.js` have no effect. The Zimlet CLI ignores any other export without a message.
 * If you build on Node.js 18, switch to Node.js 24, as the <<node-js-update-steps,update steps>> describe, and build again.
 +
-[[error-config-node18]]*Related error:* `zimlet build` prints `Error executing transformer at` the path of `zimlet.config.js`, then `SyntaxError: Cannot use import statement outside a module` and, after that, `Compiled successfully!`. The tool prints the error and builds without applying the file.
+[[error-config-node18]]*Related error:* `zimlet build` prints `Error executing transformer at` the path of `zimlet.config.js`, then `SyntaxError: Cannot use import statement outside a module` and, after that, `Compiled successfully!`. The Zimlet CLI prints the error and builds without applying the file.
 
 [#babel-to-esbuild]
 === Babel replaced by esbuild
 
-*What changed:* The tool now compiles JavaScript and JSX with esbuild and no longer includes Babel. Class properties, legacy decorators, `export * as name from` and dynamic `import()` still work. Syntax that only a Babel plugin understood does not. The common case is `export Foo from './foo'`.
+*What changed:* The Zimlet CLI now compiles JavaScript and JSX with esbuild and no longer includes Babel. Class properties, legacy decorators, `export * as name from` and dynamic `import()` still work. Syntax that only a Babel plugin understood does not. The common case is `export Foo from './foo'`.
 
 *Action required:* If a file uses `export Foo from './foo'`, write the default export in the standard form:
 
@@ -165,7 +175,7 @@ export { default as Foo } from './foo';
 [#raw-loader-removed]
 === raw-loader removed
 
-*What changed:* The tool no longer includes `raw-loader`, which some `zimlet.config.js` files used to import a file as text. A project that still names it in a rule must replace it, as the fix below describes.
+*What changed:* The Zimlet CLI no longer includes `raw-loader`, which some `zimlet.config.js` files used to import a file as text. A project that still names it in a rule must replace it, as the fix below describes.
 
 *Action required:* If a rule in `zimlet.config.js` names `raw-loader`, replace `loader: 'raw-loader'` in the rule with the webpack asset module `type: 'asset/source'`. The import then gives the text of the file:
 
@@ -179,7 +189,7 @@ config.module.rules.push({ test: /\.csv$/, type: 'asset/source' });
 [#eslint-9]
 === ESLint 9 and @zimbra/eslint-config 3
 
-*What changed:* Version 3 of the `@zimbra/eslint-config` package needs ESLint 9 and, like the `zimlet` tool, Node.js 24.18.0 and npm 11.16. ESLint 9 reads only a flat configuration file, `eslint.config.mjs`. It does not read `.eslintrc` files.
+*What changed:* Version 3 of the `@zimbra/eslint-config` package needs ESLint 9 and, like the Zimlet CLI, Node.js 24.18.0 and npm 11.16. ESLint 9 reads only a flat configuration file, `eslint.config.mjs`. It does not read `.eslintrc` files.
 
 *Action required:* If your project has only an `.eslintrc` file, add `eslint.config.mjs` and delete the `.eslintrc` file. See xref:run-package-deploy/lint-your-code.adoc#add-lint-setup[Add the lint setup to your project].
 
@@ -188,12 +198,12 @@ config.module.rules.push({ test: /\.csv$/, type: 'asset/source' });
 [#shared-library-changes]
 == Shared library updates
 
-The Modern UI shares libraries and helpers with each Zimlet, so a Zimlet does not bundle its own copy. See xref:fundamentals/shared-libraries.adoc[Shared libraries]. These changes rename or remove shared names. Each entry explains the change, says what you must do, then lists the errors that it can cause.
+The Modern UI shares libraries and helpers with each Zimlet, so a Zimlet does not bundle its own copy. See xref:fundamentals/shared-libraries.adoc[Shared libraries]. These changes rename or remove shared names.
 
 [#preact-i18n]
 === preact-i18n replaced by @zimbra/preact-i18n
 
-*What changed:* The Modern UI shares the localization library as `@zimbra/preact-i18n`. The names are the same: xref:reference/shims/localization.adoc#text[`Text`], xref:reference/shims/localization.adoc#markup-text[`MarkupText`], xref:reference/shims/localization.adoc#localizer[`Localizer`], xref:reference/shims/localization.adoc#intl-context[`IntlContext`], xref:reference/shims/localization.adoc#intl-provider[`IntlProvider`], `intl`, xref:reference/shims/localization.adoc#translate[`translate`], xref:reference/shims/localization.adoc#use-text[`useText`] and xref:reference/shims/localization.adoc#with-text[`withText`]. `unsafeHtml` is added in `zimlet` 20.0.0. See xref:go-deeper/localization.adoc[Localization].
+*What changed:* The Modern UI shares the localization library as `@zimbra/preact-i18n`. The names are the same: xref:reference/shims/localization.adoc#text[`Text`], xref:reference/shims/localization.adoc#markup-text[`MarkupText`], xref:reference/shims/localization.adoc#localizer[`Localizer`], xref:reference/shims/localization.adoc#intl-context[`IntlContext`], xref:reference/shims/localization.adoc#intl-provider[`IntlProvider`], `intl`, xref:reference/shims/localization.adoc#translate[`translate`], xref:reference/shims/localization.adoc#use-text[`useText`] and xref:reference/shims/localization.adoc#with-text[`withText`]. `unsafeHtml` is added in Zimlet CLI 20.0.0. See xref:go-deeper/localization.adoc[Localization].
 
 *Action required:* If a file still imports `preact-i18n`:
 
@@ -211,7 +221,7 @@ import { Text, useText } from '@zimbra/preact-i18n';
 [#recompose-removed]
 === recompose removed
 
-*What changed:* The tool no longer shares `recompose`. Three helpers keep working under the same names, from `@zimbra-client/util`: xref:reference/shims/hocs/composition.adoc#with-props[`withProps`], `branch` and xref:reference/shims/utilities/browser-and-app.adoc#get-context[`getContext`]. The tool shares no other helper of the library.
+*What changed:* The Zimlet CLI no longer shares `recompose`. Three helpers keep working under the same names, from `@zimbra-client/util`: xref:reference/shims/hocs/composition.adoc#with-props[`withProps`], `branch` and xref:reference/shims/utilities/browser-and-app.adoc#get-context[`getContext`]. The Zimlet CLI shares no other helper of the library.
 
 *Action required:* If a file imports from `recompose`:
 
@@ -231,7 +241,10 @@ import { branch, withProps } from '@zimbra-client/util';
 [#pwa-install-removed]
 === preact-pwa-install replaced by @zimbra-client/pwa-utils
 
-*What changed:* The tool no longer shares `preact-pwa-install`. The Modern UI shares `@zimbra-client/pwa-utils` instead. `isStandalone()` returns `true` when the Modern UI already runs as an installed app. `awaitInstallPrompt(onPrompt)` waits for the browser to offer the install dialog. It calls `onPrompt` with a function that opens the dialog, and returns a function that stops the waiting.
+*What changed:* The Zimlet CLI no longer shares `preact-pwa-install`. The Modern UI shares `@zimbra-client/pwa-utils` instead. It has two functions:
+
+* `isStandalone()` returns `true` when the Modern UI already runs as an installed app.
+* `awaitInstallPrompt(onPrompt)` waits until the browser offers to install the app. Then it calls `onPrompt` with a function that opens the install dialog. `awaitInstallPrompt` also returns a function that you call to stop waiting.
 
 When the browser offers the install dialog, a notification with an *Install* button appears:
 
@@ -248,7 +261,7 @@ include::example$breaking-changes/install-prompt.js[]
 [#context-provider-removed]
 === preact-context-provider removed
 
-*What changed:* The tool no longer shares `preact-context-provider`, and the Modern UI no longer uses legacy context. The `provide` function has no replacement. Pass the values as props when you register the handler.
+*What changed:* The Zimlet CLI no longer shares `preact-context-provider`, and the Modern UI no longer uses legacy context. The `provide` function has no replacement. Pass the values as props when you register the handler.
 
 *Action required:* If a file imports `provide` from `preact-context-provider`:
 
@@ -291,7 +304,7 @@ const { removeSlot } = context.store.zimletRedux.actions.zimlets;
 [#modern-ui-behaviour-updates]
 == Modern UI behaviour updates
 
-These changes come from Modern UI 5.0.0, which pairs with `zimlet` 20.0.0, and none of them comes from the Node.js upgrade. Each entry explains the change, says what you must do, then lists the errors that it can cause.
+These changes come from Modern UI 5.0.0, which pairs with Zimlet CLI 20.0.0, and none of them comes from the Node.js upgrade.
 
 [#version-range-excluded]
 === Zimlet left out of Modern UI 5.0.0
@@ -368,7 +381,7 @@ import { StarIcon } from 'lucide-preact';
 [#content-security-policy-upgrade]
 == Content Security Policy enforcement
 
-This applies to Zimbra 10.1.23 and later. From version 20.0.0, the `zimlet` tool exposes `getCspNonce`, which one fix below needs.
+This applies to Zimbra 10.1.23 and later. From version 20.0.0, the Zimlet CLI exposes `getCspNonce`, which one fix below needs.
 
 The Modern UI runs under a Content Security Policy (CSP). A CSP is a set of rules that the server sends with the page. It says where scripts, styles, images, frames and network requests may come from, and the browser blocks everything else. The server sends the policy for the Modern UI and enforces it by default. A new random value, the nonce, goes into every page that the Modern UI loads. Your Zimlet runs in that page, so a Zimlet that worked before can fail after the server starts to enforce the policy.
 
