@@ -21,16 +21,16 @@ You learn how to:
 [#choose-the-slots]
 == Choose the slots
 
-The button must be in the dialog where the user chooses where to save, and it must know which attachments to save. The dialog has one slot for a single attachment and one for several, and each slot passes its own prop. The example fills both, so that the destination is offered every time.
+The button must be in the dialog where the user chooses where to save, and it must know which attachments to save. The dialog has one slot for a single attachment and one for several, and each slot passes its own prop. The example fills both, so that the destination is offered every time. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots
 
 xref:reference/slots/mail/attachments.adoc#attachment-single-action[`slot::attachment-single-action`]::
-The *Save file to* dialog for one attachment. It opens from the download button of a tile, or from the button above a list that has one attachment. The slot passes `attachment`. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The *Save file to* dialog for one attachment. It opens from the download button of a tile, or from the button above a list that has one attachment. The slot passes `attachment`.
 
 xref:reference/slots/mail/attachments.adoc#attachment-multi-action[`slot::attachment-multi-action`]::
-The same dialog for several attachments, which opens from the button above a list that has more than one. The slot passes `attachments`, an array. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The same dialog for several attachments, which opens from the button above a list that has more than one. The slot passes `attachments`, an array.
 
 Both slots also pass `buttonClass`, `divClass`, `iconClass` and `closeModal`. A handler for either slot changes how saving works for every user. See xref:reference/slots/mail/attachments.adoc#saving-an-attachment[Saving an attachment].
 

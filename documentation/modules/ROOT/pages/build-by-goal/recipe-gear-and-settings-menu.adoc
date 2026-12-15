@@ -17,12 +17,10 @@ This recipe adds help desk entries to two menus of the xref:reference/glossary.a
 [#choose-the-slot]
 == Choose the slot
 
-Users look for an item next to the entries it relates to. The example therefore fills three of the four slots for the *Settings and more* menu and the account menu.
+Users look for an item next to the entries it relates to. The example therefore fills three of the four slots for the *Settings and more* menu and the account menu. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots
-
-Look up each slot in the xref:reference/slots.adoc[extension point index].
 
 xref:reference/slots/app-shell/header-menus.adoc#settings-dropdown-item-end[`slot::settings-dropdown-item-end`]::
 The *Settings and more* menu, in the first group, after *Help*. The example uses it for the *Help desk* link, because users look for it next to *Help*. Choose it for a link or an action that users need as often as *Help*.

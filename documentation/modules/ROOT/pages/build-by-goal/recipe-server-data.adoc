@@ -2,6 +2,16 @@
 
 This recipe builds a xref:reference/glossary.adoc#zimlet[Zimlet] that reads, creates and removes data on the Zimbra server. The example adds a *Partners* tab to the Contacts xref:reference/glossary.adoc#vertical[vertical]. The tab lists the email addresses of your partner companies and lets the user add and remove them. The Zimlet keeps each address as a contact in an address book of its own. Use it when your Zimlet owns a list of records that the xref:reference/glossary.adoc#modern-ui[Modern UI] has no screen or xref:go-deeper/server-data/data-hooks.adoc[data hook] for.
 
+[NOTE]
+====
+This recipe works with data that Zimbra already stores, such as contacts. Two other examples manage data that belongs to your Zimlet, each in its own way:
+
+* The xref:go-deeper/server-data/zimlet-configuration.adoc#declare[announcement example] of Zimlet configuration keeps a setting that an administrator manages on the server and that users can change in Settings. The administrator writes the announcement, and each user can hide it.
+* The xref:go-deeper/server-data/metadata.adoc#read-and-write[note example] of Mailbox metadata keeps state that only your code manages. It saves a note from the sidebar footer with the mailbox of the user, so the note follows the user to every browser.
+
+To compare every way to work with server data, see xref:go-deeper/server-data.adoc[Server data].
+====
+
 [#what-you-will-learn]
 == What you will learn
 

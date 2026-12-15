@@ -21,13 +21,13 @@ You learn how to:
 [#choose-the-slot]
 == Choose the slot
 
-The two options act on the message as a whole and are a choice that the user makes now and then. They belong in a menu and not in the editor toolbar. The example therefore fills the slot that adds to the options menu of the composer.
+The two options act on the message as a whole and are a choice that the user makes now and then. They belong in a menu and not in the editor toolbar. The example therefore fills the slot that adds to the options menu of the composer. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slot]
 === The slot
 
 xref:reference/slots/composer/mail-composer.adoc#compose-sender-options-menu[`slot::compose-sender-options-menu`]::
-The menu at the right end of the header of the composer, opened with the three dots. It comes below the built-in options such as *High priority* and *Plain text*. On a narrow window the same menu is in the toolbar of the xref:reference/glossary.adoc#modern-ui[Modern UI]. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The menu at the right end of the header of the composer, opened with the three dots. It comes below the built-in options such as *High priority* and *Plain text*. On a narrow window the same menu is in the toolbar of the xref:reference/glossary.adoc#modern-ui[Modern UI].
 
 [#other-slots]
 === Other slots

@@ -19,7 +19,7 @@ You learn how to:
 [#choose-the-data-hook]
 == Choose the data hook
 
-A message processor is a function that the Modern UI calls with the content that it is about to show. You register it for a data hook whose registration name starts with `messageProcessors:`, and the rest of the name says which content it changes. Choose the data hook by where the change must appear. The example changes the body of a message in the viewer, so it uses `messageProcessors:emailProcessor`.
+A message processor is a function that the Modern UI calls with the content that it is about to show. You register it for a data hook whose registration name starts with `messageProcessors:`, and the rest of the name says which content it changes. Choose the data hook by where the change must appear. The example changes the body of a message in the viewer, so it uses `messageProcessors:emailProcessor`. To find a different data hook, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-data-hook]
 === The data hook

@@ -18,7 +18,7 @@ This recipe adds an *Export as .ics file* item to the menus of a calendar event 
 [#choose-the-slot]
 == Choose the slot
 
-The item must be in the menu that opens when the user right-clicks an event, and in the menu of an event that is open. The example therefore fills the two slots of the event menus with the same item.
+The item must be in the menu that opens when the user right-clicks an event, and in the menu of an event that is open. The example therefore fills the two slots of the event menus with the same item. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots
@@ -28,8 +28,6 @@ The context menu of an event, which opens when the user right-clicks an event in
 
 xref:reference/slots/calendar/events-and-appointments.adoc#action-menu-event-more[`slot::action-menu-event-more`]::
 The *More Options* menu with three dots, in the toolbar above an open event. The item comes at the end of the first group, after *Show Original*. The toolbar has this menu in the desktop layout only.
-
-Look up the slots in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots

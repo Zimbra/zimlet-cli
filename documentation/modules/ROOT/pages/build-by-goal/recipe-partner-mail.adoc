@@ -21,16 +21,16 @@ You learn how to:
 [#choose-the-slots]
 == Choose the slots
 
-The badge must sit beside the sender in the row, and the shortcuts belong with the folders of the user. The example therefore fills the slot of the sender names and the slot for a group of the folder list.
+The badge must sit beside the sender in the row, and the shortcuts belong with the folders of the user. The example therefore fills the slot of the sender names and the slot for a group of the folder list. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots
 
 xref:reference/slots/mail/mail-list-and-sidebar.adoc#mail-sender[`slot::mail-sender`]::
-The sender names in every row of the message list, on every window width and in search results. The slot shows what the handlers return in place of the names, and shows the names when no handler returns a value. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The sender names in every row of the message list, on every window width and in search results. The slot shows what the handlers return in place of the names, and shows the names when no handler returns a value.
 
 xref:reference/slots/app-shell/folder-list.adoc#folder-group[`slot::folder-group`]::
-The folder list of Mail, Calendar, Contacts and Briefcase. In Mail it sits below the *Folders* group and before the shared folders, the saved searches and the tags. The slot passes nothing to the handler. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The folder list of Mail, Calendar, Contacts and Briefcase. In Mail it sits below the *Folders* group and before the shared folders, the saved searches and the tags. The slot passes nothing to the handler.
 
 [#other-slots]
 === Other slots

@@ -27,6 +27,24 @@ You register every handler with `plugins.register`, under a registration name. T
 
 The xref:reference/slots.adoc[extension point index] lists both kinds. <<slots>> and <<data-hooks>> describe each kind in detail.
 
+[#choose-an-extension-point]
+== Choose an extension point
+
+The extension point decides where your feature appears or which part of the Modern UI it changes. It also decides what your handler receives and returns. Choose it before you write code.
+
+. Decide which kind of extension point your feature needs:
+** If your feature needs a place on a screen, such as a menu or the area above a message, use a <<slots,slot>>.
+** If your feature gives the Modern UI data, such as a section of the Settings dialog or changed message text, use a <<data-hooks,data hook>>.
+. Find the extension point:
+** If you need a slot, open the screen in the running Modern UI and show the slot names. xref:run-package-deploy/run-and-debug.adoc#debug-slots[Show every slot in the page] describes how. Pick the slot at the place where your feature should appear.
+** If you need a data hook, or the screen shows no slot at that place, look in the xref:reference/slots.adoc[extension point index]. A data hook has no label, and some slots show none, such as a route. The index groups the extension points by area and screen.
+. Read the entry of the extension point in the index. It says where the extension point appears, who sees it, and what your handler receives and returns.
+** If the entry matches your feature, choose it.
+** If it does not, go back to step 2 and check the next candidate.
+. Copy the registration name from the registration code of the entry. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
+
+To start from a goal, see xref:build-by-goal.adoc#choose-a-recipe[Choose a recipe]. Each recipe names the extension points that it uses.
+
 [#register-a-handler]
 == Register a handler
 
@@ -205,18 +223,6 @@ A data hook adds these rules to the general ones:
 The xref:reference/slots/settings.adoc#settings[`settings`] data hook adds a section to the Settings dialog. You register an object that describes the section, and the Modern UI reads it each time a Zimlet registers or removes a `settings` handler. Follow xref:build-by-goal/recipe-settings.adoc[Add a settings] to build one.
 
 The data hooks xref:reference/slots/content-processors.adoc[`messageProcessors:<kind>`] change the content of a message or a calendar event as the Modern UI prepares it. The handler returns a processor, and the Modern UI applies it. Follow xref:build-by-goal/recipe-message-processing.adoc[Transform messages] to build one.
-
-[#choose-an-extension-point]
-== Choose an extension point
-
-The extension point decides where your feature appears or which part of the Modern UI it changes. It also decides what your handler receives and returns. Choose it before you write code.
-
-. Decide what your feature needs. If it needs a place on a screen, such as a menu or the area above a message, use a <<slots,slot>>. If it must give the Modern UI data, such as a section of the Settings dialog or changed message text, use a <<data-hooks,data hook>>.
-. Find the extension points that fit. For a slot, open the screen in the running Modern UI and show the slot names, as xref:run-package-deploy/run-and-debug.adoc#debug-slots[Show every slot in the page] describes. A data hook has no label, and some slots show none. Look these up in the xref:reference/slots.adoc[extension point index], which groups the extension points by area and screen. If you know a name, use xref:reference/slots/all-slots.adoc[All extension points A to Z].
-. Read the entry of each candidate in the index. It says where the extension point appears and who sees it, and what your handler receives and returns. Choose the one that matches your feature.
-. Copy the registration name from the registration code of the entry. The Modern UI does not check registration names, so a misspelled name adds nothing and shows no error.
-
-To start from a goal, see xref:build-by-goal.adoc#choose-a-recipe[Choose a recipe]. Each recipe names the extension points that it uses.
 
 [#next-step]
 == Next step

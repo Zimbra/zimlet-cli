@@ -19,12 +19,10 @@ You learn how to:
 [#choose-the-slot]
 == Choose the slot
 
-The use case needs two places in the search bar: a button that the user presses, and the field that replaces the Modern UI field. The example therefore fills two slots of the search bar.
+The use case needs two places in the search bar: a button that the user presses, and the field that replaces the Modern UI field. The example therefore fills two slots of the search bar. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots
-
-Look up each slot in the xref:reference/slots.adoc[extension point index].
 
 xref:reference/slots/app-shell/search.adoc#web-search-toggle[`slot::web-search-toggle`]::
 The search bar, before the search field. The example uses it for the button, because a control that changes the field belongs next to the field. It passes three props. `viewLabel` is a label for the area that is open. `showAdvanced` is `true` while the advanced search panel is open. `isMobile` is `true` in the layout for small screens. The example reads `showAdvanced` and `isMobile`.

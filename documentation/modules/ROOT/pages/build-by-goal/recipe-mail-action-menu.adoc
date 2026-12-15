@@ -19,13 +19,13 @@ This recipe adds a *Follow up* item to the menus of a message in the xref:refere
 [#choose-the-slot]
 == Choose the slot
 
-*Follow up* must be in every menu of a message. The example therefore fills the slot `action-menu-mail-more`, which three menus show.
+*Follow up* must be in every menu of a message. The example therefore fills the slot `action-menu-mail-more`, which three menus show. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slot]
 === The slot
 
 xref:reference/slots/mail/mail-menus-and-actions.adoc#action-menu-mail-more[`slot::action-menu-mail-more`]::
-The *More* menu of an open message, the *More Options* menu in the toolbar, and the right-click menu of a message. The item comes after the built-in items of its group. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The *More* menu of an open message, the *More Options* menu in the toolbar, and the right-click menu of a message. The item comes after the built-in items of its group.
 
 [#other-slots]
 === Other slots

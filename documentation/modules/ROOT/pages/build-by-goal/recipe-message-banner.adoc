@@ -21,13 +21,13 @@ You learn how to:
 [#choose-the-slot]
 == Choose the slot
 
-The banner must be in view when the user starts to read, and it concerns one message. The example therefore fills the slot that sits directly above the text of a message.
+The banner must be in view when the user starts to read, and it concerns one message. The example therefore fills the slot that sits directly above the text of a message. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slot]
 === The slot
 
 xref:reference/slots/mail/message-viewer.adoc#message-body-top[`slot::message-body-top`]::
-The message viewer, directly above the text of the message. It shows after the banners of the Modern UI itself, such as the one for blocked images. Every Zimlet that fills the slot adds its content there, one below the other. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The message viewer, directly above the text of the message. It shows after the banners of the Modern UI itself, such as the one for blocked images. Every Zimlet that fills the slot adds its content there, one below the other.
 
 [#other-slots]
 === Other slots
