@@ -19,7 +19,7 @@ This recipe adds a *Check before sharing* action for the files that the user sel
 [#choose-the-slot]
 == Choose the slot
 
-Three slots add an action for the selected files. Choose the slot by where the user looks for the action. The example offers one action in the context menu of a file and in the toolbar, so it fills two of them. Look up each slot in the xref:reference/slots.adoc[extension point index].
+Three slots add an action for the selected files. Choose the slot by where the user looks for the action. The example offers one action in the context menu of a file and in the toolbar, so it fills two of them. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots

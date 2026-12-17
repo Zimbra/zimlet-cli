@@ -20,7 +20,7 @@ This recipe keeps a personal VIP list. A star appears next to every VIP address 
 [#choose-the-slot]
 == Choose the slot
 
-The mark must show next to an address and in the cards that show it. Four slots belong to an address, and the example fills three of them.
+The mark must show next to an address and in the cards that show it. Four slots belong to an address, and the example fills three of them. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots
@@ -33,8 +33,6 @@ In the details of a contact in Contacts, below the phone numbers. It shows when 
 
 xref:reference/slots/composer/editor-and-addresses.adoc#address-pill[`slot::address-pill`]::
 In front of the name of an address in the sender and recipient lines of an open message and of an event invitation. It is also inside the pills of the composer.
-
-Look up each slot in the xref:reference/slots.adoc[extension point index].
 
 [#other-slots]
 === Other slots

@@ -6,7 +6,7 @@ Go deeper covers the options and details of one feature area on each page. Use i
 == Feature areas
 
 xref:go-deeper/server-data.adoc[Server data]::
-Read the data that Zimbra stores, or keep values of your own on the server. It covers data hooks, the batch client, `fetch`, the Zimlet configuration and mailbox metadata.
+Read the data that Zimbra stores, or keep values of your own on the server. It covers data hooks, the batch client, `fetch`, the Zimlet configuration and mailbox metadata. It also says when a Zimlet needs a server extension.
 
 xref:go-deeper/redux.adoc[Shared state with Redux]::
 Add state of your own to the Redux store, so that handlers can share a value.

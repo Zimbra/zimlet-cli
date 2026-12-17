@@ -60,7 +60,21 @@ Find the Modern UI version of your server and write it down. Follow xref:getting
 [#sideloader]
 == Install and enable the sideloader
 
-The xref:run-package-deploy/run-and-debug.adoc#load-with-the-sideloader[sideloader] is a Zimlet that loads the Zimlet running on your machine into the Modern UI. Check whether it is already available to your account:
+Use the xref:run-package-deploy/run-and-debug.adoc#load-with-the-sideloader[sideloader] to load a Zimlet running on your machine into the Modern UI. The sideloader must be installed on the Zimbra server and enabled for your account. If it is not installed, install the package as root on the server. On Ubuntu, run:
+
+[source,sh]
+----
+apt-get install zimbra-zimlet-sideloader
+----
+
+On RHEL, run:
+
+[source,sh]
+----
+yum install zimbra-zimlet-sideloader
+----
+
+The package deploys the sideloader when the mailbox service is running. Check whether it is available to your account:
 
 . Sign in to the Modern UI with the account you develop with.
 . In the main navigation, choose *Integrations*.
@@ -71,7 +85,7 @@ The tab shows a form to load a Zimlet. If it opens, the sideloader is ready. You
 .The Zimlets Sideloader tab in the Modern UI
 image::setup-environment-sideloader.png["The Zimlets Sideloader tab next to the Integrations tab. It shows a Zimlet name field, a URL field that holds https://localhost:8081/index.js, a Load Zimlet button and an empty table of loaded Zimlets"]
 
-If *Integrations* or the *Zimlets Sideloader* tab is missing, the sideloader is not deployed or not enabled for your account. Ask an administrator to deploy it for your account, or do it yourself if you have access to the server. The steps are in xref:run-package-deploy/deploy.adoc[Deploy]. Then reload the Modern UI and repeat the check.
+If you cannot install server packages, ask an administrator to install the sideloader. If *Integrations* or the *Zimlets Sideloader* tab is missing, ask an administrator to deploy or enable it for your account. See xref:run-package-deploy/deploy.adoc[Deploy]. Then reload the Modern UI and repeat the check.
 
 WARNING: The xref:reference/glossary.adoc#csp[Content Security Policy] of the server can block the address of your development server, such as `+https://localhost:8081/index.js+`. The sideloader then cannot load your Zimlet. An administrator must allow the address on a development server. See <<allow-csp,Allow your development server in the Content Security Policy>>.
 

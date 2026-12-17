@@ -4,7 +4,7 @@ This tutorial takes you from an empty folder to a working Zimlet. You create it 
 
 == Before you start
 
-Complete the ready check in xref:getting-started/setup-environment.adoc#ready-check[Set up your machine]. You need Node.js 24, the Zimlet CLI and the xref:run-package-deploy/run-and-debug.adoc#load-with-the-sideloader[sideloader] on your Zimbra server. Run the commands in a folder where you keep your projects.
+Follow xref:getting-started/setup-environment.adoc[Set up your machine] and complete its ready check. You need Node.js 24, the Zimlet CLI and the xref:run-package-deploy/run-and-debug.adoc#load-with-the-sideloader[sideloader] on your Zimbra server. Run the commands in a folder where you keep your projects.
 
 [#create-from-template]
 == Create a Zimlet from the template

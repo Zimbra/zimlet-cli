@@ -26,7 +26,7 @@ The feature must start when the app has loaded and belong to no screen. The slot
 === The slot
 
 xref:reference/slots/app-shell/app-frame.adoc#app[`slot::app`]::
-Rendered once for the whole Modern UI, with no place of its own. A component that you register for it stays active while the user moves between Mail, Calendar, Contacts and Briefcase. Look up the slot in the xref:reference/slots.adoc[extension point index].
+Rendered once for the whole Modern UI, with no place of its own. A component that you register for it stays active while the user moves between Mail, Calendar, Contacts and Briefcase.
 
 [#other-slots]
 === Other slots

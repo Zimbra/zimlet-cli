@@ -43,7 +43,7 @@ The user expects to see a change that your Zimlet makes to data that the xref:re
 Both ways keep the value on the server, so it follows the user to every browser and device. Choose by who sets the value.
 
 xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration]::
-Let an administrator set a default on the server with `config_template.xml`, and let each user save their own value in the Settings dialog. Choose it for a setting.
+Let an administrator manage the value on the server with xref:reference/files/config-template.adoc[`config_template.xml`], and let each user save their own value in the Settings dialog. Choose it for a setting.
 
 xref:go-deeper/server-data/metadata.adoc[Mailbox metadata]::
 Store a small value for one user, such as a note or a flag that a tip was dismissed. Choose it for state that your code manages, with no Settings section and no administrator default.
@@ -53,8 +53,15 @@ Store a small value for one user, such as a note or a flag that a tip was dismis
 
 Go with this preference. Ask who sets the value, and take the first method that fits.
 
-. *Zimlet configuration.* Use it when an administrator should be able to set a default, or when users change the value in the Settings dialog. The value belongs to your Zimlet by name, and your code reads it with the account data. See xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration].
+. *Zimlet configuration.* Use it when an administrator should manage the value on the server, or when users change the value in the Settings dialog. The value belongs to your Zimlet by name, and your code reads it with the account data. See xref:go-deeper/server-data/zimlet-configuration.adoc[Zimlet configuration].
 . *Mailbox metadata.* Use it for state that only your code manages, such as a note or a flag that a tip was dismissed. It has no Settings section and no administrator default. Your code reads and writes it with the batch client. See xref:go-deeper/server-data/metadata.adoc[Mailbox metadata].
+
+[#server-extensions]
+== When the server needs an extension
+
+A Zimlet is JavaScript that runs in the browser. It cannot add logic to the server. Some Zimlets need that logic, for example an endpoint of their own or a task that must run on the server. For these, an administrator deploys a xref:reference/glossary.adoc#server-extension[server extension], a Java package that is built and deployed separately from the Zimlet.
+
+The Zimlet then calls the extension. Use xref:go-deeper/server-data/fetch.adoc#other-endpoints[`fetch`] for an HTTP endpoint of the extension, or the xref:go-deeper/server-data/batch-client.adoc[batch client] for a Zimbra request that the extension registers. To write and deploy an extension, follow the https://github.com/Zimbra/zm-extension-guide[Zimbra back-end extensions guide^].
 
 [#state-in-the-browser]
 == State in the browser

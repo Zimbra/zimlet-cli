@@ -6,12 +6,12 @@ A Zimlet takes its values from two places. An administrator sets defaults on the
 == Choose where a value lives
 
 Administrator default::
-One value for every user of the server. An administrator changes it without a new build, and you declare it in `config_template.xml`.
+One value for every user of the server. An administrator changes it without a new build, as <<change,Change an administrator default>> describes. You declare it in xref:reference/files/config-template.adoc[`config_template.xml`].
 
 User value::
 One value for each account. The user changes it in the Settings dialog of the xref:reference/glossary.adoc#modern-ui[Modern UI]. The value is the same in every browser where the user signs in.
 
-Use Zimlet configuration for a setting that an administrator can give a default or that users edit in Settings. Your code reads the value with the account data, and it belongs to your Zimlet by name. For state that only your code manages, see xref:go-deeper/server-data.adoc#when-to-store-which[When to use which method].
+Use Zimlet configuration for a setting that an administrator manages on the server or that users edit in Settings. An administrator changes the default as <<change,Change an administrator default>> describes. Your code reads the value with the account data, and it belongs to your Zimlet by name. For state that only your code manages, see xref:go-deeper/server-data.adoc#when-to-store-which[When to use which method].
 
 The example is an announcement. The administrator writes the text, and each user can choose to hide announcements.
 

@@ -262,7 +262,7 @@ Classic hooks: `sendRequest`, and `AjxRpc.invoke` with an address that starts wi
 Run code on the server with the Zimlet::
 A Classic Zimlet bundles JSP files, and sometimes a JAR file with Java classes, and requests a JSP file from its own code.
 +
-In the Modern UI, write a Zimbra server extension and deploy it on the server on its own. Call an HTTP endpoint of the extension with `fetch`, and a Zimbra request that the extension registers with `zimbraBatchClient`. See xref:go-deeper/server-data/fetch.adoc#other-endpoints[Other endpoints] and xref:go-deeper/server-data/batch-client.adoc[Batch client].
+In the Modern UI, write a Zimbra server extension and deploy it on the server on its own. See xref:go-deeper/server-data.adoc#server-extensions[When the server needs an extension]. Call an HTTP endpoint of the extension with `fetch`, and a Zimbra request that the extension registers with `zimbraBatchClient`. See xref:go-deeper/server-data/fetch.adoc#other-endpoints[Other endpoints] and xref:go-deeper/server-data/batch-client.adoc[Batch client].
 +
 Classic hooks: JSP files that the Zimlet loads with `getResource`.
 

@@ -18,13 +18,13 @@ This recipe adds an *Add meeting link* control to the form in which a user creat
 [#choose-the-slot]
 == Choose the slot
 
-The control adds a video call link to an event. The example fills the slot `calendar-appointment-edit-video-call`, which holds the meeting platform of the event.
+The control adds a video call link to an event. The example fills the slot `calendar-appointment-edit-video-call`, which holds the meeting platform of the event. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slot]
 === The slot
 
 xref:reference/slots/calendar/events-and-appointments.adoc#calendar-appointment-edit-video-call[`slot::calendar-appointment-edit-video-call`]::
-The row below the *Location* field. It appears in two places: the full appointment editor, and the quick add form that opens when the user selects a time in the calendar. The Modern UI shows the row only while a Zimlet has registered a handler for the slot. When several Zimlets register one, the row shows the content of each. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The row below the *Location* field. It appears in two places: the full appointment editor, and the quick add form that opens when the user selects a time in the calendar. The Modern UI shows the row only while a Zimlet has registered a handler for the slot. When several Zimlets register one, the row shows the content of each.
 
 [#other-slots]
 === Other slots

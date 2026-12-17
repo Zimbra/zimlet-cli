@@ -20,13 +20,13 @@ You learn how to:
 [#choose-the-slot]
 == Choose the slot
 
-The clock must stay in view while the user moves between screens. The slot `rightside-zimlet-slot` does this, so the example uses it.
+The clock must stay in view while the user moves between screens. The slot `rightside-zimlet-slot` does this, so the example uses it. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slot]
 === The slot
 
 xref:reference/slots/app-shell/app-frame.adoc#rightside-zimlet-slot[`slot::rightside-zimlet-slot`]::
-A panel at the right of Mail, Calendar, Contacts and Briefcase. It belongs to the desktop layout. Other Zimlets, such as a chat Zimlet, can fill the same panel, so give your block its own border or spacing. Look up the slot in the xref:reference/slots.adoc[extension point index].
+A panel at the right of Mail, Calendar, Contacts and Briefcase. It belongs to the desktop layout. Other Zimlets, such as a chat Zimlet, can fill the same panel, so give your block its own border or spacing.
 
 [#other-slots]
 === Other slots

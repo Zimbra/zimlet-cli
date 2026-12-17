@@ -20,7 +20,7 @@ You learn how to:
 [#choose-the-slots]
 == Choose the slots
 
-A policy has two parts. Some built-in items must go, and users must read why. The Modern UI has a slot for each item that a Zimlet may hide, and boxes at the edge of the screen for a notice. The example fills two hide slots and one box.
+A policy has two parts. Some built-in items must go, and users must read why. The Modern UI has a slot for each item that a Zimlet may hide, and boxes at the edge of the screen for a notice. The example fills two hide slots and one box. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots

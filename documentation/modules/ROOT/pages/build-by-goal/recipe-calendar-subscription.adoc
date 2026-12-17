@@ -23,13 +23,13 @@ You learn how to:
 [#choose-the-slots]
 == Choose the slots
 
-The Modern UI has no calendar subscription of its own, and it draws no group for a calendar that has the address of a feed. A flow therefore needs an item that starts it, a dialog that creates the calendar and a place where the calendar shows. The example fills one slot for each.
+The Modern UI has no calendar subscription of its own, and it draws no group for a calendar that has the address of a feed. A flow therefore needs an item that starts it, a dialog that creates the calendar and a place where the calendar shows. The example fills one slot for each. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [#the-slots]
 === The slots
 
 xref:reference/slots/calendar/calendar-view.adoc#calendar-subscription-menu[`slot::calendar-subscription-menu`]::
-The menu of the group *Others*, and the menu of the *Calendar* heading in a narrow window. The slot passes nothing to the handler. Look up the slot in the xref:reference/slots.adoc[extension point index].
+The menu of the group *Others*, and the menu of the *Calendar* heading in a narrow window. The slot passes nothing to the handler.
 
 xref:reference/slots/calendar/calendar-view.adoc#calendar-subscription-modal-flow[`slot::calendar-subscription-modal-flow`]::
 The Calendar screen. The slot draws all the time, and the Calendar passes a flag as `isActive` that says when the dialog must show. It also passes `refetchCalendars`, which loads the calendars again.

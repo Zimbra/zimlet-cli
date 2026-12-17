@@ -20,7 +20,7 @@ This recipe gives your xref:reference/glossary.adoc#zimlet[Zimlet] a tab in the 
 [#choose-the-slot]
 == Choose the slot
 
-The slot of a tab decides the vertical that shows it, so choose the vertical first. The Modern UI groups its screens into verticals, which the top navigation lists. The first part of a screen's address names its vertical, such as `/videoapps/meeting-rooms`. A vertical shows the tabs of the screens in it. Some verticals depend on the account, and the others exist only when a Zimlet fills one of their slots.
+The slot of a tab decides the vertical that shows it, so choose the vertical first. The Modern UI groups its screens into verticals, which the top navigation lists. The first part of a screen's address names its vertical, such as `/videoapps/meeting-rooms`. A vertical shows the tabs of the screens in it. Some verticals depend on the account, and the others exist only when a Zimlet fills one of their slots. To find a different slot, follow the steps in xref:fundamentals/extending-the-ui.adoc#choose-an-extension-point[Choose an extension point].
 
 [cols="2,2,4,3",options="header"]
 |===

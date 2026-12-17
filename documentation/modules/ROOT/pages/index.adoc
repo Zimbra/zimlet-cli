@@ -16,6 +16,13 @@ Because a Zimlet is a feature of its own, you can build, test and ship it separa
 
 See xref:getting-started/concepts.adoc[How Zimlets work] for the short mental model of how a Zimlet gets from your source files to the screen.
 
+[#why-organizations-use-zimlets]
+== Why organizations use Zimlets
+
+Organizations use different tools and workflows. One may want its preferred chat service in the Modern UI; another may need quick links to internal resources.
+
+A standard product may not include every tool or workflow an organization uses. Zimlets let organizations extend Zimbra with custom integrations and tailored experiences. They can connect Zimbra with a chat service such as Slack or Teams, a CRM, or an internal system. This helps Zimbra fit the way each organization works.
+
 [#who-this-guide-is-for]
 == Who this guide is for
 
@@ -30,7 +37,7 @@ You build a working Zimlet. You create it from a template, run it in the Modern 
 [#versions]
 == Versions that the guide describes
 
-The guide describes Modern UI {modern-ui-version} and `zimlet` {zimlet-cli-version}. The Zimlets of the Modern UI {modern-ui-version} release are built with `zimlet` {zimlet-cli-version} and packaged for the range `^{modern-ui-version}`, so use the two versions together. Other versions can behave differently. A Zimlet that you packaged for Modern UI 4 does not load on version 5. See xref:run-package-deploy/build-and-package.adoc#keep-compatible[Keep the Zimlet compatible after an upgrade].
+The guide describes Modern UI {modern-ui-version} and the Zimlet CLI {zimlet-cli-version}. The Zimlets in the Modern UI {modern-ui-version} release are built with the Zimlet CLI {zimlet-cli-version} and packaged for the range `^{modern-ui-version}`. Use these versions together. Other versions can behave differently. A Zimlet packaged for Modern UI 4 does not load on version 5. See xref:run-package-deploy/build-and-package.adoc#keep-compatible[Keep the Zimlet compatible after an upgrade].
 
 == How the guide is organised
 
