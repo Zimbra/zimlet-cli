@@ -92,6 +92,11 @@ The name under which a Zimlet registers a handler with `plugins.register`. For a
 
 A version range in npm style, such as `^{modern-ui-version}`. You set it with the `--zimbraXVersion` option of `zimlet package`. The option is optional. Without it, the range is `>=1.0.0`, which accepts every Modern UI version. The range states which Modern UI versions your Zimlet works with. The server leaves out a Zimlet whose range does not include the running Modern UI version. See xref:run-package-deploy/build-and-package.adoc[Build and package].
 
+[[server-extension]]
+== Server extension
+
+A Java package that adds logic to the Zimbra server, such as an HTTP endpoint or a Zimbra request. An administrator deploys it separately from a Zimlet, and a Zimlet calls it. See xref:go-deeper/server-data.adoc#server-extensions[When the server needs an extension] and the https://github.com/Zimbra/zm-extension-guide[Zimbra back-end extensions guide^].
+
 [[shim]]
 == Shim
 

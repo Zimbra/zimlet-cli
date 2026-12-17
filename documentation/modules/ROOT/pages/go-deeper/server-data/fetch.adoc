@@ -62,7 +62,7 @@ TIP: To find every violation first, the administrator can set the attribute `zim
 [#other-endpoints]
 == Other endpoints
 
-The same pattern works for any path under the origin, including an endpoint that a server extension of your own provides. Change the path and the body, and keep `credentials` and the token header.
+The same pattern works for any path under the origin, including an endpoint that a xref:reference/glossary.adoc#server-extension[server extension] of your own provides. See the https://github.com/Zimbra/zm-extension-guide[Zimbra back-end extensions guide^] to write one. Change the path and the body, and keep `credentials` and the token header.
 
 [#next-step]
 == Next step

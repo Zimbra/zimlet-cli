@@ -43,6 +43,11 @@ Keep each language in a locale file and show the text with the localization comp
 
 Use a data hook or the batch client for Zimbra data. Send a request to another service through the server proxy. See xref:go-deeper/server-data.adoc[Server data] and xref:go-deeper/advanced.adoc#call-through-the-proxy[Call an external service through the proxy].
 
+[#server-extensions]
+=== Can a Zimlet run code on the server?
+
+No. A Zimlet runs only in the browser. A feature that needs logic on the server needs a xref:reference/glossary.adoc#server-extension[server extension], which an administrator deploys separately. See xref:go-deeper/server-data.adoc#server-extensions[When the server needs an extension] and the https://github.com/Zimbra/zm-extension-guide[Zimbra back-end extensions guide^].
+
 [#keep-secrets]
 === Where do I keep an API key or a password?
 
